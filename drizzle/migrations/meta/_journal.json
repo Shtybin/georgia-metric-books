@@ -78,6 +78,13 @@
       "when": 1798551359636,
       "tag": "0010_archive_records_search_notes",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798553522732,
+      "tag": "0011_security_hardening_scan_findings",
+      "breakpoints": true
     }
   ]
 }

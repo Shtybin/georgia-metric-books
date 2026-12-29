@@ -683,12 +683,17 @@ export const reviewFinding = createServerFn({ method: "POST" })
     const userId = (context as any).userId as string;
     await assertEditor(userId);
 
+    // Claim the finding atomically: only a pending one can be reviewed, so a
+    // repeated or parallel approval cannot apply the same change twice.
     const { data: finding, error: getErr } = await supabaseAdmin
       .from("ai_audit_findings")
-      .select("*")
+      .update({ status: data.decision, reviewed_by: userId, reviewed_at: new Date().toISOString() })
       .eq("id", data.id)
-      .single();
-    if (getErr || !finding) throw new Error(getErr?.message ?? "not found");
+      .eq("status", "pending")
+      .select("*")
+      .maybeSingle();
+    if (getErr) throw new Error(getErr.message);
+    if (!finding) throw new Error("Finding not found or already reviewed");
 
     let newStatus: "approved" | "rejected" | "applied" = data.decision;
 
@@ -772,6 +777,11 @@ export const reviewFinding = createServerFn({ method: "POST" })
         }
       } catch (e: any) {
         console.error("apply finding failed", e);
+        // Release the claim so the finding can be reviewed again.
+        await supabaseAdmin
+          .from("ai_audit_findings")
+          .update({ status: "pending", reviewed_by: null, reviewed_at: null })
+          .eq("id", data.id);
         throw e;
       }
     }

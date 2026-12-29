@@ -17,6 +17,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { z } from "zod";
 import { processNextBatch, startAuditRun, cancelAuditRun } from "@/lib/aiAudit.functions";
 import { ORCHESTRATION_AUDIT_MODEL } from "./orchestrationModels";
+import { isSafePublicUrl, safeFetchStatus } from "./safeUrl";
 
 // ---------- helpers ----------
 
@@ -149,24 +150,16 @@ export const cancelOrchestrationRun = createServerFn({ method: "POST" })
 // ---------- ArchiveAgent: check external_sources links ----------
 
 async function checkUrl(url: string): Promise<{ ok: boolean; status: number; error?: string }> {
+  // Editors type these URLs in, so every hop is checked before the server contacts it.
+  if (!isSafePublicUrl(url)) return { ok: false, status: 0, error: "URL is not allowed" };
   try {
-    const res = await fetch(url, {
-      method: "HEAD",
-      redirect: "follow",
-      signal: AbortSignal.timeout(7000),
-    });
-    return { ok: res.ok, status: res.status };
-  } catch (e: any) {
+    return await safeFetchStatus(url, "HEAD");
+  } catch {
     // some servers reject HEAD — try GET with no body
     try {
-      const res = await fetch(url, {
-        method: "GET",
-        redirect: "follow",
-        signal: AbortSignal.timeout(7000),
-      });
-      return { ok: res.ok, status: res.status };
+      return await safeFetchStatus(url, "GET");
     } catch (e2: any) {
-      return { ok: false, status: 0, error: String(e2?.message ?? e2) };
+      return { ok: false, status: 0, error: String(e2?.message ?? e2).slice(0, 200) };
     }
   }
 }

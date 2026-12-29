@@ -11,6 +11,7 @@ import {
 } from "@/lib/archives";
 import { tA } from "@/lib/i18n-archives";
 import { ArchiveRecordsAdmin } from "./ArchiveRecordsAdmin";
+import { listArchiveIssueStatuses } from "@/lib/archiveAdmin.functions";
 import { Check, X, Download, Upload, RotateCcw, ExternalLink } from "lucide-react";
 
 const SOURCE_COLS = [
@@ -89,9 +90,12 @@ export function ArchivesAdminPanel({ isAdmin }: { isAdmin: boolean }) {
       readAllRows<ArchivePlace>((from, to) => supabase.from("archive_places").select(PLACE_COLUMNS).order("id").range(from, to) as any),
       readAllRows<ArchiveLink>((from, to) => supabase.from("archive_place_links").select("id,place_key,other_archive_id,other_feature_id,other_snapshot,score,distance_km,status").order("id").range(from, to) as any),
       supabase.from("archive_import_runs").select("*").order("created_at", { ascending: false }).limit(20),
-      supabase.from("archive_issues").select("id,place_key,record_key,field,value,comment,status").order("id").limit(1000),
+      supabase.from("archive_issues").select("id,place_key,record_key,field,value,comment").order("id").limit(1000),
     ]);
-    setArchives((a.data ?? []) as ArchiveInfo[]); setPlaces(p); setLinks(l); setRuns(r.data ?? []); setIssues(i.data ?? []);
+    // The review state is hidden from visitors, so it comes from a staff-only server call.
+    const statuses = new Map((await listArchiveIssueStatuses()).map((x) => [x.id, x.status]));
+    setArchives((a.data ?? []) as ArchiveInfo[]); setPlaces(p); setLinks(l); setRuns(r.data ?? []);
+    setIssues((i.data ?? []).map((x: any) => ({ ...x, status: statuses.get(Number(x.id)) ?? "open" })));
   }, []);
   useEffect(() => { load().catch((e) => toast.error(String(e.message ?? e))); }, [load]);
 
