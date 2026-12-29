@@ -40,6 +40,10 @@ export const PROVIDER_LABELS: Record<ExternalProvider, string> = {
 };
 
 /** Public read: combine feature-scoped + uezd-scoped matches. */
+// The account that added a link is not readable through the API, so list the columns explicitly.
+const SOURCE_COLUMNS =
+  "id, provider, scope, feature_id, uezd_ru, uezd_en, url, title, description, place_query, requires_auth, created_at, updated_at, suggestion_id, record_nos";
+
 export async function fetchSourcesForFeature(
   featureId: number | null,
   uezdRu: string | null,
@@ -55,7 +59,7 @@ export async function fetchSourcesForFeature(
   if (orParts.length === 0) return [];
   const { data, error } = await supabase
     .from("external_sources")
-    .select("*")
+    .select(SOURCE_COLUMNS)
     .or(orParts.join(","))
     .order("provider", { ascending: true })
     .order("title", { ascending: true });
@@ -76,7 +80,7 @@ export async function fetchSourcesForFeature(
 export async function fetchAllSources(): Promise<ExternalSource[]> {
   const { data, error } = await supabase
     .from("external_sources")
-    .select("*")
+    .select(SOURCE_COLUMNS)
     .order("created_at", { ascending: false })
     .limit(1000);
   if (error) throw error;
