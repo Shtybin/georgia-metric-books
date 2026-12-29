@@ -86,7 +86,6 @@ function GuidePage() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
       if (!user) { if (!cancelled) setIsAdmin(false); return; }
       const { data } = await supabase
         .from("user_roles")
@@ -153,10 +152,9 @@ function GuidePage() {
   const save = async () => {
     setSaving(true);
     try {
-      const { data: { user } } = await supabase.auth.getUser();
       const { error: upErr } = await supabase
         .from("guide_content")
-        .upsert({ lang, content: draft, updated_by: user?.id ?? null }, { onConflict: "lang" });
+        .upsert({ lang, content: draft }, { onConflict: "lang" });
       if (upErr) throw upErr;
       setContent(draft);
       setEditing(false);

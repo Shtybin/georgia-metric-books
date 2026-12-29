@@ -36,6 +36,20 @@
       "when": 1798539147405,
       "tag": "0004_external_sources_hide_contributor",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798546682141,
+      "tag": "0005_archives_published_only_and_guide_hide_editor",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798546696450,
+      "tag": "0006_guide_content_stamp_editor",
+      "breakpoints": true
     }
   ]
 }
