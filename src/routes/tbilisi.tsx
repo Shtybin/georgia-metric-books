@@ -6,7 +6,7 @@ import { tT } from "@/lib/i18n-tbilisi";
 import type { Lang } from "@/lib/i18n";
 
 const searchSchema = z.object({
-  lang: fallback(z.enum(["ru", "en", "ka"]), "ru").default("ru"),
+  lang: fallback(z.enum(["ru", "en", "ka", "hy"]), "ru").default("ru"),
   /** historical raster on/off */
   h: fallback(z.coerce.number().int().min(0).max(1), 0).default(0),
   /** historical raster opacity 0–100 */
@@ -40,6 +40,7 @@ export const Route = createFileRoute("/tbilisi")({
         { rel: "alternate", hrefLang: "ru", href: "https://metrics.datatells.info/tbilisi?lang=ru" },
         { rel: "alternate", hrefLang: "en", href: "https://metrics.datatells.info/tbilisi?lang=en" },
         { rel: "alternate", hrefLang: "ka", href: "https://metrics.datatells.info/tbilisi?lang=ka" },
+        { rel: "alternate", hrefLang: "hy", href: "https://metrics.datatells.info/tbilisi?lang=hy" },
         { rel: "alternate", hrefLang: "x-default", href: "https://metrics.datatells.info/tbilisi" },
       ],
     };

@@ -2,7 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 export interface TbilisiChurch {
   id: number;
-  name: { ka: string; ru: string; en: string };
+  name: { ka: string; ru: string; en: string; hy?: string };
   confession: import("./i18n-tbilisi").Confession;
   confessionRaw: string;
   address: string;
@@ -15,9 +15,9 @@ export interface TbilisiChurch {
   startYear: number | null;
   endYear: number | null;
   missingYears: string;
-  note: string | { ru: string; en: string; ka: string };
+  note: string | { ru: string; en: string; ka: string; hy?: string };
   confidence: import("./i18n-tbilisi").Confidence;
-  historicalNote: string | { ru: string; en: string; ka: string };
+  historicalNote: string | { ru: string; en: string; ka: string; hy?: string };
   /** true if coords were updated by an approved AI verification */
   verifiedByAi?: boolean;
   /**

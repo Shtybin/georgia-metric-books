@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { z } from "zod";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
+import type { Lang } from "@/lib/i18n";
 import { ArrowLeft, Download, Pencil, Save, X, Eye } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,22 +11,24 @@ import { toast } from "sonner";
 import { authorName, copyrightLine } from "@/components/AuthorCredit";
 
 const searchSchema = z.object({
-  lang: fallback(z.enum(["ru", "en", "ka"]), "ru").default("ru"),
+  lang: fallback(z.enum(["ru", "en", "ka", "hy"]), "ru").default("ru"),
 });
 
 export const Route = createFileRoute("/guide")({
   validateSearch: zodValidator(searchSchema),
   head: ({ match }) => {
-    const lang = ((match.search as any)?.lang ?? "ru") as "ru" | "en" | "ka";
+    const lang = ((match.search as any)?.lang ?? "ru") as Lang;
     const titles = {
       ru: "Инструкция к карте — Метрические книги Кавказа",
       en: "Map guide — Caucasus Parish Registers",
       ka: "რუკის ინსტრუქცია — კავკასიის მეტრიკული წიგნები",
+      hy: "Քարտեզի ուղեցույց — Կովկասի չափաբերական մատյաններ",
     } as const;
     const descs = {
       ru: "Путеводитель по интерактивной карте метрических книг Грузии 1819–1930: фильтры, поиск, работа с приходами.",
       en: "Guide to the interactive map of Georgia's metric books 1819–1930: filters, search, parishes.",
       ka: "საქართველოს სამრევლო წიგნების ინტერაქტიული რუკის სახელმძღვანელო (1819–1930).",
+      hy: "Կովկասի չափաբերական մատյանների ինտերակտիվ քարտեզի ուղեցույց՝ զտիչներ, որոնում, աշխատանք ծխերի հետ։",
     } as const;
     const url = `https://metrics.datatells.info/guide?lang=${lang}`;
     return {
@@ -45,6 +48,7 @@ export const Route = createFileRoute("/guide")({
         { rel: "alternate", hrefLang: "ru", href: "https://metrics.datatells.info/guide?lang=ru" },
         { rel: "alternate", hrefLang: "en", href: "https://metrics.datatells.info/guide?lang=en" },
         { rel: "alternate", hrefLang: "ka", href: "https://metrics.datatells.info/guide?lang=ka" },
+        { rel: "alternate", hrefLang: "hy", href: "https://metrics.datatells.info/guide?lang=hy" },
         { rel: "alternate", hrefLang: "x-default", href: "https://metrics.datatells.info/guide" },
       ],
     };
@@ -56,12 +60,14 @@ const FALLBACK_PATHS: Record<string, string> = {
   ru: "/docs/map-guide-ru.md",
   en: "/docs/map-guide-en.md",
   ka: "/docs/map-guide-ka.md",
+  hy: "/docs/map-guide-hy.md",
 };
 
-const LANG_OPTIONS: Array<{ code: "ru" | "en" | "ka"; label: string }> = [
+const LANG_OPTIONS: Array<{ code: Lang; label: string }> = [
   { code: "ru", label: "RU" },
   { code: "en", label: "EN" },
   { code: "ka", label: "ქარ" },
+  { code: "hy", label: "Հայ" },
 ];
 
 function GuidePage() {
@@ -122,15 +128,15 @@ function GuidePage() {
     return () => { cancelled = true; };
   }, [lang]);
 
-  const backLabel = lang === "en" ? "Back" : lang === "ka" ? "უკან" : "Назад";
-  const downloadLabel = lang === "en" ? "Download .md" : lang === "ka" ? "ჩამოტვირთვა .md" : "Скачать .md";
-  const editLabel = lang === "en" ? "Edit" : lang === "ka" ? "რედაქტირება" : "Редактировать";
-  const saveLabel = lang === "en" ? "Save" : lang === "ka" ? "შენახვა" : "Сохранить";
-  const cancelLabel = lang === "en" ? "Cancel" : lang === "ka" ? "გაუქმება" : "Отмена";
-  const previewLabel = lang === "en" ? "Preview" : lang === "ka" ? "გადახედვა" : "Просмотр";
-  const editorLabel = lang === "en" ? "Editor" : lang === "ka" ? "რედაქტორი" : "Редактор";
-  const loadingLabel = lang === "en" ? "Loading…" : lang === "ka" ? "იტვირთება…" : "Загрузка…";
-  const failedLabel = lang === "en" ? "Failed to load" : lang === "ka" ? "ჩატვირთვა ვერ მოხერხდა" : "Не удалось загрузить";
+  const backLabel = lang === "hy" ? "Հետ" : lang === "en" ? "Back" : lang === "ka" ? "უკან" : "Назад";
+  const downloadLabel = lang === "hy" ? "Ներբեռնել .md" : lang === "en" ? "Download .md" : lang === "ka" ? "ჩამოტვირთვა .md" : "Скачать .md";
+  const editLabel = lang === "hy" ? "Խմբագրել" : lang === "en" ? "Edit" : lang === "ka" ? "რედაქტირება" : "Редактировать";
+  const saveLabel = lang === "hy" ? "Պահպանել" : lang === "en" ? "Save" : lang === "ka" ? "შენახვა" : "Сохранить";
+  const cancelLabel = lang === "hy" ? "Չեղարկել" : lang === "en" ? "Cancel" : lang === "ka" ? "გაუქმება" : "Отмена";
+  const previewLabel = lang === "hy" ? "Նախադիտում" : lang === "en" ? "Preview" : lang === "ka" ? "გადახედვა" : "Просмотр";
+  const editorLabel = lang === "hy" ? "Խմբագրիչ" : lang === "en" ? "Editor" : lang === "ka" ? "რედაქტორი" : "Редактор";
+  const loadingLabel = lang === "hy" ? "Բեռնվում է…" : lang === "en" ? "Loading…" : lang === "ka" ? "იტვირთება…" : "Загрузка…";
+  const failedLabel = lang === "hy" ? "Չհաջողվեց բեռնել" : lang === "en" ? "Failed to load" : lang === "ka" ? "ჩატვირთვა ვერ მოხერხდა" : "Не удалось загрузить";
 
   const startEdit = () => {
     setDraft(content);
@@ -155,7 +161,7 @@ function GuidePage() {
       setContent(draft);
       setEditing(false);
       setPreviewing(false);
-      toast.success(lang === "en" ? "Saved" : lang === "ka" ? "შენახულია" : "Сохранено");
+      toast.success(lang === "hy" ? "Պահպանված է" : lang === "en" ? "Saved" : lang === "ka" ? "შენახულია" : "Сохранено");
     } catch (e) {
       toast.error(String((e as Error).message ?? e));
     } finally {
@@ -277,7 +283,7 @@ function GuidePage() {
           <article className="max-w-none text-[15px] leading-relaxed text-foreground">
             <div className="mb-6 rounded-xl border border-border bg-card px-4 py-3 text-sm">
               <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                {lang === "en" ? "Author" : lang === "ka" ? "ავტორი" : "Автор"}
+                {lang === "hy" ? "Հեղինակ" : lang === "en" ? "Author" : lang === "ka" ? "ავტორი" : "Автор"}
               </p>
               <p className="mt-0.5 font-semibold">
                 {authorName(lang)} ·{" "}

@@ -49,6 +49,24 @@ const L: Record<Lang, Record<string, string>> = {
     scopeUezd: "Whole uezd",
     confirmDelete: "Delete this source?",
   },
+  hy: {
+    title: "Արխիվային աղբյուրներ",
+    empty: "Աղբյուրներ դեռ չկան։",
+    requiresAuth: "պահանջվում է մուտք գործել",
+    open: "Բացել",
+    addSource: "Ավելացնել աղբյուր",
+    searchFsByUezd: "Որոնել FamilySearch-ում ըստ գավառի",
+    delete: "Ջնջել",
+    cancel: "Չեղարկել",
+    save: "Պահպանել",
+    formTitle: "Անվանում",
+    formUrl: "URL",
+    formDescription: "Նկարագրություն (ըստ ցանկության)",
+    formProvider: "Մատակարար",
+    scopeFeature: "Միայն այս կետը",
+    scopeUezd: "Ամբողջ գավառը",
+    confirmDelete: "Ջնջե՞լ այս աղբյուրը։",
+  },
   ka: {
     title: "საარქივო წყაროები",
     empty: "წყაროები ჯერ არ არის.",
@@ -69,7 +87,7 @@ const L: Record<Lang, Record<string, string>> = {
   },
 };
 
-const NIAG_LABEL: Record<Lang, string> = { ru: "НИАГ", en: "NAG", ka: "საქ. ეროვნული არქივი" };
+const NIAG_LABEL: Record<Lang, string> = { ru: "НИАГ", en: "NAG", ka: "საქ. ეროვნული არქივი", hy: "ՎԱԱ" };
 function providerLabel(p: ExternalProvider, lang: Lang): string {
   return p === "niag" ? NIAG_LABEL[lang] : PROVIDER_LABELS[p];
 }

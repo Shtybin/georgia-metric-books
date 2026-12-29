@@ -111,6 +111,7 @@ export interface LocalizedText {
   ru: string;
   en: string;
   ka: string;
+  hy?: string;
 }
 
 export interface HistoricalMapEntry {
@@ -131,6 +132,7 @@ export const HISTORICAL_MAPS: HistoricalMapEntry[] = [
       ru: "Тифлис, 1898 (Клементьев)",
       en: "Tiflis, 1898 (Klementyev)",
       ka: "ტიფლისი, 1898 (კლემენტიევი)",
+      hy: "Թիֆլիս, 1898 (Կլեմենտև)",
     },
     year: 1898,
     config: TBILISI_1898,
@@ -139,6 +141,7 @@ export const HISTORICAL_MAPS: HistoricalMapEntry[] = [
       ru: "Базовая привязанная карта. Используется и на странице /tbilisi.",
       en: "Primary georeferenced map. Also used on the /tbilisi page.",
       ka: "ძირითადი გეორეფერენცირებული რუკა. ასევე გამოიყენება /tbilisi გვერდზე.",
+      hy: "Հիմնական տեղորոշված քարտեզ։ Օգտագործվում է նաև /tbilisi էջում։",
     },
   },
   {
@@ -147,6 +150,7 @@ export const HISTORICAL_MAPS: HistoricalMapEntry[] = [
       ru: "Тифлис, 1904 (Городская управа)",
       en: "Tiflis, 1904 (City Council)",
       ka: "ტიფლისი, 1904 (საქალაქო გამგეობა)",
+      hy: "Թիֆլիս, 1904 (Քաղաքային վարչություն)",
     },
     year: 1904,
     config: TBILISI_1904,
@@ -154,6 +158,7 @@ export const HISTORICAL_MAPS: HistoricalMapEntry[] = [
       ru: "План с проектируемыми избирательными участками. Границы полицейских участков отрисованы на скане; GeoJSON оцифруем отдельно.",
       en: "Plan with proposed electoral districts. Police district borders are drawn on the scan; GeoJSON to be digitised separately.",
       ka: "გეგმა დაპროექტებული საარჩევნო უბნებით. პოლიციის უბნების საზღვრები დატანილია სკანზე; GeoJSON ცალკე ციფრულდება.",
+      hy: "Հատակագիծ՝ նախագծվող ընտրատարածքներով։ Ոստիկանական տեղամասերի սահմանները գծված են սկանի վրա. GeoJSON-ը կթվայնացվի առանձին։",
     },
   },
   {
@@ -162,6 +167,7 @@ export const HISTORICAL_MAPS: HistoricalMapEntry[] = [
       ru: "1735 — Вахушти Багратиони (заготовка)",
       en: "1735 — Vakhushti Bagrationi (draft)",
       ka: "1735 — ვახუშტი ბაგრატიონი (მონახაზი)",
+      hy: "1735 — Վախուշտի Բագրատիոնի (սևագիր)",
     },
     year: 1735,
     config: null,
@@ -169,6 +175,7 @@ export const HISTORICAL_MAPS: HistoricalMapEntry[] = [
       ru: 'Положите растр в public/historical/1735-vakhushti.jpg и впишите 4 угла в HISTORICAL_MAPS[].config: { kind: "image", url, coordinates }.',
       en: 'Place the raster at public/historical/1735-vakhushti.jpg and set 4 corners in HISTORICAL_MAPS[].config: { kind: "image", url, coordinates }.',
       ka: 'მოათავსეთ რასტრი public/historical/1735-vakhushti.jpg-ში და მიუთითეთ 4 კუთხე HISTORICAL_MAPS[].config-ში: { kind: "image", url, coordinates }.',
+      hy: 'Տեղադրեք ռաստրը public/historical/1735-vakhushti.jpg-ում և նշեք 4 անկյունները HISTORICAL_MAPS[].config-ում՝ { kind: "image", url, coordinates }։',
     },
   },
   {
@@ -177,6 +184,7 @@ export const HISTORICAL_MAPS: HistoricalMapEntry[] = [
       ru: "1850 — Русский план Тифлиса (заготовка)",
       en: "1850 — Russian plan of Tiflis (draft)",
       ka: "1850 — ტიფლისის რუსული გეგმა (მონახაზი)",
+      hy: "1850 — Թիֆլիսի ռուսական հատակագիծ (սևագիր)",
     },
     year: 1850,
     config: null,
@@ -184,6 +192,7 @@ export const HISTORICAL_MAPS: HistoricalMapEntry[] = [
       ru: 'Тайлы XYZ предпочтительнее. Положите в public/tiles/1850-russian/ и впишите config: { kind: "tiles", tiles: "/tiles/1850-russian/{z}/{x}/{y}.png" }.',
       en: 'XYZ tiles preferred. Place them in public/tiles/1850-russian/ and set config: { kind: "tiles", tiles: "/tiles/1850-russian/{z}/{x}/{y}.png" }.',
       ka: 'XYZ ფილები სასურველია. მოათავსეთ public/tiles/1850-russian/-ში და მიუთითეთ config: { kind: "tiles", tiles: "/tiles/1850-russian/{z}/{x}/{y}.png" }.',
+      hy: 'Նախընտրելի են XYZ սալիկները։ Տեղադրեք public/tiles/1850-russian/-ում և նշեք config՝ { kind: "tiles", tiles: "/tiles/1850-russian/{z}/{x}/{y}.png" }։',
     },
   },
   {
@@ -192,6 +201,7 @@ export const HISTORICAL_MAPS: HistoricalMapEntry[] = [
       ru: "1920 — План Тифлиса (заготовка)",
       en: "1920 — Plan of Tiflis (draft)",
       ka: "1920 — ტიფლისის გეგმა (მონახაზი)",
+      hy: "1920 — Թիֆլիսի հատակագիծ (սևագիր)",
     },
     year: 1920,
     config: null,
@@ -199,6 +209,7 @@ export const HISTORICAL_MAPS: HistoricalMapEntry[] = [
       ru: "Для границы досоветской и советской застройки. Источник: Национальный архив Грузии / Wikimedia Commons.",
       en: "For the boundary between pre-Soviet and Soviet development. Source: National Archives of Georgia / Wikimedia Commons.",
       ka: "წინასაბჭოთა და საბჭოთა განაშენიანების საზღვრისთვის. წყარო: საქართველოს ეროვნული არქივი / Wikimedia Commons.",
+      hy: "Նախախորհրդային և խորհրդային կառուցապատման սահմանի համար։ Աղբյուր՝ Վրաստանի ազգային արխիվ / Wikimedia Commons։",
     },
   },
 ];

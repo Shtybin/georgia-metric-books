@@ -17,4 +17,7 @@
 - [x] Tests for year intervals, counts and search.
 - [ ] Owner: review 72 suggested Georgia–Armenia matches in Admin → Архивы (none confirmed yet, so the comparison timeline and the "multiple archives" filter are empty).
 - [ ] Owner: confirm FEEFHS republication permission for the locality list (source page asks for written permission).
-- [ ] Later: Armenian interface language; region SEO pages and Tbilisi map still cover Georgia only; 10 km radius lists neighbours of both archives but the region/uezd dropdowns mix Georgian regions with Russian-only governorate names for EN/KA.
+- [x] Armenian interface language (HY) across map, cards, Tbilisi map, guide, landing, region pages; names of places and churches from public/data/hy-names.json.
+- [x] Undated Armenian places: own legend entry, near-black diamonds.
+- [ ] Owner: have an Armenian speaker proofread the machine-translated interface, guide and names.
+- [ ] Later: Tbilisi map base labels stay English/Georgian in HY; a few merged church lists and region names without an Armenian form fall back to English; admin panel stays Russian; region SEO pages and Tbilisi map still cover Georgia only.

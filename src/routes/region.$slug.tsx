@@ -25,7 +25,7 @@ type Region = {
 const REGIONS = (regionsData as unknown as { regions: Record<string, Region> }).regions;
 
 const searchSchema = z.object({
-  lang: fallback(z.enum(["ru", "en", "ka"]), "ru").default("ru"),
+  lang: fallback(z.enum(["ru", "en", "ka", "hy"]), "ru").default("ru"),
 });
 
 const T = {
@@ -59,6 +59,21 @@ const T = {
     settlementLabel: "Settlement",
     churchLabel: "Church",
   },
+  hy: {
+    heading: (r: string) => `Ծխեր և չափաբերական մատյաններ՝ ${r}`,
+    intro: (n: number, r: string) =>
+      `Քարտեզի վրա նշված է ${n} ծուխ (${r})՝ չափաբերական մատյանների վարման ժամանակահատվածներով։ Գրառումներն ընդգրկում են 1819–1930 թթ.`,
+    parishes: "Ծխերի ցանկ",
+    openOnMap: "Բացել քարտեզի վրա",
+    otherRegions: "Այլ շրջաններ",
+    home: "Գլխավոր",
+    map: "Քարտեզ",
+    guide: "Ուղեցույց",
+    breadcrumb: "Շրջաններ",
+    yearsLabel: "Գրառումների տարիներ",
+    settlementLabel: "Բնակավայր",
+    churchLabel: "Եկեղեցի",
+  },
   ka: {
     heading: (r: string) => `სამრევლოები და მეტრიკული წიგნები: ${r}`,
     intro: (n: number, r: string) =>
@@ -76,7 +91,7 @@ const T = {
   },
 } as const;
 
-function pickName(names: { ru: string; en: string; ka: string }, lang: Lang) {
+function pickName(names: { ru: string; en: string; ka: string; hy?: string }, lang: Lang) {
   return names[lang] || names.en || names.ru;
 }
 
@@ -122,6 +137,7 @@ export const Route = createFileRoute("/region/$slug")({
         { rel: "alternate", hrefLang: "ru", href: `${url}?lang=ru` },
         { rel: "alternate", hrefLang: "en", href: `${url}?lang=en` },
         { rel: "alternate", hrefLang: "ka", href: `${url}?lang=ka` },
+        { rel: "alternate", hrefLang: "hy", href: `${url}?lang=hy` },
         { rel: "alternate", hrefLang: "x-default", href: url },
       ],
       scripts: [

@@ -5,17 +5,18 @@ import type { Lang } from "@/lib/i18n";
 const AUTHOR_RU = "Виталий Штыбин";
 const AUTHOR_EN = "Vitalii Shtybin";
 const AUTHOR_KA = "ვიტალი შტიბინი";
+const AUTHOR_HY = "Վիտալի Շտիբին";
 const SITE = "datatells.info";
 const SITE_URL = "https://datatells.info";
 const YEAR = "2025";
 
 export function authorName(lang: Lang) {
-  return lang === "en" ? AUTHOR_EN : lang === "ka" ? AUTHOR_KA : AUTHOR_RU;
+  return lang === "hy" ? AUTHOR_HY : lang === "en" ? AUTHOR_EN : lang === "ka" ? AUTHOR_KA : AUTHOR_RU;
 }
 
 export function copyrightLine(lang: Lang) {
   const rights =
-    lang === "en"
+    lang === "hy" ? "Բոլոր իրավունքները պաշտպանված են" : lang === "en"
       ? "All rights reserved"
       : lang === "ka"
       ? "ყველა უფლება დაცულია"
@@ -72,7 +73,7 @@ export function MapAuthorBadge({
 /** Small icon-only "back to landing" button — inline, drop into existing map top bars. */
 export function MapHomeButton({ lang }: { lang: Lang }) {
   const label =
-    lang === "en" ? "Home" : lang === "ka" ? "მთავარზე" : "На главную";
+    lang === "hy" ? "Գլխավոր" : lang === "en" ? "Home" : lang === "ka" ? "მთავარზე" : "На главную";
   return (
     <Link
       to="/"
@@ -89,19 +90,19 @@ export function MapHomeButton({ lang }: { lang: Lang }) {
 /** Hero block on the landing page: author + CTA to datatells.info. */
 export function AuthorHero({ lang }: { lang: Lang }) {
   const tagline =
-    lang === "en"
+    lang === "hy" ? "Անկախ հետազոտող · datatells.info-ի հեղինակ" : lang === "en"
       ? "Independent researcher · author at datatells.info"
       : lang === "ka"
       ? "დამოუკიდებელი მკვლევარი · ავტორი datatells.info-ზე"
       : "Независимый исследователь · автор datatells.info";
   const cta =
-    lang === "en"
+    lang === "hy" ? "Հեղինակի այլ նախագծերն ու հոդվածները →" : lang === "en"
       ? "Other projects and articles by the author →"
       : lang === "ka"
       ? "ავტორის სხვა პროექტები და სტატიები →"
       : "Другие проекты и статьи автора →";
   const rights =
-    lang === "en"
+    lang === "hy" ? "Այս քարտեզը և կից նյութերը հեղինակային աշխատանք են և պաշտպանված են հեղինակային իրավունքով։" : lang === "en"
       ? "This map and its accompanying materials are an original work, protected by copyright."
       : lang === "ka"
       ? "ეს რუკა და თანმხლები მასალები ავტორის ნაშრომია და დაცულია საავტორო უფლებებით."
@@ -111,7 +112,7 @@ export function AuthorHero({ lang }: { lang: Lang }) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-serif text-xs uppercase tracking-[0.18em] text-muted-foreground">
-            {lang === "en" ? "Author" : lang === "ka" ? "ავტორი" : "Автор проекта"}
+            {lang === "hy" ? "Հեղինակ" : lang === "en" ? "Author" : lang === "ka" ? "ავტორი" : "Автор проекта"}
           </p>
           <h3 className="mt-1 font-serif text-xl font-semibold sm:text-2xl">
             {authorName(lang)}
@@ -137,7 +138,7 @@ export function AuthorHero({ lang }: { lang: Lang }) {
 /** Page footer with copyright. */
 export function CopyrightFooter({ lang }: { lang: Lang }) {
   const adminLabel =
-    lang === "en" ? "Admin" : lang === "ka" ? "ადმინი" : "Админ";
+    lang === "hy" ? "Ադմին" : lang === "en" ? "Admin" : lang === "ka" ? "ადმინი" : "Админ";
   return (
     <footer className="mt-16 border-t border-border pt-6 text-xs text-muted-foreground">
       <p>

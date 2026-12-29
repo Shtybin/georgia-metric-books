@@ -1,0 +1,2 @@
+ALTER TABLE public.guide_content DROP CONSTRAINT guide_content_lang_check;
+ALTER TABLE public.guide_content ADD CONSTRAINT guide_content_lang_check CHECK (lang = ANY (ARRAY['ru'::text, 'en'::text, 'ka'::text, 'hy'::text]));

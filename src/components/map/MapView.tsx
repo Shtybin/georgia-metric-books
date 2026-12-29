@@ -46,11 +46,19 @@ import {
 import { tA } from "@/lib/i18n-archives";
 import { ArchiveCardSection } from "./ArchiveCardSection";
 import { ArchiveFilterPanel, type CoordFilter } from "./ArchiveFilterPanel";
+import { useHyNames, withHyNames } from "@/lib/hyNames";
 
 // Diamond marker images for non-home archives: one per chronological colour,
 // plus a dashed-outline variant for provisional (unverified) coordinates.
+// Places of other archives whose source lists no usable dates: their own legend
+// entry and a near-black marker, the one colour-blind-safe tone the period palette leaves free.
+const UNDATED_BUCKET = "undated";
+const UNDATED_COLOR = "#111827";
+const ALL_BUCKETS: string[] = [...BUCKET_ORDER, UNDATED_BUCKET];
+const LEGEND_COLORS: Record<string, string> = { ...BUCKET_COLORS, [UNDATED_BUCKET]: UNDATED_COLOR };
+
 function addDiamondImages(map: MLMap) {
-  const colors: Record<string, string> = { ...BUCKET_COLORS, undated: "#9ca3af" };
+  const colors = LEGEND_COLORS;
   const S = 64;
   for (const [bucket, color] of Object.entries(colors)) {
     for (const dashed of [false, true]) {
@@ -62,7 +70,7 @@ function addDiamondImages(map: MLMap) {
       if (!g) continue;
       g.beginPath();
       g.moveTo(S / 2, 5); g.lineTo(S - 5, S / 2); g.lineTo(S / 2, S - 5); g.lineTo(5, S / 2); g.closePath();
-      g.fillStyle = color; g.globalAlpha = 0.72; g.fill();
+      g.fillStyle = color; g.globalAlpha = bucket === UNDATED_BUCKET ? 0.9 : 0.72; g.fill();
       g.globalAlpha = 1; g.lineWidth = 5; g.lineJoin = "round";
       if (dashed) { g.setLineDash([10, 7]); g.lineCap = "butt"; g.strokeStyle = "#ffffff"; g.stroke(); }
       else { g.lineWidth = 7; g.strokeStyle = "#1e293b"; g.stroke(); g.lineWidth = 4; g.strokeStyle = "#ffffff"; g.stroke(); }
@@ -180,7 +188,9 @@ function buildLabelExpr(lang: Lang): any {
   };
 
   // Primary localized label (with sensible fallbacks).
-  const basePrimary: any = lang === "ka"
+  const basePrimary: any = lang === "hy"
+    ? ["coalesce", ["get", "name:hy"], ["get", "name_hy"], ["get", "name:en"], ["get", "name:latin"], ["get", "name_en"], ["get", "name"]]
+    : lang === "ka"
     ? ["coalesce", ["get", "name:ka"], ["get", "name_ka"], ["get", "name:en"], ["get", "name:latin"], ["get", "name_en"], ["get", "name"]]
     : lang === "ru"
     ? ["coalesce", ["get", "name:ru"], ["get", "name_ru"], ["get", "name:en"], ["get", "name:latin"], ["get", "name_en"], ["get", "name"]]
@@ -205,7 +215,15 @@ function buildLabelExpr(lang: Lang): any {
         basePrimary,
       ]
     : null;
-  const primary: any = overrideRu ?? overrideEn ?? basePrimary;
+  const overrideHy = lang === "hy"
+    ? [
+        "case",
+        isSukhumi, "Սուխում-Կալե",
+        isTskhinvali, "Ցխինվալի",
+        basePrimary,
+      ]
+    : null;
+  const primary: any = overrideRu ?? overrideEn ?? overrideHy ?? basePrimary;
 
   // For ru/en: append the Georgian name on a second line when it exists
   // and differs from the primary label. For ka: show only the Georgian name.
@@ -412,7 +430,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
   const [neighborIds, setNeighborIds] = useState<Set<number>>(new Set());
   const [highlightMode, setHighlightMode] = useState<"radius" | "area" | null>(null);
   const [enabledBuckets, setEnabledBuckets] = useState<Set<string>>(
-    new Set(BUCKET_ORDER),
+    new Set(ALL_BUCKETS),
   );
   const [enabledCategories, setEnabledCategories] = useState<Set<ParishCategory>>(
     new Set(CATEGORY_ORDER),
@@ -559,6 +577,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
   // ---- Other archives -------------------------------------------------
   const archiveData = useArchiveData();
   const A = tA(lang);
+  const hyDict = useHyNames(lang);
   const availableArchives = useMemo(() => {
     const ids = new Set(archiveData.places.map((p) => p.archive_id));
     return [HOME_ARCHIVE, ...archiveData.archives.map((a) => a.id).filter((id) => id !== HOME_ARCHIVE && ids.has(id))];
@@ -625,8 +644,18 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
       const ids = new Set(verifiedLinks.map((l) => l.other_feature_id));
       feats = feats.filter((f) => (f.properties.archive ? keys.has(f.properties.placeKey) : ids.has(f.id as number)));
     }
+    if (hyDict) feats = feats.map((f) => ({ ...f, properties: withHyNames(f.properties, hyDict) }));
     return { ...nagData, features: feats };
-  }, [nagData, archiveFeatures, enabledArchives, yearFrom, yearTo, coordFilter, multiOnly, verifiedLinks]);
+  }, [nagData, archiveFeatures, enabledArchives, yearFrom, yearTo, coordFilter, multiOnly, verifiedLinks, hyDict]);
+
+  // The undated entry joins the period legend only while such places are on the map.
+  const hasUndated = useMemo(
+    () => !!data?.features.some((f) => f.properties.bucket === UNDATED_BUCKET),
+    [data],
+  );
+  const legendBuckets = hasUndated ? ALL_BUCKETS : BUCKET_ORDER;
+  const bucketLabel = (b: string) =>
+    b === UNDATED_BUCKET ? A.legendUndated : T.bucket[b as keyof typeof T.bucket];
 
   // Unlocated places of the enabled non-home archives for the coordinates list.
   const archiveUnlocated = useMemo<UnlocatedItem[]>(() => {
@@ -916,15 +945,19 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
         { name: "properties.settlement.ru", weight: 1.0 },
         { name: "properties.settlement.en", weight: 1.0 },
         { name: "properties.settlement.ka", weight: 1.0 },
+        { name: "properties.settlement.hy", weight: 1.0 },
         { name: "properties.church.ru", weight: 0.9 },
         { name: "properties.church.en", weight: 0.9 },
         { name: "properties.church.ka", weight: 0.9 },
+        { name: "properties.church.hy", weight: 0.9 },
         { name: "properties.uezd.ru", weight: 0.6 },
         { name: "properties.uezd.en", weight: 0.6 },
         { name: "properties.uezd.ka", weight: 0.6 },
+        { name: "properties.uezd.hy", weight: 0.6 },
         { name: "properties.region.ru", weight: 0.5 },
         { name: "properties.region.en", weight: 0.5 },
         { name: "properties.region.ka", weight: 0.5 },
+        { name: "properties.region.hy", weight: 0.5 },
         // Aliases / historical names ranked equal to current settlement so
         // a query like "Ахалкалаки" finds renamed places (e.g. former
         // "Ахалкалаки" → modern "X") with equal confidence.
@@ -1289,9 +1322,11 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
         "icon-ignore-placement": true,
         "icon-size": [
           "interpolate", ["linear"], ["zoom"],
-          4, ["/", ["max", 9, ["*", ["sqrt", ["get", "coverage"]], 2.6]], 32],
-          10, ["/", ["max", 12, ["*", ["sqrt", ["get", "coverage"]], 4.2]], 32],
+          4, ["/", ["max", ["case", ["==", ["get", "bucket"], UNDATED_BUCKET], 14, 9], ["*", ["sqrt", ["get", "coverage"]], 2.6]], 32],
+          10, ["/", ["max", ["case", ["==", ["get", "bucket"], UNDATED_BUCKET], 18, 12], ["*", ["sqrt", ["get", "coverage"]], 4.2]], 32],
         ],
+        // Undated places carry no coverage to size them by: keep them large enough and on top.
+        "symbol-sort-key": ["case", ["==", ["get", "bucket"], UNDATED_BUCKET], 1, 0],
       },
       paint: {
         "icon-opacity": ["case", ["boolean", ["feature-state", "dimmed"], false], 0.12, 0.95],
@@ -1393,8 +1428,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
     const catExpr: any = enabledCats.length === CATEGORY_ORDER.length
       ? true
       : ["any", ...enabledCats.map((c) => ["in", c, ["get", "categories"]])];
-    // Undated places (other archives) are shown only while every period is on.
-    const bucketExpr: any = enabledBuckets.size === BUCKET_ORDER.length
+    const bucketExpr: any = enabledBuckets.size === ALL_BUCKETS.length
       ? true
       : ["in", ["get", "bucket"], ["literal", [...enabledBuckets]]];
     const filter: any = ["all",
@@ -1609,7 +1643,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
     setRegionFilter("");
     setUezdFilter("");
     setShowResults(false);
-    setEnabledBuckets(new Set(BUCKET_ORDER));
+    setEnabledBuckets(new Set(ALL_BUCKETS));
     setEnabledCategories(new Set(CATEGORY_ORDER));
     setYearFrom(""); setYearTo(""); setCoordFilter("all"); setMultiOnly(false);
     const map = mapRef.current;
@@ -1623,17 +1657,17 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
       if (additive) {
         const next = new Set(prev);
         if (next.has(b)) next.delete(b); else next.add(b);
-        if (next.size === 0) return new Set(BUCKET_ORDER);
+        if (next.size === 0) return new Set(ALL_BUCKETS);
         return next;
       }
       // Click — isolate. Click already-isolated → restore all.
-      if (prev.size === 1 && prev.has(b)) return new Set(BUCKET_ORDER);
+      if (prev.size === 1 && prev.has(b)) return new Set(ALL_BUCKETS);
       return new Set([b]);
     });
   }
   function toggleAllBuckets() {
     setEnabledBuckets(prev =>
-      prev.size === BUCKET_ORDER.length ? new Set() : new Set(BUCKET_ORDER),
+      prev.size === ALL_BUCKETS.length ? new Set() : new Set(ALL_BUCKETS),
     );
   }
   function toggleCategory(c: ParishCategory, additive = false) {
@@ -1879,7 +1913,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
                           }}
                           className="flex w-full items-baseline gap-2 px-3 py-1.5 text-left text-sm hover:bg-accent"
                         >
-                          <span className="min-w-0 flex-1 truncate">{lang === "ru" ? pl.settlement_ru : pl.settlement_en || pl.settlement_ru}</span>
+                          <span className="min-w-0 flex-1 truncate">{lang === "ru" ? pl.settlement_ru : (hyDict?.settlement[pl.settlement_ru] || pl.settlement_en || pl.settlement_ru)}</span>
                           <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{feat ? pl.years.slice(0, 22) : A.noCoordsSuffix}</span>
                         </button>
                       );
@@ -2085,8 +2119,8 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
           </button>
           {/* Compact language switcher: single cycling button */}
           {(() => {
-            const order = ["ru", "en", "ka"] as const;
-            const labels: Record<Lang, string> = { ru: "RU", en: "EN", ka: "ქარ" };
+            const order = ["ru", "en", "ka", "hy"] as const;
+            const labels: Record<Lang, string> = { ru: "RU", en: "EN", ka: "ქარ", hy: "Հայ" };
             const next = order[(order.indexOf(lang) + 1) % order.length];
             return (
               <button
@@ -2174,9 +2208,9 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
         const churchStr: string = sel.church[lang] || sel.church.en || "";
         const churchList = churchStr ? churchStr.split("|").map((s: string) => s.trim()).filter(Boolean) : [];
         const manyChurches = churchList.length > 3;
-         const histRaw = sel.historicalName as { ru?: string; en?: string; ka?: string } | undefined;
+         const histRaw = sel.historicalName as { ru?: string; en?: string; ka?: string; hy?: string } | undefined;
          const histName = histRaw ? (histRaw[lang] || histRaw.en || histRaw.ru || "") : "";
-         const aliasRaw = sel.aliases as { ru?: string[]; en?: string[]; ka?: string[] } | string[] | undefined;
+         const aliasRaw = sel.aliases as { ru?: string[]; en?: string[]; ka?: string[]; hy?: string[] } | string[] | undefined;
          const aliasList: string[] = (() => {
            if (!aliasRaw) return [];
            if (Array.isArray(aliasRaw)) return aliasRaw.filter(Boolean);
@@ -2184,11 +2218,11 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
            return arr.filter(Boolean);
          })();
          const extraAliases = aliasList.filter((a) => a && a !== histName);
-        const noteRaw = sel.discrepancyNote as { ru?: string; en?: string; ka?: string } | undefined;
+        const noteRaw = sel.discrepancyNote as { ru?: string; en?: string; ka?: string; hy?: string } | undefined;
         const noteText = noteRaw ? (noteRaw[lang] || noteRaw.en || noteRaw.ru || "") : "";
         const mismatches = nameMismatchIndex.get(selected.id as number) ?? [];
          const aliasByLang: { code: "ru" | "en" | "ka"; label: string; values: string[] }[] = (() => {
-           const raw = sel.aliases as { ru?: string[]; en?: string[]; ka?: string[] } | string[] | undefined;
+           const raw = sel.aliases as { ru?: string[]; en?: string[]; ka?: string[]; hy?: string[] } | string[] | undefined;
            if (!raw) return [];
            if (Array.isArray(raw)) {
              const vals = raw.filter(Boolean);
@@ -2282,7 +2316,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
                        className="inline-flex items-center rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-700/90 dark:text-amber-300/90"
                        title={T.historyBadgeFormer}
                      >
-                       {lang === "ka" ? "ყოფ." : lang === "en" ? "formerly" : "бывш."} {a}
+                       {lang === "ka" ? "ყოფ." : lang === "hy" ? "նախկինում" : lang === "en" ? "formerly" : "бывш."} {a}
                      </span>
                    ))}
                    {mismatches.length > 0 && (
@@ -2425,9 +2459,9 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
             )}
 
             {hasAliasBlock && (
-              <section className="mt-3 rounded-md border border-amber-500/30 bg-amber-500/5 px-2.5 py-2" aria-label={lang === "ka" ? "ყოფილი სახელები" : lang === "en" ? "Former names" : "Бывшие названия"}>
+              <section className="mt-3 rounded-md border border-amber-500/30 bg-amber-500/5 px-2.5 py-2" aria-label={lang === "ka" ? "ყოფილი სახელები" : lang === "hy" ? "Նախկին անվանումներ" : lang === "en" ? "Former names" : "Бывшие названия"}>
                 <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
-                  {lang === "ka" ? "ყოფილი სახელები" : lang === "en" ? "Former names" : "Бывшие названия"}
+                  {lang === "ka" ? "ყოფილი სახელები" : lang === "hy" ? "Նախկին անվանումներ" : lang === "en" ? "Former names" : "Бывшие названия"}
                 </div>
                 <ul className="space-y-1.5">
                   {aliasByLang.map((g) => (
@@ -2471,17 +2505,17 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
                   </div>
                 );
               }
-              const hiddenLabel = lang === "en"
+              const hiddenLabel = lang === "hy" ? "Թաքցված է ակտիվ զտիչներով" : lang === "en"
                 ? "Hidden by active filters"
                 : lang === "ka"
                   ? "ფილტრით დამალულია"
                   : "Скрыто активными фильтрами";
-              const samePointLabel = lang === "en"
+              const samePointLabel = lang === "hy" ? "նույն կետում" : lang === "en"
                 ? "at the same point"
                 : lang === "ka"
                   ? "ერთ წერტილში"
                   : "в одной точке";
-              const listLabel = lang === "en"
+              const listLabel = lang === "hy" ? `Այս վայրում՝ ${members.length} գրառում, նավարկեք սլաքներով` : lang === "en"
                 ? `${members.length} records at this location, use arrow keys to navigate`
                 : lang === "ka"
                   ? `${members.length} ჩანაწერი ამ ადგილზე, ისრებით ნავიგაცია`
@@ -2500,7 +2534,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
                       <span
                         className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium normal-case text-primary"
                         aria-label={
-                          lang === "en"
+                          lang === "hy" ? `${mergedCount} գրառում միավորված է ${samePointLabel}` : lang === "en"
                             ? `${mergedCount} records merged ${samePointLabel}`
                             : lang === "ka"
                               ? `${mergedCount} ჩანაწერი გაერთიანებულია ${samePointLabel}`
@@ -2571,7 +2605,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
                               <span
                                 aria-hidden="true"
                                 className="h-2 w-2 shrink-0 rounded-full ring-1 ring-white"
-                                style={{ backgroundColor: BUCKET_COLORS[m.bucket as keyof typeof BUCKET_COLORS] || "#888" }}
+                                style={{ backgroundColor: LEGEND_COLORS[m.bucket as string] || "#888" }}
                               />
                             )}
                             <span className="min-w-0 break-words">{name}</span>
@@ -2790,13 +2824,13 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
                     onClick={toggleAllBuckets}
                     className="rounded-full border border-border bg-background px-2 py-0.5 text-[10px] font-medium text-foreground hover:bg-accent"
                   >
-                    {enabledBuckets.size === BUCKET_ORDER.length ? T.clearSelection : T.showAll}
+                    {enabledBuckets.size === ALL_BUCKETS.length ? T.clearSelection : T.showAll}
                   </button>
                 )}
               </div>
               {mobileLegendOpen && (
                 <div className="grid grid-cols-3 gap-1">
-                  {BUCKET_ORDER.map((b) => {
+                  {legendBuckets.map((b) => {
                     const on = enabledBuckets.has(b);
                     return (
                       <button
@@ -2809,10 +2843,10 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
                         )}
                       >
                         <span
-                          className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white"
-                          style={{ backgroundColor: BUCKET_COLORS[b] }}
+                          className={cn("h-2.5 w-2.5 shrink-0 ring-1 ring-white", b === UNDATED_BUCKET ? "rotate-45 rounded-[2px]" : "rounded-full")}
+                          style={{ backgroundColor: LEGEND_COLORS[b] }}
                         />
-                        <span className="truncate">{T.bucket[b]}</span>
+                        <span className="truncate">{bucketLabel(b)}</span>
                       </button>
                     );
                   })}
@@ -2907,14 +2941,14 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
               onClick={toggleAllBuckets}
               className="rounded-full border border-border bg-background px-2 py-0.5 text-[10px] font-medium text-foreground hover:bg-accent"
             >
-              {enabledBuckets.size === BUCKET_ORDER.length ? T.clearSelection : T.showAll}
+              {enabledBuckets.size === ALL_BUCKETS.length ? T.clearSelection : T.showAll}
             </button>
           )}
         </div>
         {legendOpen && (
           <>
             <ul className="space-y-1.5">
-              {BUCKET_ORDER.map(b => {
+              {legendBuckets.map(b => {
                 const on = enabledBuckets.has(b);
                 return (
                   <li key={b}>
@@ -2927,10 +2961,10 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
                       aria-pressed={on}
                     >
                       <span
-                        className="h-3 w-3 rounded-full ring-2 ring-white"
-                        style={{ backgroundColor: BUCKET_COLORS[b] }}
+                        className={cn("h-3 w-3 shrink-0 ring-2 ring-white", b === UNDATED_BUCKET ? "rotate-45 rounded-[2px]" : "rounded-full")}
+                        style={{ backgroundColor: LEGEND_COLORS[b] }}
                       />
-                      <span className="tabular-nums">{T.bucket[b]}</span>
+                      <span className="tabular-nums">{bucketLabel(b)}</span>
                     </button>
                   </li>
                 );

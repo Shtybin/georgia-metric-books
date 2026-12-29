@@ -208,7 +208,7 @@ export function TbilisiMap({
       if (onlyPreserved && r.preserved !== "yes") return false;
       if (onlyActive && r.active !== "yes") return false;
       if (q) {
-        const hay = (r.name.ka + " " + r.name.ru + " " + r.name.en + " " + r.address).toLowerCase();
+        const hay = (r.name.ka + " " + (r.name.hy ?? "") + " " + r.name.ru + " " + r.name.en + " " + r.address).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -531,7 +531,7 @@ export function TbilisiMap({
         <div className="pointer-events-auto hidden w-auto items-center gap-2 self-end sm:flex sm:self-auto">
           <div className="inline-flex w-fit items-center gap-1 rounded-lg border border-border bg-card/95 p-1 shadow-lg backdrop-blur">
             <Globe2 className="ml-1 h-3.5 w-3.5 text-muted-foreground" />
-            {(["ru", "en", "ka"] as const).map((l) => (
+            {(["ru", "en", "ka", "hy"] as const).map((l) => (
               <button
                 key={l}
                 onClick={() => onLangChange(l)}
@@ -542,7 +542,7 @@ export function TbilisiMap({
                     : "text-muted-foreground hover:bg-accent")
                 }
               >
-                {l === "ka" ? "ქა" : l}
+                {l === "ka" ? "ქა" : l === "hy" ? "Հայ" : l}
               </button>
             ))}
           </div>
@@ -569,7 +569,7 @@ export function TbilisiMap({
       <div className="pointer-events-auto absolute left-3 top-[11.5rem] z-20 sm:hidden">
         <div className="inline-flex w-fit items-center gap-1 rounded-lg border border-border bg-card/95 p-1 shadow-lg backdrop-blur">
           <Globe2 className="ml-1 h-3.5 w-3.5 text-muted-foreground" />
-          {(["ru", "en", "ka"] as const).map((l) => (
+          {(["ru", "en", "ka", "hy"] as const).map((l) => (
             <button
               key={l}
               onClick={() => onLangChange(l)}
@@ -580,7 +580,7 @@ export function TbilisiMap({
                   : "text-muted-foreground hover:bg-accent")
               }
             >
-              {l === "ka" ? "ქა" : l}
+              {l === "ka" ? "ქა" : l === "hy" ? "Հայ" : l}
             </button>
           ))}
         </div>
@@ -772,7 +772,7 @@ export function TbilisiMap({
                 type="button"
                 onClick={() => setHistPanelOpen(false)}
                 className="rounded p-0.5 text-muted-foreground hover:bg-accent hover:text-foreground lg:hidden"
-                aria-label={lang === "en" ? "Close" : lang === "ka" ? "დახურვა" : "Закрыть"}
+                aria-label={lang === "hy" ? "Փակել" : lang === "en" ? "Close" : lang === "ka" ? "დახურვა" : "Закрыть"}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -781,7 +781,7 @@ export function TbilisiMap({
             {hasAnyHistMap && (
               <>
                 <label className="block text-[11px] text-muted-foreground">
-                  {lang === "en" ? "Layer" : lang === "ka" ? "ფენა" : "Подложка"}
+                  {lang === "hy" ? "Շերտ" : lang === "en" ? "Layer" : lang === "ka" ? "ფენა" : "Подложка"}
                 </label>
                 <select
                   value={historicalOn ? historicalMapId : "none"}
@@ -802,7 +802,7 @@ export function TbilisiMap({
                   }
                 >
                   <option value="none">
-                    {lang === "en"
+                    {lang === "hy" ? "Առանց հին քարտեզի" : lang === "en"
                       ? "No old map"
                       : lang === "ka"
                         ? "ძველი რუკის გარეშე"
@@ -908,7 +908,7 @@ export function TbilisiMap({
             />
             <div className="min-w-0 flex-1">
               <h3 className="font-serif text-base font-semibold leading-tight">
-                {selected.name[lang]}
+                {selected.name[lang] || selected.name.ru}
               </h3>
               <p className="mt-0.5 text-xs text-muted-foreground">
                 {T.confessions[selected.confession]}

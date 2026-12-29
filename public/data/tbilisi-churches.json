@@ -4,7 +4,8 @@
   "name": {
    "ka": "ავლაბრის წმ. მარინეს",
    "ru": "Св. Марины в Авлабаре",
-   "en": "St. Marina in Avlabari"
+   "en": "St. Marina in Avlabari",
+   "hy": "Հավլաբարի Սուրբ Մարինե"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -27,7 +28,8 @@
   "historicalNote": {
    "ru": "Утраченная приходская церковь в районе Авлабар.",
    "en": "Lost parish church in Avlabari district.",
-   "ka": "დაკარგული სამრევლო ეკლესია ავლაბრის რაიონში."
+   "ka": "დაკარგული სამრევლო ეკლესია ავლაბრის რაიონში.",
+   "hy": "Կորսված ծխական եկեղեցի Հավլաբար թաղամասում։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -44,7 +46,8 @@
   "name": {
    "ka": "ავლაბრის წმ. პეტრესა და პავლეს",
    "ru": "Св. Петра и Павла в Авлабаре",
-   "en": "St. Peter and Paul in Avlabari"
+   "en": "St. Peter and Paul in Avlabari",
+   "hy": "Հավլաբարի Սուրբ Պետրոս և Պողոս"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -67,7 +70,8 @@
   "historicalNote": {
    "ru": "Утрачена. Не путать с католическим храмом.",
    "en": "Lost. Not to be confused with the Catholic church.",
-   "ka": "დაკარგული. არ უნდა აგვერიოს კათოლიკურ ეკლესიაში."
+   "ka": "დაკარგული. არ უნდა აგვერიოს კათოლიკურ ეკლესიაში.",
+   "hy": "Կորսված է։ Չշփոթել կաթոլիկ եկեղեցու հետ։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -84,7 +88,8 @@
   "name": {
    "ka": "ავლაბრის მთავარანგელოზის",
    "ru": "Архангелов в Авлабаре",
-   "en": "Archangel in Avlabari"
+   "en": "Archangel in Avlabari",
+   "hy": "Հավլաբարի Հրեշտակապետաց"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -107,7 +112,8 @@
   "historicalNote": {
    "ru": "Утрачена в советский период.",
    "en": "Lost during the Soviet period.",
-   "ka": "დაკარგული საბჭოთა პერიოდში."
+   "ka": "დაკარგული საბჭოთა პერიოდში.",
+   "hy": "Կորսվել է խորհրդային շրջանում։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -124,7 +130,8 @@
   "name": {
    "ka": "ანჩისხატის ტაძარის",
    "ru": "Анчисхати (Рождества Девы Марии)",
-   "en": "Anchiskhati Basilica"
+   "en": "Anchiskhati Basilica",
+   "hy": "Անչիսխաթի (Սուրբ Աստվածածնի ծննդյան)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -147,7 +154,8 @@
   "historicalNote": {
    "ru": "Древнейшая сохранившаяся церковь Тбилиси (VI в.).",
    "en": "Oldest preserved church in Tbilisi (6th century).",
-   "ka": "თბილისის უძველესი შემორჩენილი ეკლესია (VI ს.)."
+   "ka": "თბილისის უძველესი შემორჩენილი ეკლესია (VI ს.).",
+   "hy": "Թբիլիսիի պահպանված ամենահին եկեղեցին (VI դ.)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -164,7 +172,8 @@
   "name": {
    "ka": "კვირაცხოვლობის წმ. თომა მოციქულის",
    "ru": "Св. Фомы (Айсорская)",
-   "en": "St. Thomas the Apostle (Aysor/Assyrian)"
+   "en": "St. Thomas the Apostle (Aysor/Assyrian)",
+   "hy": "Սուրբ Թովմա (Ասորական)"
   },
   "confession": "assyrian",
   "confessionRaw": "Kukia/Vera area",
@@ -181,13 +190,15 @@
   "note": {
    "ru": "айсоров (ассирийцев)",
    "en": "Aisors",
-   "ka": "აისორების"
+   "ka": "აისორების",
+   "hy": "ասորիների"
   },
   "confidence": "low_approx",
   "historicalNote": {
    "ru": "Исторический храм общины ассирийцев (айсоров). Уничтожен.",
    "en": "Historical church of the Assyrian (Aisor) community. Destroyed.",
-   "ka": "ასურული (აისორების) თემის ისტორიული ეკლესია. განადგურებული."
+   "ka": "ასურული (აისორების) თემის ისტორიული ეკლესია. განადგურებული.",
+   "hy": "Ասորիների համայնքի պատմական եկեղեցին։ Ոչնչացվել է։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -204,7 +215,8 @@
   "name": {
    "ka": "ბაპტისტების თემის",
    "ru": "Баптистской общины",
-   "en": "Baptist Community"
+   "en": "Baptist Community",
+   "hy": "Մկրտական (բապտիստական) համայնքի"
   },
   "confession": "baptist",
   "confessionRaw": "Baptist",
@@ -227,7 +239,8 @@
   "historicalNote": {
    "ru": "Молитвенный дом. В 1920-е годы община преследовалась.",
    "en": "House of prayer. In the 1920s, the community was persecuted.",
-   "ka": "სამლოცველო სახლი. 1920-იან წლებში თემი იდევნებოდა."
+   "ka": "სამლოცველო სახლი. 1920-იან წლებში თემი იდევნებოდა.",
+   "hy": "Աղոթատուն։ 1920-ական թթ. համայնքը ենթարկվել է հալածանքների։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -244,7 +257,8 @@
   "name": {
    "ka": "წმ. ეკატერინეს",
    "ru": "Св. Екатерины (Греческая)",
-   "en": "St. Catherine (Greek)"
+   "en": "St. Catherine (Greek)",
+   "hy": "Սուրբ Եկատերինա (Հունական)"
   },
   "confession": "greek_orthodox",
   "confessionRaw": "Greek Orthodox",
@@ -261,13 +275,15 @@
   "note": {
    "ru": "греков",
    "en": "Greeks",
-   "ka": "ბერძნების"
+   "ka": "ბერძნების",
+   "hy": "հույների"
   },
   "confidence": "low_district",
   "historicalNote": {
    "ru": "Греческий приход.",
    "en": "Greek parish.",
-   "ka": "ბერძნული სამრევლო."
+   "ka": "ბერძნული სამრევლო.",
+   "hy": "Հունական ծուխ։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -284,7 +300,8 @@
   "name": {
    "ka": "ევანგელისტურ-ლუთერანული",
    "ru": "Евангелическо-Лютеранская (Кирха)",
-   "en": "Evangelical Lutheran Kirche"
+   "en": "Evangelical Lutheran Kirche",
+   "hy": "Ավետարանական-Լյութերական (Կիրխա)"
   },
   "confession": "lutheran",
   "confessionRaw": "Lutheran",
@@ -301,13 +318,15 @@
   "note": {
    "ru": "1875–1921 (венчания), 1873–1916 (смерти)",
    "en": "1875-1921 (marriage), 1873-1916 (death)",
-   "ka": "1875-1921 (ჯვრისწერა), 1873-1916 (გარდაცვალება)"
+   "ka": "1875-1921 (ჯვრისწერა), 1873-1916 (გარდაცვალება)",
+   "hy": "1875–1921 (պսակադրություններ), 1873–1916 (մահեր)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Уничтожена в 1940-х годах немецкими военнопленными по приказу Советов.",
    "en": "Destroyed in the 1940s by German prisoners of war on the orders of the Soviets.",
-   "ka": "განადგურდა 1940-იან წლებში გერმანელი სამხედრო ტყვეების მიერ საბჭოთა ბრძანებით."
+   "ka": "განადგურდა 1940-იან წლებში გერმანელი სამხედრო ტყვეების მიერ საბჭოთა ბრძანებით.",
+   "hy": "Ոչնչացվել է 1940-ական թթ. գերմանացի ռազմագերիների կողմից՝ խորհրդային իշխանությունների հրամանով։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -324,7 +343,8 @@
   "name": {
    "ka": "წმ. ნიკოლოზის",
    "ru": "Св. Николая (Греческая)",
-   "en": "St. Nicholas (Greek)"
+   "en": "St. Nicholas (Greek)",
+   "hy": "Սուրբ Նիկողայոս (Հունական)"
   },
   "confession": "greek_orthodox",
   "confessionRaw": "Greek Orthodox",
@@ -341,7 +361,8 @@
   "note": {
    "ru": "греков",
    "en": "Greeks",
-   "ka": "ბერძნების"
+   "ka": "ბერძნების",
+   "hy": "հույների"
   },
   "confidence": "low",
   "historicalNote": {
@@ -364,7 +385,8 @@
   "name": {
    "ka": "დიდუბის ღვთისმშობლის შობის",
    "ru": "Рождества Богородицы в Дидубе",
-   "en": "Didube Virgin Mary"
+   "en": "Didube Virgin Mary",
+   "hy": "Դիդուբեի Սուրբ Աստվածածնի ծննդյան"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -387,7 +409,8 @@
   "historicalNote": {
    "ru": "Ныне Пантеон общественных деятелей.",
    "en": "Now the Pantheon of Public Figures.",
-   "ka": "ამჟამად საზოგადო მოღვაწეთა პანთეონი."
+   "ka": "ამჟამად საზოგადო მოღვაწეთა პანთეონი.",
+   "hy": "Այժմ՝ հասարակական գործիչների պանթեոն։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -404,7 +427,8 @@
   "name": {
    "ka": "სინაგოგა",
    "ru": "Большая Синагога",
-   "en": "Great Synagogue"
+   "en": "Great Synagogue",
+   "hy": "Մեծ սինագոգ"
   },
   "confession": "jewish",
   "confessionRaw": "Jewish",
@@ -427,7 +451,8 @@
   "historicalNote": {
    "ru": "Действующая синагога ахалцихских евреев.",
    "en": "Operating synagogue of Akhalcikhian Jews.",
-   "ka": "ახალციხელი ებრაელების მოქმედი სინაგოგა."
+   "ka": "ახალციხელი ებრაელების მოქმედი სინაგოგა.",
+   "hy": "Ախալցխայի հրեաների գործող սինագոգը։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -444,7 +469,8 @@
   "name": {
    "ka": "ვერის წმ. იოანე ღვთისმეტყველის",
    "ru": "Иоанна Богослова на Вере",
-   "en": "Vera St. John the Theologian"
+   "en": "Vera St. John the Theologian",
+   "hy": "Վերայի Սուրբ Հովհաննես Աստվածաբան"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -467,7 +493,8 @@
   "historicalNote": {
    "ru": "Исторический храм в районе Вера.",
    "en": "Historical church in Vera district.",
-   "ka": "ისტორიული ეკლესია ვერის რაიონში."
+   "ka": "ისტორიული ეკლესია ვერის რაიონში.",
+   "hy": "Պատմական եկեղեցի Վերա թաղամասում։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -484,7 +511,8 @@
   "name": {
    "ka": "ვერის წმ. ნიკოლოზის",
    "ru": "Св. Николая на Вере",
-   "en": "Vera St. Nicholas"
+   "en": "Vera St. Nicholas",
+   "hy": "Վերայի Սուրբ Նիկողայոս"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -524,7 +552,8 @@
   "name": {
    "ka": "იერუსალიმის ჯვრის ამაღლების",
    "ru": "Воздвижения Креста Иерусалимского",
-   "en": "Jerusalem Cross Elevation"
+   "en": "Jerusalem Cross Elevation",
+   "hy": "Երուսաղեմի Խաչվերաց"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -547,7 +576,8 @@
   "historicalNote": {
    "ru": "Джварис Мама, бывшее подворье Иерусалимского патриархата.",
    "en": "Jvaris Mama, former dependency of the Jerusalem Patriarchate.",
-   "ka": "ჯვარის მამა, იერუსალიმის საპატრიარქოს ყოფილი მეტოქი."
+   "ka": "ჯვარის მამა, იერუსალიმის საპატრიარქოს ყოფილი მეტოქი.",
+   "hy": "Ջվարիս Մամա, Երուսաղեմի պատրիարքության նախկին վանատունը (պոդվորյե)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -564,7 +594,8 @@
   "name": {
    "ka": "წმ. ილია წინასწარმეტყველის",
    "ru": "Ильи Пророка",
-   "en": "St. Elijah the Prophet"
+   "en": "St. Elijah the Prophet",
+   "hy": "Սուրբ Եղիա մարգարե"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -604,7 +635,8 @@
   "name": {
    "ka": "ღვთისმშობლის მიძინების (კათოლიკური)",
    "ru": "Вознесения Девы Марии (Католическая)",
-   "en": "Catholic Assumption of Virgin Mary"
+   "en": "Catholic Assumption of Virgin Mary",
+   "hy": "Սուրբ Աստվածածնի Վերափոխման (Կաթոլիկ)"
   },
   "confession": "roman_catholic",
   "confessionRaw": "Roman Catholic",
@@ -621,13 +653,15 @@
   "note": {
    "ru": "смерти 1839–; венчания 1894–; рождения 1796–1844",
    "en": "Death 1839-; Marriage 1894-; Birth 1796-1844",
-   "ka": "გარდაცვ. 1839-; ჯვრისწერა 1894-; დაბადება 1796-1844"
+   "ka": "გარდაცვ. 1839-; ჯვრისწერა 1894-; დაბადება 1796-1844",
+   "hy": "մահեր 1839–, պսակադրություններ 1894–, ծնունդներ 1796–1844"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Кафедральный католический собор. Старое здание разрушено, восстановлено в 1999 г.",
    "en": "Catholic Cathedral. Old building destroyed, restored in 1999.",
-   "ka": "კათოლიკური საკათედრო ტაძარი. ძველი შენობა დანგრეულია, აღდგენილია 1999 წელს."
+   "ka": "კათოლიკური საკათედრო ტაძარი. ძველი შენობა დანგრეულია, აღდგენილია 1999 წელს.",
+   "hy": "Կաթոլիկ մայր տաճար։ Հին շենքը քանդվել է, վերականգնվել է 1999 թ.։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -644,7 +678,8 @@
   "name": {
    "ka": "წმ. პეტრეს და პავლეს (კათოლიკური)",
    "ru": "Петра и Павла (Католическая)",
-   "en": "Catholic Sts. Peter and Paul"
+   "en": "Catholic Sts. Peter and Paul",
+   "hy": "Սուրբ Պետրոս և Պողոս (Կաթոլիկ)"
   },
   "confession": "roman_catholic",
   "confessionRaw": "Roman Catholic",
@@ -667,7 +702,8 @@
   "historicalNote": {
    "ru": "Построена за счет польской католической общины.",
    "en": "Built with funds from the Polish Catholic community.",
-   "ka": "აშენებულია პოლონური კათოლიკური თემის სახსრებით."
+   "ka": "აშენებულია პოლონური კათოლიკური თემის სახსრებით.",
+   "hy": "Կառուցվել է լեհական կաթոլիկ համայնքի միջոցներով։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -684,7 +720,8 @@
   "name": {
    "ka": "კალოუბნის ღვთისმშობლის",
    "ru": "Калоубанской Богоматери",
-   "en": "Kaloubani Virgin Mary"
+   "en": "Kaloubani Virgin Mary",
+   "hy": "Կալոուբանիի Սուրբ Աստվածածին"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -707,7 +744,8 @@
   "historicalNote": {
    "ru": "Снесена в советское время, находилась в районе нынешнего кинотеатра Руставели.",
    "en": "Demolished in Soviet times, located in the area of the current Rustaveli Cinema.",
-   "ka": "დაინგრა საბჭოთა დროს, მდებარეობდა ამჟამინდელი რუსთაველის კინოთეატრის მიდა მიმდებარე ტერიტორიაზე."
+   "ka": "დაინგრა საბჭოთა დროს, მდებარეობდა ამჟამინდელი რუსთაველის კინოთეატრის მიდა მიმდებარე ტერიტორიაზე.",
+   "hy": "Քանդվել է խորհրդային շրջանում, գտնվել է ներկայիս «Ռուսթավելի» կինոթատրոնի տարածքում։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -724,7 +762,8 @@
   "name": {
    "ka": "კუკიის წმ. ალექსანდრე ნეველის",
    "ru": "Св. Александра Невского (Кукия)",
-   "en": "Kukia St. Alexander Nevsky"
+   "en": "Kukia St. Alexander Nevsky",
+   "hy": "Սուրբ Ալեքսանդր Նևսկի (Կուկիա)"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian)",
@@ -747,7 +786,8 @@
   "historicalNote": {
    "ru": "Единственный полностью русский православный храм Тбилиси (богослужения на ц.-славянском).",
    "en": "The only fully Russian Orthodox church in Tbilisi (services in Church Slavonic).",
-   "ka": "ერთადერთი მთლიანად რუსული მართლმადიდებლური ეკლესია თბილისში (წირვა-ლოცვა საეკლესიო სლავურ ენაზე)."
+   "ka": "ერთადერთი მთლიანად რუსული მართლმადიდებლური ეკლესია თბილისში (წირვა-ლოცვა საეკლესიო სლავურ ენაზე).",
+   "hy": "Թբիլիսիի միակ ամբողջությամբ ռուս ուղղափառ եկեղեցին (ժամերգությունները՝ եկեղեցասլավոներենով)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -764,7 +804,8 @@
   "name": {
    "ka": "კუკიის წმ. ნიკოლოზის",
    "ru": "Св. Николая (Кукия)",
-   "en": "Kukia St. Nicholas"
+   "en": "Kukia St. Nicholas",
+   "hy": "Սուրբ Նիկողայոս (Կուկիա)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -787,7 +828,8 @@
   "historicalNote": {
    "ru": "Располагается на Кукийском кладбище.",
    "en": "Located in Kukia cemetery.",
-   "ka": "მდებარეობს კუკიის სასაფლაოზე."
+   "ka": "მდებარეობს კუკიის სასაფლაოზე.",
+   "hy": "Գտնվում է Կուկիայի գերեզմանատանը։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -804,7 +846,8 @@
   "name": {
    "ka": "კუკიის წმ. ნინოს",
    "ru": "Св. Нино (Кукия)",
-   "en": "Kukia St. Nino"
+   "en": "Kukia St. Nino",
+   "hy": "Սուրբ Նինո (Կուկիա)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -827,7 +870,8 @@
   "historicalNote": {
    "ru": "Кукийское кладбище.",
    "en": "Kukia cemetery.",
-   "ka": "კუკიის სასაფლაო."
+   "ka": "კუკიის სასაფლაო.",
+   "hy": "Կուկիայի գերեզմանատուն։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -844,7 +888,8 @@
   "name": {
    "ka": "კუკიის წმ. იოანე ნათლისმცემლის",
    "ru": "Иоанна Крестителя (Кукия)",
-   "en": "Kukia St. John the Baptist"
+   "en": "Kukia St. John the Baptist",
+   "hy": "Սուրբ Հովհաննես Մկրտիչ (Կուկիա)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -884,7 +929,8 @@
   "name": {
    "ka": "მალაკნების სამლოცველო",
    "ru": "Молитвенный дом молокан",
-   "en": "Molokan Shrine"
+   "en": "Molokan Shrine",
+   "hy": "Մոլոկանների աղոթատուն"
   },
   "confession": "molokan",
   "confessionRaw": "Molokan (Spiritual Christian)",
@@ -907,7 +953,8 @@
   "historicalNote": {
    "ru": "Район исторического поселения молокан (Молоканский базар).",
    "en": "Area of historical Molokan settlement (Molokan Bazaar).",
-   "ka": "ისტორიული მოლოკანების დასახლების ტერიტორია (მოლოკანის ბაზარი)."
+   "ka": "ისტორიული მოლოკანების დასახლების ტერიტორია (მოლოკანის ბაზარი).",
+   "hy": "Մոլոկանների պատմական բնակության թաղամաս (Մոլոկանների շուկա)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -924,7 +971,8 @@
   "name": {
    "ka": "მეტეხის ღვთისმშობლის",
    "ru": "Метехской Богоматери (тюремная)",
-   "en": "Metekhi Virgin Mary (Prison)"
+   "en": "Metekhi Virgin Mary (Prison)",
+   "hy": "Մետեխիի Սուրբ Աստվածածին (բանտային)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -941,13 +989,15 @@
   "note": {
    "ru": "тюрьмы",
    "en": "prison's",
-   "ka": "ციხის"
+   "ka": "ციხის",
+   "hy": "բանտի"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Использовалась как церковь для заключенных Метехского замка.",
    "en": "Used as a church for prisoners of Metekhi Castle.",
-   "ka": "გამოიყენებოდა როგორც ეკლესია მეთეხის ციხის პატიმრებისთვის."
+   "ka": "გამოიყენებოდა როგორც ეკლესია მეთეხის ციხის პატიმრებისთვის.",
+   "hy": "Ծառայել է որպես եկեղեցի Մետեխիի ամրոցի կալանավորների համար։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -964,7 +1014,8 @@
   "name": {
    "ka": "მისიონერების (I)",
    "ru": "Миссионерская (I)",
-   "en": "Missionary Church (I)"
+   "en": "Missionary Church (I)",
+   "hy": "Միսիոներական (I)"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian)",
@@ -987,7 +1038,8 @@
   "historicalNote": {
    "ru": "Храм Общества восстановления православия на Кавказе.",
    "en": "Church of the Society for the Restoration of Orthodoxy in the Caucasus.",
-   "ka": "კავკასიაში მართლმადიდებლობის აღდგენის საზოგადოების ეკლესია."
+   "ka": "კავკასიაში მართლმადიდებლობის აღდგენის საზოგადოების ეკლესია.",
+   "hy": "Կովկասում ուղղափառության վերականգնման ընկերության եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1004,7 +1056,8 @@
   "name": {
    "ka": "მისიონერების (II)",
    "ru": "Миссионерская (II)",
-   "en": "Missionary Church (II)"
+   "en": "Missionary Church (II)",
+   "hy": "Միսիոներական (II)"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian)",
@@ -1044,7 +1097,8 @@
   "name": {
    "ka": "მთავარანგელოზის",
    "ru": "Архангела Михайловской больницы",
-   "en": "Archangel of Mikhailov Hospital"
+   "en": "Archangel of Mikhailov Hospital",
+   "hy": "Միխայլովյան հիվանդանոցի Հրեշտակապետաց"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian)",
@@ -1061,13 +1115,15 @@
   "note": {
    "ru": "Михайловской больницы",
    "en": "Mikhailov hospital's",
-   "ka": "მიხაილოვის საავადმყოფოს"
+   "ka": "მიხაილოვის საავადმყოფოს",
+   "hy": "Միխայլովյան հիվանդանոցի"
   },
   "confidence": "medium",
   "historicalNote": {
    "ru": "Домовая больничная церковь.",
    "en": "House church of the hospital.",
-   "ka": "საავადმყოფოს სამლოცველო."
+   "ka": "საავადმყოფოს სამლოცველო.",
+   "hy": "Հիվանդանոցային ներտնային եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1084,7 +1140,8 @@
   "name": {
    "ka": "წმ. მიხეილ ტვერელის",
    "ru": "Св. Михаила Тверского",
-   "en": "St. Michael of Tver"
+   "en": "St. Michael of Tver",
+   "hy": "Սուրբ Միխայիլ Տվերցի"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian)",
@@ -1107,7 +1164,8 @@
   "historicalNote": {
    "ru": "Построена русским архитектором, восстановлена в постсоветское время.",
    "en": "Built by a Russian architect, restored in post-Soviet times.",
-   "ka": "აშენებულია რუსი არქიტექტორის მიერ, აღდგენილია პოსტსაბჭოთა პერიოდში."
+   "ka": "აშენებულია რუსი არქიტექტორის მიერ, აღდგენილია პოსტსაბჭოთა პერიოდში.",
+   "hy": "Կառուցվել է ռուս ճարտարապետի կողմից, վերականգնվել է հետխորհրդային շրջանում։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1124,7 +1182,8 @@
   "name": {
    "ka": "მთაწმინდის მაცხოვრის ფერისცვალების",
    "ru": "Спасо-Преображенская (Мтацминда)",
-   "en": "Mtatsminda Transfiguration"
+   "en": "Mtatsminda Transfiguration",
+   "hy": "Սուրբ Պայծառակերպության (Մթածմինդա)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -1147,7 +1206,8 @@
   "historicalNote": {
    "ru": "Часть комплекса на горе Мтацминда.",
    "en": "Part of the complex on Mount Mtatsminda.",
-   "ka": "მთაწმინდის მთაზე არსებული კომპლექსის ნაწილი."
+   "ka": "მთაწმინდის მთაზე არსებული კომპლექსის ნაწილი.",
+   "hy": "Մթածմինդա լեռան վրա գտնվող համալիրի մի մասը։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1164,7 +1224,8 @@
   "name": {
    "ka": "მთაწმინდის მამადავითის",
    "ru": "Мамадавити (Мтацминда)",
-   "en": "Mamadaviti (Mtatsminda)"
+   "en": "Mamadaviti (Mtatsminda)",
+   "hy": "Մամադավիթի (Մթածմինդա)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -1187,7 +1248,8 @@
   "historicalNote": {
    "ru": "Церковь Св. Давида Гареджийского (Пантеон).",
    "en": "Church of St. David Gareji (Pantheon).",
-   "ka": "წმ. დავით გარეჯელის ეკლესია (პანთეონი)."
+   "ka": "წმ. დავით გარეჯელის ეკლესია (პანთეონი).",
+   "hy": "Սուրբ Դավիթ Գարեջեցու եկեղեցի (Պանթեոն)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1204,7 +1266,8 @@
   "name": {
    "ka": "ნაძალადევის ივერიის ღვთისმშობლის",
    "ru": "Иверской Богоматери (Надзаладеви)",
-   "en": "Nadzaladevi Iveria Virgin Mary"
+   "en": "Nadzaladevi Iveria Virgin Mary",
+   "hy": "Իվերիայի Սուրբ Աստվածածին (Նաձալադևի)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -1227,7 +1290,8 @@
   "historicalNote": {
    "ru": "Исторический рабочий район (Нахаловка).",
    "en": "Historical working-class district (Nakhalovka).",
-   "ka": "ისტორიული მუშათა რაიონი (ნახალოვკა)."
+   "ka": "ისტორიული მუშათა რაიონი (ნახალოვკა).",
+   "hy": "Պատմական բանվորական թաղամաս (Նախալովկա)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1244,7 +1308,8 @@
   "name": {
    "ka": "ნავთლუღის წმ. ბარბარეს",
    "ru": "Св. Варвары (Навтлуги)",
-   "en": "Navtlughi St. Barbara"
+   "en": "Navtlughi St. Barbara",
+   "hy": "Սուրբ Վարվառա (Նավթլուղ)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -1267,7 +1332,8 @@
   "historicalNote": {
    "ru": "Действующий храм в районе старого Навтлуги.",
    "en": "Active church in the area of old Navtlughi.",
-   "ka": "მოქმედი ეკლესია ძველი ნავთლუღის ტერიტორიაზე."
+   "ka": "მოქმედი ეკლესია ძველი ნავთლუღის ტერიტორიაზე.",
+   "hy": "Գործող եկեղեցի հին Նավթլուղի շրջանում։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1284,7 +1350,8 @@
   "name": {
    "ka": "ორბელიანთკარის წმ. ნიკოლოზის",
    "ru": "Св. Николая Орбелиани",
-   "en": "Orbelianubani St. Nicholas"
+   "en": "Orbelianubani St. Nicholas",
+   "hy": "Օրբելիանիի Սուրբ Նիկողայոս"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -1307,7 +1374,8 @@
   "historicalNote": {
    "ru": "Снесена/перестроена.",
    "en": "Demolished/rebuilt.",
-   "ka": "დანგრეული/აღდგენილი."
+   "ka": "დანგრეული/აღდგენილი.",
+   "hy": "Քանդվել կամ վերակառուցվել է։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1324,7 +1392,8 @@
   "name": {
    "ka": "ამიერკავკასიის რკინიგზელთა",
    "ru": "Св. Константина и Елены (Железнодорожная)",
-   "en": "Transcaucasian Railway St. Constantine and Helena"
+   "en": "Transcaucasian Railway St. Constantine and Helena",
+   "hy": "Սուրբ Կոստանդին և Հեղինե (Երկաթուղային)"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian)",
@@ -1341,13 +1410,15 @@
   "note": {
    "ru": "во имя свв. Константина и Елены",
    "en": "named after Saints Constantine and Helen",
-   "ka": "წმ. კონსტანტინეს და ელენეს სახელობის"
+   "ka": "წმ. კონსტანტინეს და ელენეს სახელობის",
+   "hy": "հանուն սբ. Կոստանդինի և Հեղինեի"
   },
   "confidence": "low_approx",
   "historicalNote": {
    "ru": "Храм рабочих Закавказской Ж/Д.",
    "en": "Church of the Transcaucasian Railway workers.",
-   "ka": "ამიერკავკასიის რკინიგზის მუშათა ეკლესია."
+   "ka": "ამიერკავკასიის რკინიგზის მუშათა ეკლესია.",
+   "hy": "Անդրկովկասյան երկաթուղու բանվորների եկեղեցին։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1364,7 +1435,8 @@
   "name": {
    "ka": "ვაჟთა (I) გიმნაზიის",
    "ru": "1-й Мужской гимназии",
-   "en": "First Boys' Gymnasium"
+   "en": "First Boys' Gymnasium",
+   "hy": "Արական 1-ին գիմնազիայի"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian)",
@@ -1387,7 +1459,8 @@
   "historicalNote": {
    "ru": "Домовая церковь в здании классической гимназии (ныне 1-я школа).",
    "en": "House church in the classical gymnasium building (now 1st school).",
-   "ka": "სახლის ეკლესია კლასიკური გიმნაზიის შენობაში (ამჟამად 1-ლი სკოლა)."
+   "ka": "სახლის ეკლესია კლასიკური გიმნაზიის შენობაში (ამჟამად 1-ლი სკოლა).",
+   "hy": "Տնային եկեղեցի դասական գիմնազիայի շենքում (այժմ՝ 1-ին դպրոց)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1404,7 +1477,8 @@
   "name": {
    "ka": "მიქაელ მთავარანგელოზის",
    "ru": "Михаила Архангела (Военной гимназии)",
-   "en": "Archangel Michael (Military Gymnasium)"
+   "en": "Archangel Michael (Military Gymnasium)",
+   "hy": "Միքայել Հրեշտակապետի (Ռազմական գիմնազիայի)"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1421,13 +1495,15 @@
   "note": {
    "ru": "военной гимназии",
    "en": "military gymnasium's",
-   "ka": "სამხედრო გიმნაზიის"
+   "ka": "სამხედრო გიმნაზიის",
+   "hy": "ռազմական գիմնազիայի"
   },
   "confidence": "medium",
   "historicalNote": {
    "ru": "Домовая церковь военного ведомства.",
    "en": "House church of the military department.",
-   "ka": "სამხედრო უწყების კარის ეკლესია."
+   "ka": "სამხედრო უწყების კარის ეკლესია.",
+   "hy": "Ռազմական գերատեսչության տնային եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1444,7 +1520,8 @@
   "name": {
    "ka": "წმ. ანდრია პირველწოდებულის",
    "ru": "Андрея Первозванного (Духовной Семинарии)",
-   "en": "St. Andrew (Theological Seminary)"
+   "en": "St. Andrew (Theological Seminary)",
+   "hy": "Սուրբ Անդրեաս Նախակոչի (Հոգևոր ճեմարանի)"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian)",
@@ -1461,13 +1538,15 @@
   "note": {
    "ru": "духовной семинарии",
    "en": "Theological Seminary's",
-   "ka": "სასულიერო სემინარიის"
+   "ka": "სასულიერო სემინარიის",
+   "hy": "հոգևոր ճեմարանի"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "В здании старой семинарии (ныне Музей Искусств).",
    "en": "In the building of the old seminary (now the Museum of Arts).",
-   "ka": "ძველი სასულიერო სემინარიის შენობაში (ამჟამად ხელოვნების მუზეუმი)."
+   "ka": "ძველი სასულიერო სემინარიის შენობაში (ამჟამად ხელოვნების მუზეუმი).",
+   "hy": "Հին ճեմարանի շենքում (այժմ՝ Արվեստի թանգարան)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1484,7 +1563,8 @@
   "name": {
    "ka": "თავად მიხეილ ნიკოლოზის ძის სამხედრო სასწავლებლის",
    "ru": "Военного училища Вел. Кн. Михаила Николаевича",
-   "en": "Grand Duke Michael Nikolaevich Military School"
+   "en": "Grand Duke Michael Nikolaevich Military School",
+   "hy": "Մեծ Իշխան Միխայիլ Նիկոլաևիչի ռազմական ուսումնարանի"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1507,7 +1587,8 @@
   "historicalNote": {
    "ru": "Домовая церковь училища.",
    "en": "House church of the school.",
-   "ka": "სასწავლებლის სახლის ეკლესია."
+   "ka": "სასწავლებლის სახლის ეკლესია.",
+   "hy": "Ուսումնարանի տնային եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1524,7 +1605,8 @@
   "name": {
    "ka": "ფეხოსან იუნკერთა სასწავლებლის",
    "ru": "Пехотного юнкерского училища",
-   "en": "Infantry Junker School"
+   "en": "Infantry Junker School",
+   "hy": "Հետևակային յունկերական ուսումնարանի"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1547,7 +1629,8 @@
   "historicalNote": {
    "ru": "Домовая церковь.",
    "en": "House church.",
-   "ka": "სახლის ეკლესია."
+   "ka": "სახლის ეკლესია.",
+   "hy": "Տնային եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1564,7 +1647,8 @@
   "name": {
    "ka": "წმ. ალექსანდრე ნეველის",
    "ru": "Св. Александра Невского (Военного госпиталя)",
-   "en": "St. Alexander Nevsky (Military Hospital)"
+   "en": "St. Alexander Nevsky (Military Hospital)",
+   "hy": "Սուրբ Ալեքսանդր Նևսկու (Զինվորական հոսպիտալի)"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1581,13 +1665,15 @@
   "note": {
    "ru": "военного госпиталя",
    "en": "Military Hospital's",
-   "ka": "სამხედრო ჰოსპიტალის"
+   "ka": "სამხედრო ჰოსპიტალის",
+   "hy": "զինվորական հոսպիտալի"
   },
   "confidence": "medium",
   "historicalNote": {
    "ru": "Храм при госпитале (не путать с главным собором).",
    "en": "Church at the hospital (not to be confused with the main cathedral).",
-   "ka": "ეკლესია ჰოსპიტალთან (არ უნდა აგვერიოს მთავარ საკათედრო ტაძარში)."
+   "ka": "ეკლესია ჰოსპიტალთან (არ უნდა აგვერიოს მთავარ საკათედრო ტაძარში).",
+   "hy": "Հոսպիտալին կից եկեղեցի (չշփոթել գլխավոր մայր տաճարի հետ)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1604,7 +1690,8 @@
   "name": {
    "ka": "კადეტთა კორპუსის მთავარანგელოზის",
    "ru": "Архангельская Кадетского корпуса",
-   "en": "Cadet Corps Archangel"
+   "en": "Cadet Corps Archangel",
+   "hy": "Կադետական կորպուսի Հրեշտակապետաց"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1627,7 +1714,8 @@
   "historicalNote": {
    "ru": "Уничтожена вместе с перестройкой корпуса.",
    "en": "Destroyed along with the reconstruction of the building.",
-   "ka": "განადგურდა შენობის რეკონსტრუქციასთან ერთად."
+   "ka": "განადგურდა შენობის რეკონსტრუქციასთან ერთად.",
+   "hy": "Ոչնչացվել է կորպուսի վերակառուցման ժամանակ։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1644,7 +1732,8 @@
   "name": {
    "ka": "ლეიბგრენადერთა ერევნის მე-13 პოლკის",
    "ru": "13-го Лейб-гренадерского Эриванского полка",
-   "en": "13th Erivan Grenadier Regiment"
+   "en": "13th Erivan Grenadier Regiment",
+   "hy": "Երևանյան 13-րդ լեյբ-գրենադերական գնդի"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1667,7 +1756,8 @@
   "historicalNote": {
    "ru": "Храм Петра и Павла в Манглиси. Снесен в 1930-х.",
    "en": "Church of Saints Peter and Paul in Manglisi. Demolished in the 1930s.",
-   "ka": "პეტრე-პავლეს ეკლესია მანგლისში. დაანგრიეს 1930-იან წლებში."
+   "ka": "პეტრე-პავლეს ეკლესია მანგლისში. დაანგრიეს 1930-იან წლებში.",
+   "hy": "Պետրոս և Պողոս եկեղեցին Մանգլիսում։ Քանդվել է 1930-ականներին։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1684,7 +1774,8 @@
   "name": {
    "ka": "კავკასიის არმიის გრენადერთა მე-14 ქართული პოლკის",
    "ru": "14-го Грузинского гренадерского полка",
-   "en": "14th Georgian Grenadier Regiment"
+   "en": "14th Georgian Grenadier Regiment",
+   "hy": "Վրացական 14-րդ գրենադերական գնդի"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1707,7 +1798,8 @@
   "historicalNote": {
    "ru": "Дислокация в Белом Ключе.",
    "en": "Deployment in Bely Klyuch.",
-   "ka": "დისლოკაცია ბელი კლიუჩში."
+   "ka": "დისლოკაცია ბელი კლიუჩში.",
+   "hy": "Տեղակայումը՝ Բելի Կլյուչում։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1724,7 +1816,8 @@
   "name": {
    "ka": "კავკასიის არმიის გრენადერთა მე-15 ქართული პოლკის",
    "ru": "15-го Тифлисского гренадерского полка",
-   "en": "15th Tiflis Grenadier Regiment"
+   "en": "15th Tiflis Grenadier Regiment",
+   "hy": "Թիֆլիսի 15-րդ գրենադերական գնդի"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1747,7 +1840,8 @@
   "historicalNote": {
    "ru": "Полковая церковь гарнизона.",
    "en": "Regimental church of the garrison.",
-   "ka": "გარნიზონის პოლკის ეკლესია."
+   "ka": "გარნიზონის პოლკის ეკლესია.",
+   "hy": "Կայազորի գնդային եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1764,7 +1858,8 @@
   "name": {
    "ka": "კავკასიის არმიის გრენადერთა მე-16 ქართული პოლკის",
    "ru": "16-го Мингрельского гренадерского полка",
-   "en": "16th Mingrelian Grenadier Regiment"
+   "en": "16th Mingrelian Grenadier Regiment",
+   "hy": "Մեգրելական 16-րդ գրենադերական գնդի"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1787,7 +1882,8 @@
   "historicalNote": {
    "ru": "Казарменная домовая церковь.",
    "en": "Barracks house church.",
-   "ka": "ყაზარმის სახლის ეკლესია."
+   "ka": "ყაზარმის სახლის ეკლესია.",
+   "hy": "Զորանոցային տնային եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1804,7 +1900,8 @@
   "name": {
    "ka": "დრაგუნთა მე-16 პოლკის ღვთისმშობლის",
    "ru": "16-го драгунского полка (Богородицы)",
-   "en": "16th Dragoon Regiment (Virgin Mary)"
+   "en": "16th Dragoon Regiment (Virgin Mary)",
+   "hy": "16-րդ դրագունական գնդի (Սուրբ Աստվածածնի)"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1827,7 +1924,8 @@
   "historicalNote": {
    "ru": "Полковая церковь (Тверской/Нижегородский гарнизоны).",
    "en": "Regimental church (Tver/Nizhny Novgorod garrisons).",
-   "ka": "პოლკის ეკლესია (ტვერის/ნიჟნი ნოვგოროდის გარნიზონები)."
+   "ka": "პოლკის ეკლესია (ტვერის/ნიჟნი ნოვგოროდის გარნიზონები).",
+   "hy": "Գնդային եկեղեցի (Տվերի/Նիժնի Նովգորոդի կայազորներ)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1844,7 +1942,8 @@
   "name": {
    "ka": "დრაგუნთა მე-17 პოლკის",
    "ru": "17-го драгунского (Нижегородского) полка",
-   "en": "17th Nizhegorod Dragoon Regiment"
+   "en": "17th Nizhegorod Dragoon Regiment",
+   "hy": "17-րդ դրագունական (Նիժնի Նովգորոդի) գնդի"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1884,7 +1983,8 @@
   "name": {
    "ka": "ტვერის დრაგუნთა 43-ე პოლკის",
    "ru": "43-го Тверского драгунского полка",
-   "en": "43rd Tver Dragoon Regiment"
+   "en": "43rd Tver Dragoon Regiment",
+   "hy": "Տվերի 43-րդ դրագունական գնդի"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1907,7 +2007,8 @@
   "historicalNote": {
    "ru": "Базировались в Царских Колодцах.",
    "en": "Based in Tsarskie Kolodtsy.",
-   "ka": "ბაზირებული იყო ცარსკიე კოლოდცში."
+   "ka": "ბაზირებული იყო ცარსკიე კოლოდცში.",
+   "hy": "Տեղակայված էին Ցարսկիե Կոլոդցիում։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -1924,7 +2025,8 @@
   "name": {
    "ka": "ტვერის დრაგუნთა 44-ე პოლკის",
    "ru": "44-го Нижегородского драгунского полка",
-   "en": "44th Nizhegorod Dragoon Regiment"
+   "en": "44th Nizhegorod Dragoon Regiment",
+   "hy": "Նիժնի Նովգորոդի 44-րդ դրագունական գնդի"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1964,7 +2066,8 @@
   "name": {
    "ka": "კავკასიის მსროლელთა მე-6 პოლკის",
    "ru": "6-го Кавказского стрелкового полка",
-   "en": "6th Caucasus Rifle Regiment"
+   "en": "6th Caucasus Rifle Regiment",
+   "hy": "Կովկասյան 6-րդ հրաձգային գնդի"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -1987,7 +2090,8 @@
   "historicalNote": {
    "ru": "Церковь времен Первой мировой.",
    "en": "Church from the First World War.",
-   "ka": "პირველი მსოფლიო ომის დროინდელი ეკლესია."
+   "ka": "პირველი მსოფლიო ომის დროინდელი ეკლესია.",
+   "hy": "Առաջին համաշխարհային պատերազմի ժամանակաշրջանի եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2004,7 +2108,8 @@
   "name": {
    "ka": "ქართველთა სათადარიგო პოლკის",
    "ru": "Грузинского запасного полка",
-   "en": "Georgian Reserve Regiment"
+   "en": "Georgian Reserve Regiment",
+   "hy": "Վրացական պահեստային գնդի"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian)",
@@ -2027,7 +2132,8 @@
   "historicalNote": {
    "ru": "Период Первой Демократической Республики (1918).",
    "en": "Period of the First Democratic Republic (1918).",
-   "ka": "პირველი დემოკრატიული რესპუბლიკის პერიოდი (1918)."
+   "ka": "პირველი დემოკრატიული რესპუბლიკის პერიოდი (1918).",
+   "hy": "Առաջին Դեմոկրատական Հանրապետության շրջան (1918)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2044,7 +2150,8 @@
   "name": {
    "ka": "ნავთლუღის სამხედრო სასაფლაოს",
    "ru": "Навтлугского военного кладбища",
-   "en": "Navtlughi Military Cemetery"
+   "en": "Navtlughi Military Cemetery",
+   "hy": "Նավթլուղի զինվորական գերեզմանատան"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -2067,7 +2174,8 @@
   "historicalNote": {
    "ru": "Военный погост.",
    "en": "Military cemetery.",
-   "ka": "სამხედრო სასაფლაო."
+   "ka": "სამხედრო სასაფლაო.",
+   "hy": "Զինվորական գերեզմանատուն։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2084,7 +2192,8 @@
   "name": {
    "ka": "წმ. ალექსანდრე ნეველის (სამხედრო) ტაძარი",
    "ru": "Александро-Невский (Военный) Собор",
-   "en": "St. Alexander Nevsky Military Cathedral"
+   "en": "St. Alexander Nevsky Military Cathedral",
+   "hy": "Ալեքսանդր Նևսկու (Զինվորական) մայր տաճար"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -2107,7 +2216,8 @@
   "historicalNote": {
    "ru": "Главный военный собор Кавказа. Уничтожен Берией в 1930 г.",
    "en": "Main military cathedral of the Caucasus. Destroyed by Beria in 1930.",
-   "ka": "კავკასიის მთავარი სამხედრო ტაძარი. განადგურდა ბერიას მიერ 1930 წელს."
+   "ka": "კავკასიის მთავარი სამხედრო ტაძარი. განადგურდა ბერიას მიერ 1930 წელს.",
+   "hy": "Կովկասի գլխավոր զինվորական մայր տաճարը։ Ոչնչացվել է Բերիայի կողմից 1930 թ.։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2124,7 +2234,8 @@
   "name": {
    "ka": "წმ. გიორგის (სამხედრო) ტაძარი",
    "ru": "Св. Георгия (Военный)",
-   "en": "St. George Military Temple"
+   "en": "St. George Military Temple",
+   "hy": "Սուրբ Գևորգ (Զինվորական)"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Orthodox (Georgian/Military)",
@@ -2147,7 +2258,8 @@
   "historicalNote": {
    "ru": "Период независимой Грузии (1920).",
    "en": "Period of independent Georgia (1920).",
-   "ka": "დამოუკიდებელი საქართველოს პერიოდი (1920)."
+   "ka": "დამოუკიდებელი საქართველოს პერიოდი (1920).",
+   "hy": "Անկախ Վրաստանի շրջան (1920)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2164,7 +2276,8 @@
   "name": {
    "ka": "წმ. ნიკოლოზის",
    "ru": "Св. Николая (Кавказской армии)",
-   "en": "St. Nicholas of the Caucasus Army"
+   "en": "St. Nicholas of the Caucasus Army",
+   "hy": "Սուրբ Նիկողայոս (Կովկասյան բանակի)"
   },
   "confession": "orthodox_military",
   "confessionRaw": "Russian Orthodox (Military)",
@@ -2181,13 +2294,15 @@
   "note": {
    "ru": "Кавказской армии",
    "en": "Caucasus Army's",
-   "ka": "კავკასიის არმიის"
+   "ka": "კავკასიის არმიის",
+   "hy": "Կովկասյան բանակի"
   },
   "confidence": "low",
   "historicalNote": {
    "ru": "Главный штабной храм.",
    "en": "Main staff church.",
-   "ka": "მთავარი შტაბის ეკლესია."
+   "ka": "მთავარი შტაბის ეკლესია.",
+   "hy": "Գլխավոր շտաբային եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2204,7 +2319,8 @@
   "name": {
    "ka": "წმ. გიორგის",
    "ru": "Св. Георгия (Губернской тюрьмы)",
-   "en": "St. George (Provincial Prison)"
+   "en": "St. George (Provincial Prison)",
+   "hy": "Սուրբ Գևորգ (Նահանգային բանտի)"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian/Georgian)",
@@ -2221,13 +2337,15 @@
   "note": {
    "ru": "губернской тюрьмы",
    "en": "Of the Gubernatorial Prison",
-   "ka": "საგუბერნიო ციხის"
+   "ka": "საგუბერნიო ციხის",
+   "hy": "նահանգային բանտի"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Тюремная церковь Губернской тюрьмы (Ортачала).",
    "en": "Prison Church of the Gubernatorial Prison (Ortachala).",
-   "ka": "გუბერნიის ციხის ეკლესია (ორთაჭალა)."
+   "ka": "გუბერნიის ციხის ეკლესია (ორთაჭალა).",
+   "hy": "Նահանգային բանտի (Օրթաճալա) բանտային եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2244,7 +2362,8 @@
   "name": {
    "ka": "საბურთალოს წმ. გიორგის",
    "ru": "Св. Георгия (Сабуртало)",
-   "en": "Saburtalo St. George"
+   "en": "Saburtalo St. George",
+   "hy": "Սուրբ Գևորգ (Սաբուրթալո)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -2261,7 +2380,8 @@
   "note": {
    "ru": "Координаты уточнены: действующий храм Св. Георгия в Сабуртало (район ул. Пекини).",
    "en": "Coordinates verified: active Church of St. George in Saburtalo (Pekini Street area).",
-   "ka": "კოორდინატები დაზუსტებულია: საბურთალოს წმინდა გიორგის სახელობის მოქმედი ტაძარი (პეკინის ქუჩის რაიონი)."
+   "ka": "კოორდინატები დაზუსტებულია: საბურთალოს წმინდა გიორგის სახელობის მოქმედი ტაძარი (პეკინის ქუჩის რაიონი).",
+   "hy": "Կոորդինատները ճշգրտված են. գործող Սուրբ Գևորգ եկեղեցին Սաբուրթալոյում (Պեկինի փող. շրջան)։"
   },
   "confidence": "high",
   "historicalNote": {
@@ -2284,7 +2404,8 @@
   "name": {
    "ka": "სასახლის კარის წმ. გიორგის",
    "ru": "Дворцовая Св. Георгия",
-   "en": "Palace St. George"
+   "en": "Palace St. George",
+   "hy": "Պալատական Սուրբ Գևորգ"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -2307,7 +2428,8 @@
   "historicalNote": {
    "ru": "При Дворце Наместника на Кавказе (ныне Дворец Молодежи).",
    "en": "At the Palace of the Viceroy in the Caucasus (now the Youth Palace).",
-   "ka": "კავკასიაში მეფისნაცვლის სასახლესთან (ამჟამად ახალგაზრდობის სასახლე)."
+   "ka": "კავკასიაში მეფისნაცვლის სასახლესთან (ამჟამად ახალგაზრდობის სასახლე).",
+   "hy": "Կովկասի փոխարքայի պալատին կից (այժմ՝ Երիտասարդության պալատ)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2324,7 +2446,8 @@
   "name": {
    "ka": "სიონის საკათედრო ტაძარის",
    "ru": "Сионский собор",
-   "en": "Sioni Cathedral"
+   "en": "Sioni Cathedral",
+   "hy": "Սիոնի մայր տաճար"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -2347,7 +2470,8 @@
   "historicalNote": {
    "ru": "Главный исторический собор Грузии.",
    "en": "The main historical cathedral of Georgia.",
-   "ka": "საქართველოს მთავარი ისტორიული ტაძარი."
+   "ka": "საქართველოს მთავარი ისტორიული ტაძარი.",
+   "hy": "Վրաստանի գլխավոր պատմական մայր տաճարը։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2364,7 +2488,8 @@
   "name": {
    "ka": "სოლოლაკის ჯვრის ამაღლების",
    "ru": "Воздвижения Креста (Сололаки)",
-   "en": "Sololaki Cross Elevation"
+   "en": "Sololaki Cross Elevation",
+   "hy": "Սուրբ Խաչի Վերացման (Սոլոլակի)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -2404,7 +2529,8 @@
   "name": {
    "ka": "წმ. სამების",
    "ru": "Святой Троицы",
-   "en": "Holy Trinity (Sameba)"
+   "en": "Holy Trinity (Sameba)",
+   "hy": "Սուրբ Երրորդության"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -2427,7 +2553,8 @@
   "historicalNote": {
    "ru": "Один из старых приходов (не путать с современным собором).",
    "en": "One of the old parishes (not to be confused with the modern cathedral).",
-   "ka": "ერთ-ერთი ძველი სამრევლო (არ უნდა აგვერიოს თანამედროვე საკათედრო ტაძარში)."
+   "ka": "ერთ-ერთი ძველი სამრევლო (არ უნდა აგვერიოს თანამედროვე საკათედრო ტაძარში).",
+   "hy": "Հին ծխերից մեկը (չշփոթել ժամանակակից մայր տաճարի հետ)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2444,7 +2571,8 @@
   "name": {
    "ka": "წმ. თეოდოსი ჩერნიგოველის",
    "ru": "Св. Феодосия Черниговского",
-   "en": "St. Theodosius of Chernigov"
+   "en": "St. Theodosius of Chernigov",
+   "hy": "Սուրբ Թեոդոսիոս Չեռնիգովցու"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian)",
@@ -2467,7 +2595,8 @@
   "historicalNote": {
    "ru": "Посвящена русскому святому.",
    "en": "Dedicated to a Russian saint.",
-   "ka": "ეძღვნება რუს წმინდანს."
+   "ka": "ეძღვნება რუს წმინდანს.",
+   "hy": "Նվիրված է ռուս սրբին։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2484,7 +2613,8 @@
   "name": {
    "ka": "ქაშვეთის წმ. გიორგის",
    "ru": "Кашвети (Св. Георгия)",
-   "en": "Kashveti St. George"
+   "en": "Kashveti St. George",
+   "hy": "Քաշվեթի (Սուրբ Գևորգ)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -2507,7 +2637,8 @@
   "historicalNote": {
    "ru": "Современное здание построено в 1910 г. архитектором Л. Бильфельдом.",
    "en": "The modern building was built in 1910 by architect L. Bilfeldt.",
-   "ka": "თანამედროვე შენობა ააგო 1910 წელს არქიტექტორმა ლ. ბილფელდტმა."
+   "ka": "თანამედროვე შენობა ააგო 1910 წელს არქიტექტორმა ლ. ბილფელდტმა.",
+   "hy": "Ժամանակակից շենքը կառուցվել է 1910 թ.՝ ճարտարապետ Լ. Բիլֆելդի կողմից։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2524,7 +2655,8 @@
   "name": {
    "ka": "ხარფუხის წმ. ნიკოლოზის",
    "ru": "Св. Николая (Харпухи)",
-   "en": "Kharpukhi St. Nicholas"
+   "en": "Kharpukhi St. Nicholas",
+   "hy": "Սուրբ Նիկողայոս (Խարփուխ)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -2547,7 +2679,8 @@
   "historicalNote": {
    "ru": "Исторический район Харпухи.",
    "en": "Historical district Kharphukhi.",
-   "ka": "ისტორიული უბანი ხარფუხი."
+   "ka": "ისტორიული უბანი ხარფუხი.",
+   "hy": "Պատմական Խարփուխ թաղամաս։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -2564,7 +2697,8 @@
   "name": {
    "ka": "ბეთხაინის ღვთისმშობლის",
    "ru": "Бетлемская Богоматери",
-   "en": "Betlemi Virgin Mary"
+   "en": "Betlemi Virgin Mary",
+   "hy": "Բեթղեհեմի Սուրբ Աստվածածին"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -2581,13 +2715,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ Առաքելական"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Земо Бетлеми (ныне переосвящена в грузинскую православную).",
    "en": "Zemo Betlemi (now re-consecrated as Georgian Orthodox).",
-   "ka": "ზემო ბეთლემი (ამჟამად ხელახლა ნაკურთხი, როგორც საქართველოს მართლმადიდებლური)."
+   "ka": "ზემო ბეთლემი (ამჟამად ხელახლა ნაკურთხი, როგორც საქართველოს მართლმადიდებლური).",
+   "hy": "Զեմո Բեթլեմի (այժմ վերաօծված է որպես վրաց ուղղափառ)։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -2619,7 +2755,8 @@
   "name": {
    "ka": "წმ. გრიგორ ლუსავორიჩის",
    "ru": "Сурб Григор Лусаворич",
-   "en": "St. Gregory Lusavorich"
+   "en": "St. Gregory Lusavorich",
+   "hy": "Սուրբ Գրիգոր Լուսավորիչ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -2636,13 +2773,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ Առաքելական"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Разрушена в 1930-х. Находилась на нынешней площади Пушкина.",
    "en": "Destroyed in the 1930s. Located on the current Pushkin Square.",
-   "ka": "განადგურდა 1930-იან წლებში. მდებარეობდა ამჟამინდელ პუშკინის მოედანზე."
+   "ka": "განადგურდა 1930-იან წლებში. მდებარეობდა ამჟამინდელ პუშკინის მოედანზე.",
+   "hy": "Քանդվել է 1930-ականներին։ Գտնվում էր ներկայիս Պուշկինի հրապարակում։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -2674,7 +2813,8 @@
   "name": {
    "ka": "ეჩმიაძინის წმ. გიორგის",
    "ru": "Эчмиадзинская Сурб Геворг",
-   "en": "Echmiadzin St. George"
+   "en": "Echmiadzin St. George",
+   "hy": "Էջմիածնեցոց Սուրբ Գևորգ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -2691,13 +2831,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ Առաքելական"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Действующий армянский храм в Авлабаре.",
    "en": "Active Armenian church in Avlabari.",
-   "ka": "მოქმედი სომხური ეკლესია ავლაბარში."
+   "ka": "მოქმედი სომხური ეკლესია ავლაბარში.",
+   "hy": "Գործող հայկական եկեղեցի Հավլաբարում։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -2729,7 +2871,8 @@
   "name": {
    "ka": "ვანქის ღვთისმშობლის",
    "ru": "Ванкская Сурб Аствацацин",
-   "en": "Vank Virgin Mary"
+   "en": "Vank Virgin Mary",
+   "hy": "Հարանց վանքի Սուրբ Աստվածածին (Վանքի մայր տաճար)"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -2746,13 +2889,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ Առաքելական"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Главный армянский собор Тифлиса. Снесен в 1938 г. (сохранилась лишь колокольня).",
    "en": "Main Armenian cathedral of Tiflis. Demolished in 1938 (only the bell tower survived).",
-   "ka": "თბილისის მთავარი სომხური ტაძარი. დანგრეულია 1938 წელს (შემორჩენილია მხოლოდ სამრეკლო)."
+   "ka": "თბილისის მთავარი სომხური ტაძარი. დანგრეულია 1938 წელს (შემორჩენილია მხოლოდ სამრეკლო).",
+   "hy": "Թիֆլիսի գլխավոր հայկական մայր տաճարը։ Քանդվել է 1938 թ. (պահպանվել է միայն զանգակատունը)։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -2784,7 +2929,8 @@
   "name": {
    "ka": "ვერის წმ. ჯვრის",
    "ru": "Верийская Сурб Хач",
-   "en": "Vera Holy Cross"
+   "en": "Vera Holy Cross",
+   "hy": "Վերայի Սուրբ Խաչ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -2801,13 +2947,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Ныне православный храм Св. Пантелеймона при кладбище.",
    "en": "Now the Orthodox Church of St. Panteleimon at the cemetery.",
-   "ka": "ამჟამად წმინდა პანტელეიმონის მართლმადიდებლური ეკლესია სასაფლაოზე."
+   "ka": "ამჟამად წმინდა პანტელეიმონის მართლმადიდებლური ეკლესია სასაფლაოზე.",
+   "hy": "Այժմ՝ Սուրբ Պանտելեիմոն ուղղափառ եկեղեցի գերեզմանատանը կից։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -2839,7 +2987,8 @@
   "name": {
    "ka": "ზრკინიანის წმ. კარაპეტის",
    "ru": "Зркинянц Сурб Карапет",
-   "en": "Zrkiniani St. Karapet"
+   "en": "Zrkiniani St. Karapet",
+   "hy": "Զրկինյանց Սուրբ Կարապետ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -2856,13 +3005,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "medium",
   "historicalNote": {
    "ru": "Разрушена в советский период.",
    "en": "Destroyed during the Soviet period.",
-   "ka": "განადგურდა საბჭოთა პერიოდში."
+   "ka": "განადგურდა საბჭოთა პერიოდში.",
+   "hy": "Քանդվել է խորհրդային շրջանում։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -2894,7 +3045,8 @@
   "name": {
    "ka": "ზორაბაშენის წმ. გიორგის",
    "ru": "Зорабашенская Сурб Геворг",
-   "en": "Zorabasheni St. George"
+   "en": "Zorabasheni St. George",
+   "hy": "Զորաբաշենի Սուրբ Գևորգ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -2911,13 +3063,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "medium",
   "historicalNote": {
    "ru": "Разрушена.",
    "en": "Destroyed.",
-   "ka": "დანგრეულია."
+   "ka": "დანგრეულია.",
+   "hy": "Քանդված է։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -2949,7 +3103,8 @@
   "name": {
    "ka": "თანდოიანის წმ. გიორგის",
    "ru": "Тандоянц Сурб Аствацацин",
-   "en": "Tandoiani St. Virgin"
+   "en": "Tandoiani St. Virgin",
+   "hy": "Թանդոյանց Սուրբ Աստվածածին"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -2966,13 +3121,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "В руинах, спорный статус (реституционный спор).",
    "en": "In ruins, disputed status (restitution dispute).",
-   "ka": "ნანგრევებშია, სადავო სტატუსი (სარეტიტუციო დავა)."
+   "ka": "ნანგრევებშია, სადავო სტატუსი (სარეტიტუციო დავა).",
+   "hy": "Ավերակ վիճակում է, վիճելի կարգավիճակ (վերադարձման շուրջ վեճ)։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3004,7 +3161,8 @@
   "name": {
    "ka": "მეიდნის წმ. გიორგის/ღვთისმშობლის",
    "ru": "Мейданская Сурб Геворг",
-   "en": "Meidani St. George"
+   "en": "Meidani St. George",
+   "hy": "Մեյդանի Սուրբ Գևորգ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3021,13 +3179,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Сурб Геворг (Кафедральный армянский собор).",
    "en": "Surb Gevorg (Armenian Cathedral).",
-   "ka": "სურბ გევორგი (სომხური საკათედრო ტაძარი)."
+   "ka": "სურბ გევორგი (სომხური საკათედრო ტაძარი).",
+   "hy": "Սուրբ Գևորգ (Հայկական առաջնորդանիստ մայր տաճար)։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3059,7 +3219,8 @@
   "name": {
    "ka": "მუღნის წმ. გიორგის",
    "ru": "Мугнинская Сурб Геворг",
-   "en": "Mughni St. George"
+   "en": "Mughni St. George",
+   "hy": "Մուղնու Սուրբ Գևորգ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3076,13 +3237,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Руины. Обрушилась в 2009 году.",
    "en": "Ruins. Collapsed in 2009.",
-   "ka": "ნანგრევები. ჩამოინგრა 2009 წელს."
+   "ka": "ნანგრევები. ჩამოინგრა 2009 წელს.",
+   "hy": "Ավերակներ։ Փլուզվել է 2009 թվականին։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3114,7 +3277,8 @@
   "name": {
    "ka": "წმ. მინასის",
    "ru": "Сурб Минас",
-   "en": "St. Minas"
+   "en": "St. Minas",
+   "hy": "Սուրբ Մինաս"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3131,13 +3295,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "В районе Авлабар, аварийное состояние, спорный статус.",
    "en": "In Avlabari district, in disrepair, disputed status.",
-   "ka": "ავლაბრის რაიონში, ავარიულ მდგომარეობაში, სადავო სტატუსი."
+   "ka": "ავლაბრის რაიონში, ავარიულ მდგომარეობაში, სადავო სტატუსი.",
+   "hy": "Հավլաբար թաղամասում, վթարային վիճակում է, վիճելի կարգավիճակ։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3169,7 +3335,8 @@
   "name": {
    "ka": "ნორაშენის ღვთისმშობლის",
    "ru": "Норашенская Сурб Аствацацин",
-   "en": "Norashen Virgin Mary"
+   "en": "Norashen Virgin Mary",
+   "hy": "Նորաշենի Սուրբ Աստվածածին"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3186,13 +3353,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Закрыта. Объект споров между армянской и грузинской общинами.",
    "en": "Closed. Object of disputes between Armenian and Georgian communities.",
-   "ka": "დახურულია. სომხურ და ქართულ თემებს შორის დავების ობიექტი."
+   "ka": "დახურულია. სომხურ და ქართულ თემებს შორის დავების ობიექტი.",
+   "hy": "Փակ է։ Վեճի առարկա է հայկական և վրացական համայնքների միջև։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3224,7 +3393,8 @@
   "name": {
    "ka": "ნავთლუღის წმ. გიორგის",
    "ru": "Навтлугская Сурб Геворг",
-   "en": "Navtlughi St. George"
+   "en": "Navtlughi St. George",
+   "hy": "Նավթլուղի Սուրբ Գևորգ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3241,13 +3411,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "medium",
   "historicalNote": {
    "ru": "Разрушена.",
    "en": "Destroyed.",
-   "ka": "დანგრეულია."
+   "ka": "დანგრეულია.",
+   "hy": "Քանդված է։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3279,7 +3451,8 @@
   "name": {
    "ka": "წმ. ნიშნის",
    "ru": "Сурб Ншан",
-   "en": "St. Nishan"
+   "en": "St. Nishan",
+   "hy": "Սուրբ Նշան"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3296,13 +3469,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Полуразрушена (пострадала от пожаров), спорный статус.",
    "en": "Semi-ruined (damaged by fires), disputed status.",
-   "ka": "ნახევრად დანგრეული (დაზიანებულია ხანძრის შედეგად), სადავო სტატუსი."
+   "ka": "ნახევრად დანგრეული (დაზიანებულია ხანძრის შედეგად), სადავო სტატუსი.",
+   "hy": "Կիսաքանդ վիճակում է (տուժել է հրդեհներից), վիճելի կարգավիճակ։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3334,7 +3509,8 @@
   "name": {
    "ka": "წმ. კარაპეტის",
    "ru": "Сурб Карапет",
-   "en": "St. Karapet"
+   "en": "St. Karapet",
+   "hy": "Սուրբ Կարապետ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3351,13 +3527,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "low",
   "historicalNote": {
    "ru": "Снесена.",
    "en": "Demolished.",
-   "ka": "დამონტაჟებულია."
+   "ka": "დამონტაჟებულია.",
+   "hy": "Քանդված է։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3389,7 +3567,8 @@
   "name": {
    "ka": "კუკიის ღვთისმშობლის",
    "ru": "Кукийская Сурб Аствацацин",
-   "en": "Kukia Virgin Mary"
+   "en": "Kukia Virgin Mary",
+   "hy": "Կուկիայի Սուրբ Աստվածածին"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3406,13 +3585,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "medium",
   "historicalNote": {
    "ru": "Разрушена.",
    "en": "Destroyed.",
-   "ka": "დანგრეულია."
+   "ka": "დანგრეულია.",
+   "hy": "Քանդված է։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3444,7 +3625,8 @@
   "name": {
    "ka": "წმ. სარქისის",
    "ru": "Сурб Саркис",
-   "en": "St. Sarkis"
+   "en": "St. Sarkis",
+   "hy": "Սուրբ Սարգիս"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3461,13 +3643,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "medium",
   "historicalNote": {
    "ru": "Разрушена в 1930-е.",
    "en": "Destroyed in the 1930s.",
-   "ka": "განადგურდა 1930-იან წლებში."
+   "ka": "განადგურდა 1930-იან წლებში.",
+   "hy": "Քանդվել է 1930-ականներին։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3499,7 +3683,8 @@
   "name": {
    "ka": "ქამოიანის წმ. გიორგის",
    "ru": "Камоянц Сурб Геворг",
-   "en": "Kamoiani St. George"
+   "en": "Kamoiani St. George",
+   "hy": "Կամոյանց Սուրբ Գևորգ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3516,13 +3701,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Разрушена.",
    "en": "Destroyed.",
-   "ka": "განადგურებულია."
+   "ka": "განადგურებულია.",
+   "hy": "Քանդված է։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3554,7 +3741,8 @@
   "name": {
    "ka": "ქარაფის წმ. გიორგის",
    "ru": "Карапская Сурб Геворг",
-   "en": "Karapi St. George"
+   "en": "Karapi St. George",
+   "hy": "Քարափի Սուրբ Գևորգ"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3571,13 +3759,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Клдисубани Св. Георгия. Ныне православный грузинский храм.",
    "en": "Kldisubani St. George. Now a Georgian Orthodox church.",
-   "ka": "კლდისუბნის წმ. გიორგი. ამჟამად ქართული მართლმადიდებლური ეკლესია."
+   "ka": "კლდისუბნის წმ. გიორგი. ამჟამად ქართული მართლმადიდებლური ეკლესია.",
+   "hy": "Կլդիսուբանիի Սուրբ Գևորգ։ Այժմ՝ վրաց ուղղափառ եկեղեցի։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3609,7 +3799,8 @@
   "name": {
    "ka": "ჩუღურეთის ღვთისმშობლის",
    "ru": "Чугуретская Богородицы",
-   "en": "Chughureti Virgin Mary"
+   "en": "Chughureti Virgin Mary",
+   "hy": "Չուղուրեթի Սուրբ Աստվածածին"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3626,13 +3817,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "medium",
   "historicalNote": {
    "ru": "Исторический армянский храм в Чугурети.",
    "en": "Historical Armenian church in Chughureti.",
-   "ka": "ისტორიული სომხური ეკლესია ჩუღურეთში."
+   "ka": "ისტორიული სომხური ეკლესია ჩუღურეთში.",
+   "hy": "Պատմական հայկական եկեղեցի Չուղուրեթում։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3664,7 +3857,8 @@
   "name": {
    "ka": "შამქორის ღვთისმშობლის",
    "ru": "Шамхорская Кармир Аветаран",
-   "en": "Shamkor Virgin Mary"
+   "en": "Shamkor Virgin Mary",
+   "hy": "Շամխորեցոց Կարմիր Ավետարան"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3681,13 +3875,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Руины (обрушилась в 1989 г.). Была самой высокой армянской церковью.",
    "en": "Ruins (collapsed in 1989). Was the tallest Armenian church.",
-   "ka": "ნანგრევები (ჩამოინგრა 1989 წელს). იყო ყველაზე მაღალი სომხური ეკლესია."
+   "ka": "ნანგრევები (ჩამოინგრა 1989 წელს). იყო ყველაზე მაღალი სომხური ეკლესია.",
+   "hy": "Ավերակներ (փլուզվել է 1989 թ.)։ Ամենաբարձր հայկական եկեղեցին էր։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3719,7 +3915,8 @@
   "name": {
    "ka": "ჯიგრაშენის ღვთისმშობლის",
    "ru": "Джиграшенская Сурб Аствацацин",
-   "en": "Jigrasheni Virgin Mary"
+   "en": "Jigrasheni Virgin Mary",
+   "hy": "Ջիգրաշեն Ավետյաց Սուրբ Աստվածածին"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3736,13 +3933,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "high",
   "historicalNote": {
    "ru": "Разрушена в 1937 г.",
    "en": "Destroyed in 1937.",
-   "ka": "განადგურდა 1937 წელს."
+   "ka": "განადგურდა 1937 წელს.",
+   "hy": "Քանդվել է 1937 թ.։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3774,7 +3973,8 @@
   "name": {
    "ka": "ჰრეშტაკაპერტის მთავარანგელოზის",
    "ru": "Сурб Хрештакапет",
-   "en": "Hreshtakaper Archangels"
+   "en": "Hreshtakaper Archangels",
+   "hy": "Սուրբ Հրեշտակապետաց"
   },
   "confession": "armenian_apostolic",
   "confessionRaw": "Armenian Apostolic",
@@ -3791,13 +3991,15 @@
   "note": {
    "ru": "григорианская (Армянская апостольская)",
    "en": "Gregorian",
-   "ka": "გრიგორიანული"
+   "ka": "გრიგორიანული",
+   "hy": "Հայ առաքելական (լուսավորչական)"
   },
   "confidence": "medium",
   "historicalNote": {
    "ru": "Уничтожена.",
    "en": "Destroyed.",
-   "ka": "განადგურებული."
+   "ka": "განადგურებული.",
+   "hy": "Ոչնչացված է։"
   },
   "inArchive": true,
   "recordsByType": {
@@ -3829,7 +4031,8 @@
   "name": {
    "ka": "ამიერკავკასიის რკინიგზელთა აღდგომის",
    "ru": "Воскресения (Закавказской Ж/Д)",
-   "en": "Transcaucasian Railway Resurrection"
+   "en": "Transcaucasian Railway Resurrection",
+   "hy": "Սուրբ Հարության (Անդրկովկասյան երկաթուղու)"
   },
   "confession": "orthodox_russian",
   "confessionRaw": "Orthodox (Russian)",
@@ -3852,7 +4055,8 @@
   "historicalNote": {
    "ru": "Храм при железной дороге.",
    "en": "Church near the railway.",
-   "ka": "ეკლესია რკინიგზასთან."
+   "ka": "ეკლესია რკინიგზასთან.",
+   "hy": "Եկեղեցի երկաթուղուն կից։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -3869,7 +4073,8 @@
   "name": {
    "ka": "დავრდომილთა მეორე ხატის",
    "ru": "Второй иконы (богадельня)",
-   "en": "Second Icon of the Bedridden"
+   "en": "Second Icon of the Bedridden",
+   "hy": "Երկրորդ սրբապատկերի (անկելանոց)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -3892,7 +4097,8 @@
   "historicalNote": {
    "ru": "Церковь при богадельне/больнице.",
    "en": "Church at the almshouse/hospital.",
-   "ka": "ეკლესია თავშესაფართან/საავადმყოფოსთან."
+   "ka": "ეკლესია თავშესაფართან/საავადმყოფოსთან.",
+   "hy": "Եկեղեցի անկելանոցին/հիվանդանոցին կից։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -3909,7 +4115,8 @@
   "name": {
    "ka": "ზემო ავჭალის წმ. იოანე ნათლისმცემლის",
    "ru": "Иоанна Крестителя (Земо Авчала)",
-   "en": "Zemo Avchala St. John the Baptist"
+   "en": "Zemo Avchala St. John the Baptist",
+   "hy": "Սուրբ Հովհաննես Մկրտչի (Զեմո Ավչալա)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -3932,7 +4139,8 @@
   "historicalNote": {
    "ru": "Пригородный исторический храм.",
    "en": "Suburban historical church.",
-   "ka": "გარეუბნის ისტორიული ეკლესია."
+   "ka": "გარეუბნის ისტორიული ეკლესია.",
+   "hy": "Մերձքաղաքային պատմական եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -3949,7 +4157,8 @@
   "name": {
    "ka": "ქვემო ავჭალის მთავარანგელოზის",
    "ru": "Архангельская (Квемо Авчала)",
-   "en": "Kvemo Avchala Archangel"
+   "en": "Kvemo Avchala Archangel",
+   "hy": "Սուրբ Հրեշտակապետաց (Քվեմո Ավչալա)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -3989,7 +4198,8 @@
   "name": {
    "ka": "გლდანის წმ. გიორგის",
    "ru": "Св. Георгия (Глдани)",
-   "en": "Gldani St. George"
+   "en": "Gldani St. George",
+   "hy": "Սուրբ Գևորգ (Գլդանի)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -4029,7 +4239,8 @@
   "name": {
    "ka": "გლდანის წმ. გრიგოლ ღვთისმეტყველის",
    "ru": "Григория Богослова (Глдани)",
-   "en": "Gldani St. Gregory the Theologian"
+   "en": "Gldani St. Gregory the Theologian",
+   "hy": "Սուրբ Գրիգոր Աստվածաբանի (Գլդանի)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -4046,7 +4257,8 @@
   "note": {
    "ru": "Координаты уточнены: храм Св. Григория Богослова находится в северной части Глдани.",
    "en": "Coordinates verified: Church of St. Gregory the Theologian is located in the northern part of Gldani.",
-   "ka": "კოორდინატები დაზუსტებულია: წმინდა გრიგოლ ღვთისმეტყველის ეკლესია მდებარეობს გლდანის ჩრდილოეთ ნაწილში."
+   "ka": "კოორდინატები დაზუსტებულია: წმინდა გრიგოლ ღვთისმეტყველის ეკლესია მდებარეობს გლდანის ჩრდილოეთ ნაწილში.",
+   "hy": "Կոորդինատները ճշտված են. Սուրբ Գրիգոր Աստվածաբանի եկեղեցին գտնվում է Գլդանիի հյուսիսային մասում։"
   },
   "confidence": "high",
   "historicalNote": {
@@ -4069,7 +4281,8 @@
   "name": {
    "ka": "დიღმის წმ. მარინეს",
    "ru": "Св. Марины (Дигоми)",
-   "en": "Dighomi St. Marina"
+   "en": "Dighomi St. Marina",
+   "hy": "Սուրբ Մարինե (Դիղոմի)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -4092,7 +4305,8 @@
   "historicalNote": {
    "ru": "Древнее село Дигоми (ныне черта города).",
    "en": "Ancient village of Digomi (now within city limits).",
-   "ka": "ძველი სოფელი დიღომი (ახლანდელი ქალაქის ფარგლებში)."
+   "ka": "ძველი სოფელი დიღომი (ახლანდელი ქალაქის ფარგლებში).",
+   "hy": "Հինավուրց Դիղոմի գյուղ (այժմ՝ քաղաքի սահմաններում)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -4109,7 +4323,8 @@
   "name": {
    "ka": "დიდი ლილოს ღვთისმშობლის",
    "ru": "Богоматери (Диди Лило)",
-   "en": "Didi Lilo Virgin Mary"
+   "en": "Didi Lilo Virgin Mary",
+   "hy": "Սուրբ Աստվածածին (Դիդի Լիլո)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -4132,7 +4347,8 @@
   "historicalNote": {
    "ru": "Поселок Лило (родина И. Сталина).",
    "en": "Lilo settlement (I. Stalin's birthplace).",
-   "ka": "ლილოს დასახლება (ი. სტალინის სამშობლო)."
+   "ka": "ლილოს დასახლება (ი. სტალინის სამშობლო).",
+   "hy": "Լիլո ավան (Ի. Ստալինի ծննդավայրը)։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -4149,7 +4365,8 @@
   "name": {
    "ka": "თელოვანის წმ. ნინოს",
    "ru": "Св. Нино (Теловани)",
-   "en": "Telovani St. Nino"
+   "en": "Telovani St. Nino",
+   "hy": "Սուրբ Նինո (Թելովանի)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -4172,7 +4389,8 @@
   "historicalNote": {
    "ru": "Крестово-купольный храм.",
    "en": "Cross-domed church.",
-   "ka": "ჯვარგუმბათოვანი ეკლესია."
+   "ka": "ჯვარგუმბათოვანი ეკლესია.",
+   "hy": "Խաչագմբեթ եկեղեցի։"
   },
   "inArchive": true,
   "archiveUrl": "https://archival-services.gov.ge/saeklesio/regions/location/55",
@@ -4189,7 +4407,8 @@
   "name": {
    "ka": "პატარა ლილოს წმ. გიორგის",
    "ru": "Св. Георгия (Патара Лило)",
-   "en": "Patara Lilo St. George"
+   "en": "Patara Lilo St. George",
+   "hy": "Սուրբ Գևորգ (Փոքր Լիլո)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -4229,7 +4448,8 @@
   "name": {
    "ka": "წავკისის წმ. მარინეს",
    "ru": "Св. Марины (Цавкиси)",
-   "en": "Tsavkisi St. Marina"
+   "en": "Tsavkisi St. Marina",
+   "hy": "Սուրբ Մարինե (Ծավկիսի)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",
@@ -4269,7 +4489,8 @@
   "name": {
    "ka": "წყნეთის წმ. გიორგის",
    "ru": "Св. Георгия (Цхнети)",
-   "en": "Tskneti St. George"
+   "en": "Tskneti St. George",
+   "hy": "Սուրբ Գևորգ (Ծղնեթի)"
   },
   "confession": "orthodox_georgian",
   "confessionRaw": "Orthodox (Georgian Exarchate)",

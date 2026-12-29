@@ -9,8 +9,9 @@ import {
   SheetDescription,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { useHyNames, withHyNames } from "@/lib/hyNames";
 
-type LocaleStr = { en: string; ru: string; ka?: string };
+type LocaleStr = { en: string; ru: string; ka?: string; hy?: string };
 export type UnlocatedItem = {
   settlement: LocaleStr;
   church: LocaleStr;
@@ -71,6 +72,7 @@ export function UnlocatedPanel({
   extraItems,
 }: Props) {
   const T = t(lang);
+  const hyDict = useHyNames(lang);
   const [items, setItems] = useState<UnlocatedItem[] | null>(null);
   const [query, setQuery] = useState("");
   const [uezd, setUezd] = useState<string>("");
@@ -90,13 +92,14 @@ export function UnlocatedPanel({
 
   const visibleItems = useMemo(() => {
     if (!items) return [];
-    return [...(extraItems ?? []), ...items].filter(
+    const all = [...(extraItems ?? []), ...items];
+    return (hyDict ? all.map((it) => withHyNames(it, hyDict)) : all).filter(
       (it) =>
         (it.settlement.ru || it.settlement.en).trim().length > 0 &&
         // Other-archive rows are never hidden by home-archive pins.
         (!!it.archiveBadge || !excludeKeys.has(itemKey(it))),
     );
-  }, [items, excludeKeys, extraItems]);
+  }, [items, excludeKeys, extraItems, hyDict]);
 
   const uezds = useMemo(() => {
     const set = new Map<string, string>();

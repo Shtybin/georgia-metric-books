@@ -79,10 +79,12 @@ export interface ArchiveLink {
 export const PLACE_COLUMNS =
   "id,archive_id,place_id,settlement_ru,settlement_en,uezd_ru,region_ru,years,missing_years,start_year,end_year,coverage,archive_refs,record_ids,year_status,undated_rows,aliases,country_code,modern_hint,lat,lon,geo_status,geoname_id,geo_name,geo_url,geo_name_ka,geo_name_hy,church_ru,review_ids,source_urls,verified_lat,verified_lon,coord_verified,manual_fields";
 
-export function archiveName(a: Pick<ArchiveInfo, "name_ru" | "name_en" | "name_ka">, lang: Lang): string {
+export function archiveName(a: Pick<ArchiveInfo, "id" | "name_ru" | "name_en" | "name_ka" | "name_hy">, lang: Lang): string {
+  if (lang === "hy") return a.name_hy || (a.id === "NAG" ? "Վրաստանի ազգային արխիվ" : a.name_en);
   return lang === "ru" ? a.name_ru : lang === "ka" ? a.name_ka : a.name_en;
 }
-export function archiveShort(a: Pick<ArchiveInfo, "short_ru" | "short_en">, lang: Lang): string {
+export function archiveShort(a: Pick<ArchiveInfo, "id" | "short_ru" | "short_en">, lang: Lang): string {
+  if (lang === "hy") return a.id === "NAA" ? "ՀԱԱ" : a.id === "NAG" ? "ՎԱԱ" : a.short_en;
   return lang === "ru" ? a.short_ru : a.short_en;
 }
 

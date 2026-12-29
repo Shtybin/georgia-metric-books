@@ -10,7 +10,7 @@ const COPY: Record<Lang, { title: string; steps: string[]; skip: string; next: s
     title: "Как пользоваться картой",
     steps: [
       "Сверху — фильтры по региону и уезду. Выберите, чтобы подсветить приходы.",
-      "Строка поиска ищет по названию села, церкви, уезда — с учётом ru / en / ka.",
+      "Строка поиска ищет по названию села, церкви, уезда — с учётом ru / en / ka / hy.",
       "Кликните точку — появится карточка прихода со ссылками на источники и годами метрических книг.",
     ],
     skip: "Пропустить",
@@ -21,12 +21,23 @@ const COPY: Record<Lang, { title: string; steps: string[]; skip: string; next: s
     title: "How to use the map",
     steps: [
       "Top bar has region and district filters — pick one to highlight parishes.",
-      "The search field looks up villages, churches and districts in RU / EN / KA.",
+      "The search field looks up villages, churches and districts in RU / EN / KA / HY.",
       "Click a point to open a parish card with source links and record years.",
     ],
     skip: "Skip",
     next: "Next",
     done: "Got it",
+  },
+  hy: {
+    title: "Ինչպես օգտվել քարտեզից",
+    steps: [
+      "Վերին վահանակում շրջանների և գավառների զտիչներն են․ ընտրեք մեկը՝ ծխերն ընդգծելու համար։",
+      "Որոնման դաշտը գտնում է գյուղեր, եկեղեցիներ և գավառներ RU / EN / KA / HY լեզուներով։",
+      "Սեղմեք կետի վրա՝ ծխի քարտը բացելու համար, որտեղ նշված են աղբյուրների հղումներն ու մատյանների տարիները։",
+    ],
+    skip: "Բաց թողնել",
+    next: "Առաջ",
+    done: "Պարզ է",
   },
   ka: {
     title: "როგორ ვისარგებლოთ რუკით",

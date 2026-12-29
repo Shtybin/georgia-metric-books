@@ -109,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           url: "https://metrics.datatells.info",
           description:
             "Interactive atlas of surviving parish registers in the archives of the Caucasus (National Archives of Georgia and Armenia): search settlements, churches, uezds and archival references.",
-          inLanguage: ["ru", "en", "ka"],
+          inLanguage: ["ru", "en", "ka", "hy"],
           publisher: {
             "@type": "Organization",
             name: "Datatells",
@@ -126,7 +126,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           description:
             "Geocoded index of 19th–early 20th century parish metric books from the National Historical Archive of Georgia (Fond 489, Inventory 6).",
           url: "https://metrics.datatells.info/map",
-          inLanguage: ["ru", "en", "ka"],
+          inLanguage: ["ru", "en", "ka", "hy"],
           keywords: [
             "Georgia",
             "metric books",

@@ -18,7 +18,7 @@ const parishesBundled = JSON.parse(parishesRaw) as GeoJSON.FeatureCollection<Geo
 
 // ---- Types -------------------------------------------------------------
 
-export type LocaleStr = { en: string; ru: string; ka?: string };
+export type LocaleStr = { en: string; ru: string; ka?: string; hy?: string };
 
 export interface UnlocatedItem {
   settlement: LocaleStr;

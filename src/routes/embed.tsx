@@ -5,7 +5,7 @@ import { MapView } from "@/components/map/MapView";
 import type { Lang } from "@/lib/i18n";
 
 const searchSchema = z.object({
-  lang: fallback(z.enum(["ru", "en", "ka"]), "ru").default("ru"),
+  lang: fallback(z.enum(["ru", "en", "ka", "hy"]), "ru").default("ru"),
   archives: fallback(z.string(), "").optional(),
 });
 

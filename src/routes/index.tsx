@@ -9,7 +9,7 @@ import { DonateButton } from "@/components/DonateButton";
 import { NAA_SOURCES, NAA_SOURCE_LINKS } from "@/lib/i18n-archives";
 
 const searchSchema = z.object({
-  lang: fallback(z.enum(["ru", "en", "ka"]), "ru").default("ru"),
+  lang: fallback(z.enum(["ru", "en", "ka", "hy"]), "ru").default("ru"),
 });
 
 export const Route = createFileRoute("/")({
@@ -62,7 +62,7 @@ function Index() {
     const raw = (navigator.language || "ru").toLowerCase();
     const base = raw.split("-")[0];
     const detected: Lang =
-      base === "en" ? "en" : base === "ka" ? "ka" : "ru";
+      base === "en" ? "en" : base === "ka" ? "ka" : base === "hy" ? "hy" : "ru";
     if (detected !== lang) {
       navigate({ search: { lang: detected }, replace: true });
     }
@@ -82,7 +82,7 @@ function Index() {
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
         <div className="flex gap-2 text-xs">
-          {(["ru", "en", "ka"] as const).map((l) => (
+          {(["ru", "en", "ka", "hy"] as const).map((l) => (
             <Link
               key={l}
               to="/"
@@ -94,7 +94,7 @@ function Index() {
                   : "border-border text-muted-foreground hover:bg-accent")
               }
             >
-              {l === "ka" ? "ქარ" : l}
+              {l === "ka" ? "ქარ" : l === "hy" ? "Հայ" : l}
             </Link>
           ))}
         </div>
@@ -129,6 +129,13 @@ function Index() {
           >
             {L.ctaKa} <ArrowRight className="h-4 w-4" />
           </Link>
+          <Link
+            to="/map"
+            search={{ lang: "hy" }}
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-3 text-sm font-medium hover:bg-accent"
+          >
+            Հայերեն տարբերակ <ArrowRight className="h-4 w-4" />
+          </Link>
           <DonateButton lang={lang as Lang} variant="hero" />
         </div>
 
@@ -144,17 +151,17 @@ function Index() {
                 </div>
                 <div>
                   <p className="font-serif text-xs uppercase tracking-[0.18em] text-primary">
-                    {lang === "en" ? "Start here" : lang === "ka" ? "დაიწყეთ აქედან" : "Начните отсюда"}
+                    {lang === "hy" ? "Սկսեք այստեղից" : lang === "en" ? "Start here" : lang === "ka" ? "დაიწყეთ აქედან" : "Начните отсюда"}
                   </p>
                   <h3 className="mt-1 font-serif text-xl font-semibold sm:text-2xl">
-                    {lang === "en"
+                    {lang === "hy" ? "Քարտեզի օգտագործման ուղեցույց" : lang === "en"
                       ? "User guide for the map"
                       : lang === "ka"
                       ? "რუკის სახელმძღვანელო"
                       : "Инструкция к карте"}
                   </h3>
                   <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                    {lang === "en"
+                    {lang === "hy" ? "Բոլոր հնարավորությունները, շերտերը, «Առաջ / Հետո» ռեժիմը և արխիվային բնօրինակ փաստաթղթերը գտնելու եղանակը՝ մեկ կարճ ուղեցույցում։" : lang === "en"
                       ? "All features, layers, the “Before / After” mode and where to find the original archive documents — in one short guide."
                       : lang === "ka"
                       ? "ყველა ფუნქცია, ფენა, „მდე/შემდეგ“ რეჟიმი და სად ვეძებოთ არქივის ორიგინალი დოკუმენტები — ერთ მოკლე სახელმძღვანელოში."
@@ -169,7 +176,7 @@ function Index() {
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition-transform hover:-translate-y-0.5"
                 >
                   <BookOpen className="h-4 w-4" />
-                  {lang === "en" ? "Open guide" : lang === "ka" ? "გახსნა" : "Открыть инструкцию"}
+                  {lang === "hy" ? "Բացել ուղեցույցը" : lang === "en" ? "Open guide" : lang === "ka" ? "გახსნა" : "Открыть инструкцию"}
                 </Link>
                 <a
                   href="/docs/map-guide-ru.md"
@@ -177,7 +184,7 @@ function Index() {
                   className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium hover:bg-accent"
                 >
                   <Download className="h-4 w-4" />
-                  {lang === "en" ? "Download .md" : lang === "ka" ? "ჩამოტვირთვა .md" : "Скачать .md"}
+                  {lang === "hy" ? "Ներբեռնել .md" : lang === "en" ? "Download .md" : lang === "ka" ? "ჩამოტვირთვა .md" : "Скачать .md"}
                 </a>
               </div>
             </div>
@@ -196,17 +203,17 @@ function Index() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-serif text-xs uppercase tracking-[0.18em] text-primary">
-                {lang === "en" ? "City focus" : lang === "ka" ? "ქალაქის ფოკუსი" : "Фокус города"}
+                {lang === "hy" ? "Քաղաքը մանրամասն" : lang === "en" ? "City focus" : lang === "ka" ? "ქალაქის ფოკუსი" : "Фокус города"}
               </p>
               <h3 className="mt-1 font-serif text-xl font-semibold sm:text-2xl">
-                {lang === "en"
+                {lang === "hy" ? "Թբիլիսիի եկեղեցիների քարտեզ" : lang === "en"
                   ? "Map of Tbilisi churches"
                   : lang === "ka"
                   ? "თბილისის ეკლესიების რუკა"
                   : "Карта церквей Тбилиси"}
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                {lang === "en"
+                {lang === "hy" ? "Բոլոր դավանանքների 108 ծուխ՝ ուղղափառ, հայկական, կաթոլիկ, լյութերական, հրեական, մոլոկան և այլն՝ չափաբերական մատյանների տարիներով, Վրաստանի ազգային պատմական արխիվի գրառումների հղումներով և որոնման ուղեցույցով։ Եկեղեցիների կետերը կարելի է դիտել Թիֆլիսի 1898 և 1904 թվականների հին քարտեզների վրա։" : lang === "en"
                   ? "108 parishes of all confessions — Orthodox, Armenian, Catholic, Lutheran, Jewish, Molokan and more — with parish-register years, links to records in the National Historical Archive of Georgia and a search guide. Church points can be viewed on the old maps of Tiflis from 1898 and 1904."
                   : lang === "ka"
                   ? "108 სამრევლო ყველა კონფესიის — მართლმადიდებლური, სომხური, კათოლიკური, ლუთერანული, იუდაური, მოლოკანური და სხვა — მეტრიკული წიგნების წლებით, საქართველოს ეროვნული ისტორიული არქივის ჩანაწერების ბმულებითა და ძიების ინსტრუქციით. ეკლესიების წერტილების ნახვა შესაძლებელია თბილისის 1898 და 1904 წლების ძველ რუკებზე."

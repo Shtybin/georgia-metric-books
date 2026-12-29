@@ -14,6 +14,11 @@ const COPY: Record<Lang, { title: string; empty: string; hint: string }> = {
     empty: "No similar parishes found",
     hint: "same district, overlapping years",
   },
+  hy: {
+    title: "Նմանատիպ ծխեր",
+    empty: "Նմանատիպ ծխեր չեն գտնվել",
+    hint: "նույն գավառ, համընկնող տարիներ",
+  },
   ka: {
     title: "მსგავსი სამრევლოები",
     empty: "მსგავსი სამრევლოები ვერ მოიძებნა",

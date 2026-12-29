@@ -5,7 +5,7 @@ import { MapView } from "@/components/map/MapView";
 import { STRINGS, type Lang } from "@/lib/i18n";
 
 const searchSchema = z.object({
-  lang: fallback(z.enum(["ru", "en", "ka"]), "ru").default("ru"),
+  lang: fallback(z.enum(["ru", "en", "ka", "hy"]), "ru").default("ru"),
   archives: fallback(z.string(), "").optional(),
 });
 
@@ -37,6 +37,7 @@ export const Route = createFileRoute("/map")({
         { rel: "alternate", hrefLang: "ru", href: "https://metrics.datatells.info/map?lang=ru" },
         { rel: "alternate", hrefLang: "en", href: "https://metrics.datatells.info/map?lang=en" },
         { rel: "alternate", hrefLang: "ka", href: "https://metrics.datatells.info/map?lang=ka" },
+        { rel: "alternate", hrefLang: "hy", href: "https://metrics.datatells.info/map?lang=hy" },
         { rel: "alternate", hrefLang: "x-default", href: "https://metrics.datatells.info/map" },
       ],
     };
