@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useEffect, useId, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import {
@@ -31,7 +32,7 @@ export function OsmLeafletDialog({ lat, lon, zoom, trigger, title }: Props) {
   const z = Math.min(Math.max(zoom ?? 12, 3), 18);
   const externalHref = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=${Math.round(z)}/${lat}/${lon}`;
   const label = title ?? "OpenStreetMap";
-  const coordsLabel = `широта ${lat.toFixed(5)}, долгота ${lon.toFixed(5)}`;
+  const coordsLabel = tr("широта {0}, долгота {1}", [lat.toFixed(5), lon.toFixed(5)]);
 
   function popupHtml(zoomValue: number) {
     const safeLabel = label.replace(/[&<>"']/g, (c) =>
@@ -67,7 +68,7 @@ export function OsmLeafletDialog({ lat, lon, zoom, trigger, title }: Props) {
 
       const marker = L.marker([lat, lon], {
         title: label,
-        alt: `Маркер: ${label}, ${coordsLabel}`,
+        alt: tr("Маркер: {0}, {1}", [label, coordsLabel]),
         keyboard: true,
         riseOnHover: true,
       })
@@ -137,22 +138,20 @@ export function OsmLeafletDialog({ lat, lon, zoom, trigger, title }: Props) {
               href={externalHref}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Открыть ${label} на openstreetmap.org в новой вкладке`}
+              aria-label={tr("Открыть {0} на openstreetmap.org в новой вкладке", [label])}
               className="inline-flex items-center gap-1 rounded-sm text-xs font-normal text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              открыть на openstreetmap.org <ExternalLink aria-hidden="true" className="h-3 w-3" />
+              {tr("открыть на openstreetmap.org")} <ExternalLink aria-hidden="true" className="h-3 w-3" />
             </a>
           </DialogTitle>
           <DialogDescription id={descId}>
-            Интерактивная карта OpenStreetMap с маркером в точке {coordsLabel}.
-            Используйте клавиши со стрелками для перемещения, «+» и «−» для масштабирования,
-            Esc для закрытия окна.
+            {tr("Интерактивная карта OpenStreetMap с маркером в точке")} {coordsLabel}{tr(". Используйте клавиши со стрелками для перемещения, «+» и «−» для масштабирования, Esc для закрытия окна.")}
           </DialogDescription>
         </DialogHeader>
         <div
           ref={containerRef}
           role="application"
-          aria-label={`Карта OpenStreetMap: ${label}, ${coordsLabel}`}
+          aria-label={tr("Карта OpenStreetMap: {0}, {1}", [label, coordsLabel])}
           tabIndex={0}
           className="h-[60vh] w-full overflow-hidden rounded-md border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         />

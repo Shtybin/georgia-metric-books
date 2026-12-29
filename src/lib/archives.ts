@@ -88,6 +88,20 @@ export function archiveShort(a: Pick<ArchiveInfo, "id" | "short_ru" | "short_en"
   return lang === "ru" ? a.short_ru : a.short_en;
 }
 
+const REF_ABBR: Record<Exclude<Lang, "ru">, [fond: string, opis: string, delo: string, list: string]> = {
+  en: ["F.", "Op.", "D.", "L."],
+  ka: ["ფ.", "ან.", "საქ.", "ფურც."],
+  hy: ["Ֆ.", "Ց.", "Գ.", "Թ."],
+};
+/** Shows a Russian archive reference ("НАА. Ф. 53. Оп. 4. Д. 218") with the reader's abbreviations. */
+export function localizeArchiveRef(ref: string, lang: Lang, archive?: Pick<ArchiveInfo, "id" | "short_ru" | "short_en">): string {
+  if (lang === "ru" || !ref) return ref;
+  const [f, op, d, l] = REF_ABBR[lang];
+  let out = ref.replace(/Оп\./g, op).replace(/Ф\./g, f).replace(/Д\./g, d).replace(/Л\./g, l);
+  if (archive) out = out.split(archive.short_ru).join(archiveShort(archive, lang));
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Chronology. "1841, 1843-1848, 1851-1869" is three independent intervals,
 // never a continuous 1841–1869 span.

@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import maplibregl, { Map as MLMap, type GeoJSONSource } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -135,7 +136,7 @@ export function TbilisiCoordEditorPanel() {
         console.error("[TbilisiCoordEditor] map ctor failed", e);
         setMapError(
           (e as Error)?.message ||
-            "MapLibre не смог инициализировать WebGL — попробуйте обновить страницу или включить аппаратное ускорение в браузере.",
+            tr("MapLibre не смог инициализировать WebGL — попробуйте обновить страницу или включить аппаратное ускорение в браузере."),
         );
         return;
       }
@@ -505,7 +506,7 @@ export function TbilisiCoordEditorPanel() {
   }
 
   async function revertChurch(church: TbilisiChurch) {
-    if (!confirm(`Удалить сохранённую правку для «${church.name.ru}» и вернуть координаты из JSON?`)) return;
+    if (!confirm(tr("Удалить сохранённую правку для «{0}» и вернуть координаты из JSON?", [church.name.ru]))) return;
     setSavingId(church.id);
     const { error: dbErr } = await supabase
       .from("tbilisi_coord_verifications")
@@ -578,13 +579,13 @@ export function TbilisiCoordEditorPanel() {
     <section className="mx-auto max-w-6xl px-4 py-4">
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-card p-3 text-xs">
         <label className="flex items-center gap-2" title={selectedMap?.notes?.ru ?? ""}>
-          <span className="text-muted-foreground">Подложка:</span>
+          <span className="text-muted-foreground">{tr("Подложка:")}</span>
           <select
             value={mapId}
             onChange={(e) => setMapId(e.target.value)}
             className="rounded-md border border-border bg-background px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-primary"
           >
-            <option value="none">Без подложки</option>
+            <option value="none">{tr("Без подложки")}</option>
             {AVAILABLE_MAPS.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.title.ru}
@@ -593,7 +594,7 @@ export function TbilisiCoordEditorPanel() {
           </select>
         </label>
         <label className="flex items-center gap-2">
-          <span className="text-muted-foreground">Прозрачность</span>
+          <span className="text-muted-foreground">{tr("Прозрачность")}</span>
           <Slider
             value={[histOpacity]}
             min={0}
@@ -612,16 +613,16 @@ export function TbilisiCoordEditorPanel() {
             onChange={(e) => setDistrictsOn(e.target.checked)}
             disabled={!selectedMap?.districtsUrl}
           />
-          Полицейские участки
+          {tr("Полицейские участки")}
         </label>
 
         <div className="ml-auto flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1">
-            <span className="text-muted-foreground">Точки:</span>
+            <span className="text-muted-foreground">{tr("Точки:")}</span>
             {([
-              ["all", "Все", "Показывать все церкви"],
-              ["not_high", "Кроме high", "Скрыть точки с высокой точностью (high)"],
-              ["low_only", "Только low", "Только точки с низкой точностью"],
+              ["all", tr("Все"), tr("Показывать все церкви")],
+              ["not_high", tr("Кроме high"), tr("Скрыть точки с высокой точностью (high)")],
+              ["low_only", tr("Только low"), tr("Только точки с низкой точностью")],
             ] as const).map(([k, label, title]) => (
               <button
                 key={k}
@@ -639,13 +640,13 @@ export function TbilisiCoordEditorPanel() {
             ))}
           </div>
           <div className="flex items-center gap-1">
-            <span className="text-muted-foreground">Период:</span>
+            <span className="text-muted-foreground">{tr("Период:")}</span>
             <button
               onClick={() => setShowAllYears((v) => !v)}
               title={
                 showAllYears
-                  ? "Сейчас показаны все церкви, в т.ч. с записями позже года выбранной карты — нажмите, чтобы фильтровать"
-                  : `Скрыты церкви с записями позже ${selectedMap?.year ?? "года карты"} — нажмите, чтобы показать все`
+                  ? tr("Сейчас показаны все церкви, в т.ч. с записями позже года выбранной карты — нажмите, чтобы фильтровать")
+                  : tr("Скрыты церкви с записями позже {0} — нажмите, чтобы показать все", [selectedMap?.year ?? tr("года карты")])
               }
               className={
                 "rounded-md px-2 py-1 transition-colors " +
@@ -654,11 +655,11 @@ export function TbilisiCoordEditorPanel() {
                   : "bg-muted text-muted-foreground hover:bg-accent")
               }
             >
-              {showAllYears ? "Все годы" : `≤ ${selectedMap?.year ?? "года карты"}`}
+              {showAllYears ? tr("Все годы") : `≤ ${selectedMap?.year ?? tr("года карты")}`}
             </button>
           </div>
           <Button size="sm" variant="outline" onClick={exportJson}>
-            <Download className="mr-1 h-3.5 w-3.5" /> Экспорт JSON
+            <Download className="mr-1 h-3.5 w-3.5" /> {tr("Экспорт JSON")}
           </Button>
         </div>
       </div>
@@ -672,7 +673,7 @@ export function TbilisiCoordEditorPanel() {
             <div className="absolute inset-0 z-20 flex items-center justify-center bg-card/95 p-6 text-center text-xs">
               <div className="max-w-md space-y-2">
                 <AlertTriangle className="mx-auto h-6 w-6 text-destructive" />
-                <p className="font-medium">Карта не загрузилась</p>
+                <p className="font-medium">{tr("Карта не загрузилась")}</p>
                 <p className="text-muted-foreground">{mapError}</p>
               </div>
             </div>
@@ -680,18 +681,18 @@ export function TbilisiCoordEditorPanel() {
 
           {pending && pendingChurch && (
             <div className="absolute left-1/2 top-3 z-10 w-[min(420px,calc(100%-1.5rem))] -translate-x-1/2 rounded-lg border border-border bg-card p-3 shadow-lg">
-              <div className="text-xs font-medium">Сохранить новые координаты?</div>
+              <div className="text-xs font-medium">{tr("Сохранить новые координаты?")}</div>
               <div className="mt-1 text-xs text-muted-foreground">
                 <span className="font-medium text-foreground">{pendingChurch.name.ru}</span>
               </div>
               <div className="mt-1 grid grid-cols-2 gap-x-3 gap-y-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
-                <span>было: {pending.oldLat.toFixed(5)}, {pending.oldLon.toFixed(5)}</span>
-                <span>стало: {pending.newLat.toFixed(5)}, {pending.newLon.toFixed(5)}</span>
-                <span className="col-span-2">смещение: {pendingDistance < 1000 ? `${pendingDistance.toFixed(0)} м` : `${(pendingDistance / 1000).toFixed(2)} км`}</span>
+                <span>{tr("было:")} {pending.oldLat.toFixed(5)}, {pending.oldLon.toFixed(5)}</span>
+                <span>{tr("стало:")} {pending.newLat.toFixed(5)}, {pending.newLon.toFixed(5)}</span>
+                <span className="col-span-2">{tr("смещение:")} {pendingDistance < 1000 ? tr("{0} м", [pendingDistance.toFixed(0)]) : tr("{0} км", [(pendingDistance / 1000).toFixed(2)])}</span>
               </div>
               <div className="mt-2 flex justify-end gap-2">
                 <Button size="sm" variant="outline" onClick={cancelPending} disabled={savingId != null}>
-                  <X className="mr-1 h-3.5 w-3.5" /> Отменить
+                  <X className="mr-1 h-3.5 w-3.5" /> {tr("Отменить")}
                 </Button>
                 <Button size="sm" onClick={confirmPending} disabled={savingId != null}>
                   {savingId != null ? (
@@ -699,7 +700,7 @@ export function TbilisiCoordEditorPanel() {
                   ) : (
                     <Check className="mr-1 h-3.5 w-3.5" />
                   )}
-                  Сохранить
+                  {tr("Сохранить")}
                 </Button>
               </div>
             </div>
@@ -708,7 +709,7 @@ export function TbilisiCoordEditorPanel() {
           {savedId != null && !pending && (
             <div className="pointer-events-none absolute right-3 top-3 z-10 rounded-md bg-card/95 px-3 py-1.5 text-xs shadow-lg">
               <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                <Check className="h-3 w-3" /> Сохранено
+                <Check className="h-3 w-3" /> {tr("Сохранено")}
               </span>
             </div>
           )}
@@ -749,7 +750,7 @@ export function TbilisiCoordEditorPanel() {
                   setSuggestOpen(false);
                 }
               }}
-              placeholder={searchLang === "ru" ? "Поиск церкви…" : "Search church…"}
+              placeholder={searchLang === "ru" ? tr("Поиск церкви…") : "Search church…"}
               className="w-full rounded-md border border-border bg-background py-1.5 pl-7 pr-16 text-xs focus:outline-none focus:ring-2 focus:ring-primary"
             />
             <div className="absolute right-1 top-1/2 flex -translate-y-1/2 overflow-hidden rounded border border-border">
@@ -812,7 +813,7 @@ export function TbilisiCoordEditorPanel() {
             )}
           </div>
           <div className="text-[11px] text-muted-foreground">
-            {visibleRows.length} церквей · отредактировано в этой сессии: {editedIds.size}
+            {visibleRows.length} {tr("церквей · отредактировано в этой сессии:")} {editedIds.size}
           </div>
           {error && (
             <div className="rounded-md bg-destructive/10 p-2 text-[11px] text-destructive">{error}</div>
@@ -845,7 +846,7 @@ export function TbilisiCoordEditorPanel() {
                   {isEdited && (
                     <button
                       onClick={() => revertChurch(r)}
-                      title="Удалить сохранённую правку и вернуть координаты из JSON"
+                      title={tr("Удалить сохранённую правку и вернуть координаты из JSON")}
                       className="rounded-md p-1 text-muted-foreground opacity-0 transition-colors hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100"
                     >
                       <Undo2 className="h-3 w-3" />
@@ -856,10 +857,9 @@ export function TbilisiCoordEditorPanel() {
             })}
           </ul>
           <p className="border-t border-border pt-2 text-[10px] leading-snug text-muted-foreground">
-            Перетащите маркер — появится подтверждение «Сохранить / Отменить». При сохранении точка
-            уходит в БД (статус «approved») и перекрывает координаты на странице{" "}
-            <code className="font-mono">/tbilisi</code>. Кнопка <Undo2 className="inline h-3 w-3" />{" "}
-            у церкви удаляет сохранённую правку и возвращает оригинальные координаты из JSON.
+            {tr("Перетащите маркер — появится подтверждение «Сохранить / Отменить». При сохранении точка уходит в БД (статус «approved») и перекрывает координаты на странице")}{" "}
+            <code className="font-mono">/tbilisi</code>{tr(". Кнопка")} <Undo2 className="inline h-3 w-3" />{" "}
+            {tr("у церкви удаляет сохранённую правку и возвращает оригинальные координаты из JSON.")}
           </p>
         </aside>
       </div>

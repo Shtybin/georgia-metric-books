@@ -37,11 +37,17 @@ export function hyOf(dict: HyDict, kind: NameKind, ru: unknown): string {
   if (direct) return direct;
   // Merged cards join several names: translate only when every part is known,
   // so a card never mixes Armenian with untranslated fragments.
-  for (const sep of [" | ", "|", " / ", "; "]) {
+  for (const sep of [" | ", "|", "; ", " / ", ", "]) {
     const parts = v.split(sep).map((p) => p.trim()).filter(Boolean);
     if (parts.length < 2) continue;
     const out = parts.map((p) => hyOf(dict, kind, p));
     return out.every(Boolean) ? out.join(sep === "|" ? " | " : sep) : "";
+  }
+  // "Ахути (II)", "Квалони I": the numeral of a same-named parish stays as written.
+  const numbered = /^(.*?)\s*(\(?\b[IVX]+\b\)?)$/.exec(v);
+  if (numbered?.[1]) {
+    const base = hyOf(dict, kind, numbered[1]);
+    return base ? `${base} ${numbered[2]}` : "";
   }
   return "";
 }

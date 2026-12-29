@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -63,19 +64,19 @@ export function MissingYearsSuggestionsModeration() {
 
   async function applyAsOverride(c: Suggestion) {
     if (c.feature_id == null) {
-      alert("Нет привязки к точке geojson — примените вручную через вкладку «Карточки».");
+      alert(tr("Нет привязки к точке geojson — примените вручную через вкладку «Карточки»."));
       return;
     }
-    if (!confirm("Создать неопубликованную правку карточки с предложенными пропущенными годами?")) return;
+    if (!confirm(tr("Создать неопубликованную правку карточки с предложенными пропущенными годами?"))) return;
 
     let base: any = null;
     try {
       const fc = await fetch("/data/parishes.geojson", { cache: "no-cache" }).then((r) => r.json());
       base = fc.features.find((f: any) => f.id === c.feature_id);
     } catch {
-      alert("Не удалось загрузить базовый geojson"); return;
+      alert(tr("Не удалось загрузить базовый geojson")); return;
     }
-    if (!base) { alert("Точка не найдена в geojson"); return; }
+    if (!base) { alert(tr("Точка не найдена в geojson")); return; }
     const p = base.properties ?? {};
     const [lon, lat] = base.geometry.coordinates;
     const data = {
@@ -105,11 +106,11 @@ export function MissingYearsSuggestionsModeration() {
     });
     if (insErr) { alert(insErr.message); return; }
     await setStatus(c.id, "approved");
-    alert("Создан черновик правки. Перейдите во вкладку «Карточки», чтобы опубликовать.");
+    alert(tr("Создан черновик правки. Перейдите во вкладку «Карточки», чтобы опубликовать."));
   }
 
   async function remove(id: string) {
-    if (!confirm("Удалить предложение?")) return;
+    if (!confirm(tr("Удалить предложение?"))) return;
     const { error } = await supabase.from("missing_years_suggestions").delete().eq("id", id);
     if (error) { alert(error.message); return; }
     setItems((prev) => prev.filter((x) => x.id !== id));
@@ -126,14 +127,14 @@ export function MissingYearsSuggestionsModeration() {
               "rounded-md px-3 py-1 transition-colors " +
               (filter === f ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-accent")
             }
-          >{FILTER_LABEL[f]}</button>
+          >{tr(FILTER_LABEL[f])}</button>
         ))}
       </div>
 
       {loading ? (
-        <p className="text-sm text-muted-foreground">Загрузка…</p>
+        <p className="text-sm text-muted-foreground">{tr("Загрузка…")}</p>
       ) : items.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Записей нет.</p>
+        <p className="text-sm text-muted-foreground">{tr("Записей нет.")}</p>
       ) : (
         <ul className="space-y-2">
           {items.map((c) => (
@@ -148,17 +149,17 @@ export function MissingYearsSuggestionsModeration() {
                     </span>
                   </div>
                   <div className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
-                    <span className="text-muted-foreground">Сейчас в карточке</span>
+                    <span className="text-muted-foreground">{tr("Сейчас в карточке")}</span>
                     <span className="whitespace-pre-line break-words">{c.current_missing || "—"}</span>
-                    <span className="text-muted-foreground">Предложено</span>
+                    <span className="text-muted-foreground">{tr("Предложено")}</span>
                     <span className="whitespace-pre-line break-words font-medium text-amber-700 dark:text-amber-300">
                       {c.proposed_missing}
                     </span>
                     {c.note && (<>
-                      <span className="text-muted-foreground">Комментарий</span>
+                      <span className="text-muted-foreground">{tr("Комментарий")}</span>
                       <span className="whitespace-pre-line">{c.note}</span>
                     </>)}
-                    <span className="text-muted-foreground">Создано</span>
+                    <span className="text-muted-foreground">{tr("Создано")}</span>
                     <span className="tabular-nums">{new Date(c.created_at).toLocaleString("ru-RU")}</span>
                   </div>
                 </div>
@@ -166,13 +167,13 @@ export function MissingYearsSuggestionsModeration() {
                   {c.status === "pending" ? (
                     <>
                       <Button size="sm" onClick={() => applyAsOverride(c)}>
-                        <Check className="mr-1 h-3.5 w-3.5" /> Применить
+                        <Check className="mr-1 h-3.5 w-3.5" /> {tr("Применить")}
                       </Button>
                       <Button size="sm" variant="outline" onClick={() => setStatus(c.id, "approved")}>
-                        Одобрить
+                        {tr("Одобрить")}
                       </Button>
                       <Button size="sm" variant="outline" onClick={() => setStatus(c.id, "rejected")}>
-                        <X className="mr-1 h-3.5 w-3.5" /> Отклонить
+                        <X className="mr-1 h-3.5 w-3.5" /> {tr("Отклонить")}
                       </Button>
                     </>
                   ) : (
@@ -182,10 +183,10 @@ export function MissingYearsSuggestionsModeration() {
                         ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                         : "bg-muted text-muted-foreground")
                     }>
-                      {c.status === "approved" ? "одобрено" : "отклонено"}
+                      {c.status === "approved" ? tr("одобрено") : tr("отклонено")}
                     </span>
                   )}
-                  <Button size="sm" variant="ghost" onClick={() => remove(c.id)} aria-label="Удалить">
+                  <Button size="sm" variant="ghost" onClick={() => remove(c.id)} aria-label={tr("Удалить")}>
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>
                 </div>

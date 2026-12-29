@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -95,11 +96,11 @@ export function FeatureOverrideHistory({ currentUserId }: { currentUserId: strin
 
   async function rollback(r: HistoryRow) {
     if (r.action == null) {
-      alert("Нет данных снапшота для отката этой записи.");
+      alert(tr("Нет данных снапшота для отката этой записи."));
       return;
     }
-    const label = `${settlementName(r.data) || "—"} → ${OP_LABEL[r.op]} от ${new Date(r.changed_at).toLocaleString("ru-RU")}`;
-    if (!confirm(`Откатить правку к версии:\n${label}?`)) return;
+    const label = tr("{0} → {1} от {2}", [settlementName(r.data) || "—", OP_LABEL[r.op], new Date(r.changed_at).toLocaleString("ru-RU")]);
+    if (!confirm(tr("Откатить правку к версии:\n{0}?", [label]))) return;
     setRestoring((s) => ({ ...s, [r.id]: true }));
     let errMsg: string | null = null;
     try {
@@ -125,7 +126,7 @@ export function FeatureOverrideHistory({ currentUserId }: { currentUserId: strin
                 (opFilter === k ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-accent")
               }
             >
-              {k === "all" ? "Все" : OP_LABEL[k]}
+              {k === "all" ? tr("Все") : tr(OP_LABEL[k])}
             </button>
           ))}
         </div>
@@ -133,19 +134,19 @@ export function FeatureOverrideHistory({ currentUserId }: { currentUserId: strin
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Поиск по селу, уезду, заметке…"
+          placeholder={tr("Поиск по селу, уезду, заметке…")}
           className="max-w-sm"
         />
         <Button size="sm" variant="outline" onClick={load} className="ml-auto">
           <RefreshCw className={"mr-1 h-3.5 w-3.5 " + (loading ? "animate-spin" : "")} />
-          Обновить
+          {tr("Обновить")}
         </Button>
       </div>
 
       {loading ? (
-        <p className="text-sm text-muted-foreground">Загрузка…</p>
+        <p className="text-sm text-muted-foreground">{tr("Загрузка…")}</p>
       ) : filtered.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Записей нет.</p>
+        <p className="text-sm text-muted-foreground">{tr("Записей нет.")}</p>
       ) : (
         <ul className="space-y-2">
           {filtered.map((r) => {
@@ -158,16 +159,16 @@ export function FeatureOverrideHistory({ currentUserId }: { currentUserId: strin
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className={"rounded-full px-2 py-0.5 text-[10px] font-medium " + OP_TONE[r.op]}>
-                        {OP_LABEL[r.op]}
+                        {tr(OP_LABEL[r.op])}
                       </span>
                       {r.action && (
                         <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">
-                          {ACTION_LABEL[r.action] ?? r.action}
+                          {tr(ACTION_LABEL[r.action] ?? r.action)}
                         </span>
                       )}
                       {r.published != null && (
                         <span className="rounded-full bg-muted/60 px-2 py-0.5 text-[10px] text-muted-foreground">
-                          {r.published ? "опубликовано" : "черновик"}
+                          {r.published ? tr("опубликовано") : tr("черновик")}
                         </span>
                       )}
                       <span className="font-medium">{name}</span>
@@ -178,7 +179,7 @@ export function FeatureOverrideHistory({ currentUserId }: { currentUserId: strin
                     <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-muted-foreground tabular-nums">
                       <span>{new Date(r.changed_at).toLocaleString("ru-RU")}</span>
                       <span>
-                        автор: {isMine ? "вы" : (r.changed_by ? r.changed_by.slice(0, 8) + "…" : "система")}
+                        {tr("автор:")} {isMine ? tr("вы") : (r.changed_by ? r.changed_by.slice(0, 8) + "…" : tr("система"))}
                       </span>
                       {r.feature_id != null && <span>feature #{r.feature_id}</span>}
                       <span>override {r.override_id.slice(0, 8)}…</span>
@@ -191,16 +192,16 @@ export function FeatureOverrideHistory({ currentUserId }: { currentUserId: strin
                       onClick={() => setExpanded((s) => ({ ...s, [r.id]: !s[r.id] }))}
                     >
                       {open ? <ChevronDown className="mr-1 h-3.5 w-3.5" /> : <ChevronRight className="mr-1 h-3.5 w-3.5" />}
-                      {open ? "Скрыть" : "Снапшот"}
+                      {open ? tr("Скрыть") : tr("Снапшот")}
                     </Button>
                     <Button
                       size="sm"
                       onClick={() => rollback(r)}
                       disabled={restoring[r.id] || r.action == null}
-                      title={r.action == null ? "Нет данных для отката" : "Откатить override к этой версии"}
+                      title={r.action == null ? tr("Нет данных для отката") : tr("Откатить override к этой версии")}
                     >
                       <RotateCcw className="mr-1 h-3.5 w-3.5" />
-                      {restoring[r.id] ? "Откат…" : "Откатить"}
+                      {restoring[r.id] ? tr("Откат…") : tr("Откатить")}
                     </Button>
                   </div>
                 </div>
@@ -209,7 +210,7 @@ export function FeatureOverrideHistory({ currentUserId }: { currentUserId: strin
                   <div className="mt-3 grid gap-2 border-t border-border pt-2 text-xs sm:grid-cols-2">
                     <div>
                       <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                        После
+                        {tr("После")}
                       </div>
                       <pre className="max-h-64 overflow-auto rounded-md bg-muted/40 p-2 text-[11px] leading-snug">
 {JSON.stringify({ action: r.action, published: r.published, notes: r.notes, data: r.data }, null, 2)}
@@ -218,7 +219,7 @@ export function FeatureOverrideHistory({ currentUserId }: { currentUserId: strin
                     {r.op === "update" && (
                       <div>
                         <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                          До
+                          {tr("До")}
                         </div>
                         <pre className="max-h-64 overflow-auto rounded-md bg-muted/40 p-2 text-[11px] leading-snug">
 {JSON.stringify({ action: r.prev_action, published: r.prev_published, notes: r.prev_notes, data: r.prev_data }, null, 2)}

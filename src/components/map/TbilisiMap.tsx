@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { applyBasemapLabels, basemapLabelLayerIds } from "@/lib/basemapLabels";
 import maplibregl, { Map as MLMap, Popup, type GeoJSONSource } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { BASEMAP_STYLE, attachBasemapFallback, collapseAttribution } from "@/lib/map-style";
@@ -222,6 +223,14 @@ export function TbilisiMap({
     filteredRef.current = filtered;
   }, [filtered]);
 
+  const langRef = useRef(lang);
+  langRef.current = lang;
+  const baseLabelIdsRef = useRef<string[] | null>(null);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map && baseLabelIdsRef.current) applyBasemapLabels(map, lang, baseLabelIdsRef.current);
+  }, [lang]);
+
   // Build map once
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -237,6 +246,9 @@ export function TbilisiMap({
     collapseAttribution(map);
 
     map.on("load", () => {
+      // Подписи подложки — на языке интерфейса (до добавления своих слоёв).
+      baseLabelIdsRef.current = basemapLabelLayerIds(map);
+      applyBasemapLabels(map, langRef.current, baseLabelIdsRef.current);
       // Регистрируем все доступные исторические подложки сразу.
       // Видимостью и opacity управляет реактивный effect ниже.
       for (const m of TILE_MAPS) {

@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useEffect, useState } from "react";
 import { ExternalLink, Trash2, Plus, RefreshCw } from "lucide-react";
 import {
@@ -44,7 +45,7 @@ export function ExternalSourcesPanel() {
   });
 
   async function onDelete(id: string) {
-    if (!confirm("Удалить источник?")) return;
+    if (!confirm(tr("Удалить источник?"))) return;
     try {
       await deleteSource(id);
       setItems((prev) => prev.filter((s) => s.id !== id));
@@ -61,26 +62,26 @@ export function ExternalSourcesPanel() {
           onChange={(e) => setProviderFilter(e.target.value as "all" | ExternalProvider)}
           className="rounded-md border border-border bg-background px-2 py-1 text-xs"
         >
-          <option value="all">Все провайдеры</option>
+          <option value="all">{tr("Все провайдеры")}</option>
           <option value="familysearch">FamilySearch</option>
-          <option value="niag">НИАГ</option>
-          <option value="other">Другие</option>
+          <option value="niag">{tr("НИАГ")}</option>
+          <option value="other">{tr("Другие")}</option>
         </select>
         <input
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Поиск: заголовок, URL, уезд…"
+          placeholder={tr("Поиск: заголовок, URL, уезд…")}
           className="w-64 rounded-md border border-border bg-background px-2 py-1 text-xs"
         />
         <span className="text-xs text-muted-foreground">{filtered.length} / {items.length}</span>
         <Button size="sm" variant="outline" onClick={reload} disabled={loading}>
           <RefreshCw className={"mr-1 h-3.5 w-3.5 " + (loading ? "animate-spin" : "")} />
-          Обновить
+          {tr("Обновить")}
         </Button>
         <Button size="sm" onClick={() => setShowForm((v) => !v)} className="ml-auto">
           <Plus className="mr-1 h-3.5 w-3.5" />
-          {showForm ? "Скрыть форму" : "Добавить источник"}
+          {showForm ? tr("Скрыть форму") : tr("Добавить источник")}
         </Button>
       </div>
 
@@ -94,22 +95,22 @@ export function ExternalSourcesPanel() {
       )}
 
       <div className="rounded-md border border-border bg-card/40 p-2 text-xs text-muted-foreground">
-        💡 Совет: ищите коллекции на{" "}
+        {tr("💡 Совет: ищите коллекции на")}{" "}
         <a
-          href={familySearchSearchUrl("Грузия")}
+          href={familySearchSearchUrl(tr("Грузия"))}
           target="_blank"
           rel="noopener noreferrer"
           className="text-primary hover:underline"
         >
           familysearch.org/search/catalog
         </a>{" "}
-        по местам (Тифлис, Кутаиси, Грузия) и копируйте URL коллекций сюда.
+        {tr("по местам (Тифлис, Кутаиси, Грузия) и копируйте URL коллекций сюда.")}
       </div>
 
       {loading ? (
-        <p className="text-sm text-muted-foreground">Загрузка…</p>
+        <p className="text-sm text-muted-foreground">{tr("Загрузка…")}</p>
       ) : filtered.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Источников нет.</p>
+        <p className="text-sm text-muted-foreground">{tr("Источников нет.")}</p>
       ) : (
         <ul className="space-y-2">
           {filtered.map((s) => (
@@ -118,14 +119,14 @@ export function ExternalSourcesPanel() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium uppercase">
-                      {PROVIDER_LABELS[s.provider]}
+                      {tr(PROVIDER_LABELS[s.provider])}
                     </span>
                     <span className="rounded-full bg-muted px-2 py-0.5 text-[10px]">
-                      {s.scope === "feature" ? `точка #${s.feature_id}` : `уезд: ${s.uezd_ru || s.uezd_en}`}
+                      {s.scope === "feature" ? tr("точка #{0}", [s.feature_id]) : tr("уезд: {0}", [s.uezd_ru || s.uezd_en])}
                     </span>
                     {s.requires_auth && (
                       <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] text-amber-700 dark:text-amber-300">
-                        требуется регистрация
+                        {tr("требуется регистрация")}
                       </span>
                     )}
                   </div>
@@ -151,7 +152,7 @@ export function ExternalSourcesPanel() {
                     {new Date(s.created_at).toLocaleString("ru-RU")}
                   </p>
                 </div>
-                <Button size="sm" variant="ghost" onClick={() => onDelete(s.id)} aria-label="Удалить">
+                <Button size="sm" variant="ghost" onClick={() => onDelete(s.id)} aria-label={tr("Удалить")}>
                   <Trash2 className="h-3.5 w-3.5" />
                 </Button>
               </div>
@@ -178,15 +179,15 @@ function AddForm({ onCreated }: { onCreated: () => void }) {
 
   async function submit() {
     if (!url.trim() || !title.trim()) {
-      alert("URL и заголовок обязательны");
+      alert(tr("URL и заголовок обязательны"));
       return;
     }
     if (scope === "feature" && !featureId.trim()) {
-      alert("Укажите feature_id");
+      alert(tr("Укажите feature_id"));
       return;
     }
     if (scope === "uezd" && !uezdRu.trim() && !uezdEn.trim()) {
-      alert("Укажите название уезда (RU или EN)");
+      alert(tr("Укажите название уезда (RU или EN)"));
       return;
     }
     setSaving(true);
@@ -215,26 +216,26 @@ function AddForm({ onCreated }: { onCreated: () => void }) {
     <div className="space-y-2 rounded-xl border border-border bg-muted/30 p-3">
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <label className="block text-xs">
-          <span className="text-muted-foreground">Провайдер</span>
+          <span className="text-muted-foreground">{tr("Провайдер")}</span>
           <select
             value={provider}
             onChange={(e) => setProvider(e.target.value as ExternalProvider)}
             className="mt-1 w-full rounded-md border border-border bg-background px-2 py-1"
           >
             <option value="familysearch">FamilySearch</option>
-            <option value="niag">НИАГ</option>
+            <option value="niag">{tr("НИАГ")}</option>
             <option value="other">Other</option>
           </select>
         </label>
         <label className="block text-xs">
-          <span className="text-muted-foreground">Привязка</span>
+          <span className="text-muted-foreground">{tr("Привязка")}</span>
           <select
             value={scope}
             onChange={(e) => setScope(e.target.value as "feature" | "uezd")}
             className="mt-1 w-full rounded-md border border-border bg-background px-2 py-1"
           >
-            <option value="uezd">К уезду</option>
-            <option value="feature">К точке (feature_id)</option>
+            <option value="uezd">{tr("К уезду")}</option>
+            <option value="feature">{tr("К точке (feature_id)")}</option>
           </select>
         </label>
       </div>
@@ -247,22 +248,22 @@ function AddForm({ onCreated }: { onCreated: () => void }) {
             onChange={(e) => setFeatureId(e.target.value)}
             type="number"
             className="mt-1 w-full rounded-md border border-border bg-background px-2 py-1"
-            placeholder="Найдите id в parishes.geojson"
+            placeholder={tr("Найдите id в parishes.geojson")}
           />
         </label>
       ) : (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <label className="block text-xs">
-            <span className="text-muted-foreground">Уезд (RU)</span>
+            <span className="text-muted-foreground">{tr("Уезд (RU)")}</span>
             <input
               value={uezdRu}
               onChange={(e) => setUezdRu(e.target.value)}
               className="mt-1 w-full rounded-md border border-border bg-background px-2 py-1"
-              placeholder="Тифлисский"
+              placeholder={tr("Тифлисский")}
             />
           </label>
           <label className="block text-xs">
-            <span className="text-muted-foreground">Уезд (EN)</span>
+            <span className="text-muted-foreground">{tr("Уезд (EN)")}</span>
             <input
               value={uezdEn}
               onChange={(e) => setUezdEn(e.target.value)}
@@ -274,12 +275,12 @@ function AddForm({ onCreated }: { onCreated: () => void }) {
       )}
 
       <label className="block text-xs">
-        <span className="text-muted-foreground">Заголовок</span>
+        <span className="text-muted-foreground">{tr("Заголовок")}</span>
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           className="mt-1 w-full rounded-md border border-border bg-background px-2 py-1"
-          placeholder="Метрические книги Тифлисской епархии 1820–1917"
+          placeholder={tr("Метрические книги Тифлисской епархии 1820–1917")}
         />
       </label>
 
@@ -294,7 +295,7 @@ function AddForm({ onCreated }: { onCreated: () => void }) {
       </label>
 
       <label className="block text-xs">
-        <span className="text-muted-foreground">Описание</span>
+        <span className="text-muted-foreground">{tr("Описание")}</span>
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
@@ -304,12 +305,12 @@ function AddForm({ onCreated }: { onCreated: () => void }) {
       </label>
 
       <label className="block text-xs">
-        <span className="text-muted-foreground">place_query (для будущей API-синхронизации)</span>
+        <span className="text-muted-foreground">{tr("place_query (для будущей API-синхронизации)")}</span>
         <input
           value={placeQuery}
           onChange={(e) => setPlaceQuery(e.target.value)}
           className="mt-1 w-full rounded-md border border-border bg-background px-2 py-1"
-          placeholder="Тифлис"
+          placeholder={tr("Тифлис")}
         />
       </label>
 
@@ -319,12 +320,12 @@ function AddForm({ onCreated }: { onCreated: () => void }) {
           checked={requiresAuth}
           onChange={(e) => setRequiresAuth(e.target.checked)}
         />
-        Требуется регистрация на сайте провайдера
+        {tr("Требуется регистрация на сайте провайдера")}
       </label>
 
       <div className="flex justify-end">
         <Button size="sm" onClick={submit} disabled={saving}>
-          {saving ? "Сохранение…" : "Сохранить"}
+          {saving ? tr("Сохранение…") : tr("Сохранить")}
         </Button>
       </div>
     </div>

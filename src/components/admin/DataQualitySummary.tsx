@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useEffect, useState } from "react";
 import { BUCKET_COLORS, BUCKET_ORDER } from "@/lib/map-style";
 import { BarChart3 } from "lucide-react";
@@ -49,14 +50,14 @@ export function DataQualitySummary() {
     <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
       <div className="mb-3 flex items-center gap-2">
         <BarChart3 className="h-4 w-4 text-primary" />
-        <h3 className="text-sm font-semibold">Распределение по категориям Start Year</h3>
+        <h3 className="text-sm font-semibold">{tr("Распределение по категориям Start Year")}</h3>
         <span className="ml-auto text-xs tabular-nums text-muted-foreground">
-          {loading ? "…" : `всего точек: ${total}`}
+          {loading ? "…" : tr("всего точек: {0}", [total])}
         </span>
       </div>
 
       {loading ? (
-        <p className="text-xs text-muted-foreground">Загрузка…</p>
+        <p className="text-xs text-muted-foreground">{tr("Загрузка…")}</p>
       ) : (
         <div className="space-y-2">
           {stats.map((s) => {

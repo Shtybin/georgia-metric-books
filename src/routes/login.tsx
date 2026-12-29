@@ -1,3 +1,6 @@
+import { tr } from "@/lib/adminI18n";
+import { useAdminLang } from "@/lib/adminI18n";
+import { AdminLangSwitch } from "@/components/admin/AdminLangSwitch";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,6 +20,7 @@ export const Route = createFileRoute("/login")({
 });
 
 function LoginPage() {
+  const { lang: uiLang } = useAdminLang();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -43,7 +47,7 @@ function LoginPage() {
     const emailVal = ((fd.get("email") as string) || email || "").trim();
     const passwordVal = (fd.get("password") as string) || password || "";
     if (!emailVal || !passwordVal) {
-      setErr("Введите email и пароль");
+      setErr(tr("Введите email и пароль"));
       return;
     }
     setBusy(true);
@@ -59,10 +63,10 @@ function LoginPage() {
           options: { emailRedirectTo: `${window.location.origin}/admin` },
         });
         if (error) throw error;
-        setInfo("Аккаунт создан. Подтвердите email и попросите администратора назначить роль.");
+        setInfo(tr("Аккаунт создан. Подтвердите email и попросите администратора назначить роль."));
       }
     } catch (e: any) {
-      setErr(e.message || "Ошибка");
+      setErr(e.message || tr("Ошибка"));
     } finally {
       setBusy(false);
     }
@@ -71,11 +75,12 @@ function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-lg">
+        <div className="mb-3 flex justify-end"><AdminLangSwitch /></div>
         <h1 className="font-serif text-2xl font-semibold">
-          {mode === "signin" ? "Вход в админ-панель" : "Регистрация"}
+          {mode === "signin" ? tr("Вход в админ-панель") : tr("Регистрация")}
         </h1>
         <p className="mt-1 text-xs text-muted-foreground">
-          Доступ только для администраторов.
+          {tr("Доступ только для администраторов.")}
         </p>
         <form onSubmit={submit} className="mt-5 space-y-3">
           <label className="block">
@@ -91,7 +96,7 @@ function LoginPage() {
             />
           </label>
           <label className="block">
-            <span className="mb-1 block text-xs text-muted-foreground">Пароль</span>
+            <span className="mb-1 block text-xs text-muted-foreground">{tr("Пароль")}</span>
             <input
               type="password"
               name="password"
@@ -106,18 +111,18 @@ function LoginPage() {
           {err && <p className="text-xs text-destructive">{err}</p>}
           {info && <p className="text-xs text-muted-foreground">{info}</p>}
           <Button type="submit" disabled={busy} className="w-full">
-            {busy ? "…" : mode === "signin" ? "Войти" : "Зарегистрироваться"}
+            {busy ? "…" : mode === "signin" ? tr("Войти") : tr("Зарегистрироваться")}
           </Button>
         </form>
         <button
           onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
           className="mt-3 w-full text-xs text-muted-foreground hover:text-foreground"
         >
-          {mode === "signin" ? "Создать аккаунт" : "Уже есть аккаунт — войти"}
+          {mode === "signin" ? tr("Создать аккаунт") : tr("Уже есть аккаунт — войти")}
         </button>
         <div className="mt-4 text-center">
-          <Link to="/map" search={{ lang: "ru" }} className="text-xs text-muted-foreground hover:text-foreground">
-            ← На карту
+          <Link to="/map" search={{ lang: uiLang }} className="text-xs text-muted-foreground hover:text-foreground">
+            {tr("← На карту")}
           </Link>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useCallback, useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
@@ -160,20 +161,14 @@ export function TbilisiCoordVerifierPanel() {
           <Sparkles className="mt-0.5 h-5 w-5 text-primary" />
           <div className="flex-1">
             <h2 className="font-serif text-base font-semibold">
-              AI-проверка координат тбилисских церквей
+              {tr("AI-проверка координат тбилисских церквей")}
             </h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Берёт церкви из <code>tbilisi-churches.json</code> с уверенностью ≠ high,
-              запрашивает Nominatim, затем отправляет всё в Lovable AI
-              (<b>openai/gpt-5</b>, reasoning=high) для глубокого исследования
-              с цитированием источников. Результаты складываются в очередь
-              на одобрение — ничего не публикуется автоматически.
-              Одобренные правки применяются поверх датасета на странице{" "}
+              {tr("Берёт церкви из")} <code>tbilisi-churches.json</code> {tr("с уверенностью ≠ high, запрашивает Nominatim, затем отправляет всё в Lovable AI (")}<b>openai/gpt-5</b>{tr(", reasoning=high) для глубокого исследования с цитированием источников. Результаты складываются в очередь на одобрение — ничего не публикуется автоматически. Одобренные правки применяются поверх датасета на странице")}{" "}
               <code>/tbilisi</code>.
             </p>
             <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
-              Модель медленная и дорогая: ~20–40 сек на церковь. Полный обход
-              ~200 точек потратит ощутимую долю AI-кредитов.
+              {tr("Модель медленная и дорогая: ~20–40 сек на церковь. Полный обход ~200 точек потратит ощутимую долю AI-кредитов.")}
             </p>
           </div>
         </div>
@@ -181,7 +176,7 @@ export function TbilisiCoordVerifierPanel() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <label className="text-xs">
             <span className="mb-1 block text-muted-foreground">
-              Сколько проверить за раз
+              {tr("Сколько проверить за раз")}
             </span>
             <input
               type="number"
@@ -207,7 +202,7 @@ export function TbilisiCoordVerifierPanel() {
               onChange={(e) => setRecheck(e.target.checked)}
             />
             <span className="text-muted-foreground">
-              Перепроверять уже верифицированные церкви (по умолчанию пропускаются)
+              {tr("Перепроверять уже верифицированные церкви (по умолчанию пропускаются)")}
             </span>
           </label>
         </div>
@@ -216,22 +211,22 @@ export function TbilisiCoordVerifierPanel() {
           <Button onClick={run} disabled={running} size="sm">
             {running ? (
               <>
-                <Loader2 className="mr-1 h-4 w-4 animate-spin" /> Проверяю…
+                <Loader2 className="mr-1 h-4 w-4 animate-spin" /> {tr("Проверяю…")}
               </>
             ) : (
               <>
-                <Sparkles className="mr-1 h-4 w-4" /> Запустить
+                <Sparkles className="mr-1 h-4 w-4" /> {tr("Запустить")}
               </>
             )}
           </Button>
           {running && progress && (
             <p className="text-xs text-muted-foreground">
-              {progress.done}/{progress.target} обработано
+              {progress.done}/{progress.target} {tr("обработано")}
             </p>
           )}
           {!running && result && (
             <p className="text-xs text-muted-foreground">
-              ещё в очереди: <b>{result.remaining}</b>
+              {tr("ещё в очереди:")} <b>{result.remaining}</b>
             </p>
           )}
         </div>
@@ -245,20 +240,20 @@ export function TbilisiCoordVerifierPanel() {
         {result && (
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <span className="rounded-full bg-muted px-2 py-0.5">
-              обработано: <b>{result.processed}</b>
+              {tr("обработано:")} <b>{result.processed}</b>
             </span>
             <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-emerald-700 dark:text-emerald-300">
-              предложено правок: <b>{result.updated}</b>
+              {tr("предложено правок:")} <b>{result.updated}</b>
             </span>
             <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-sky-700 dark:text-sky-300">
-              подтверждено как есть: <b>{result.kept}</b>
+              {tr("подтверждено как есть:")} <b>{result.kept}</b>
             </span>
             <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-amber-700 dark:text-amber-300">
-              пропущено: <b>{result.skipped}</b>
+              {tr("пропущено:")} <b>{result.skipped}</b>
             </span>
             {result.errors > 0 && (
               <span className="rounded-full bg-destructive/15 px-2 py-0.5 text-destructive">
-                ошибок: <b>{result.errors}</b>
+                {tr("ошибок:")} <b>{result.errors}</b>
               </span>
             )}
           </div>
@@ -290,7 +285,7 @@ export function TbilisiCoordVerifierPanel() {
                     )}
                     {row.distanceM != null && (
                       <span className="ml-2 text-xs font-normal tabular-nums text-muted-foreground">
-                        сдвиг {Math.round(row.distanceM)} м
+                        {tr("сдвиг")} {Math.round(row.distanceM)} {tr("м")}
                       </span>
                     )}
                   </div>
@@ -310,7 +305,7 @@ export function TbilisiCoordVerifierPanel() {
       {/* Moderation queue */}
       <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-serif text-sm font-semibold">Очередь модерации</h3>
+          <h3 className="font-serif text-sm font-semibold">{tr("Очередь модерации")}</h3>
           <div className="flex gap-1 text-xs">
             {(["pending", "approved", "rejected", "all"] as const).map((s) => (
               <button
@@ -324,21 +319,21 @@ export function TbilisiCoordVerifierPanel() {
                 }
               >
                 {s === "pending"
-                  ? "Ожидают"
+                  ? tr("Ожидают")
                   : s === "approved"
-                    ? "Одобрены"
+                    ? tr("Одобрены")
                     : s === "rejected"
-                      ? "Отклонены"
-                      : "Все"}
+                      ? tr("Отклонены")
+                      : tr("Все")}
               </button>
             ))}
           </div>
         </div>
 
         {loadingList ? (
-          <p className="text-sm text-muted-foreground">Загрузка…</p>
+          <p className="text-sm text-muted-foreground">{tr("Загрузка…")}</p>
         ) : pending.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Записей нет.</p>
+          <p className="text-sm text-muted-foreground">{tr("Записей нет.")}</p>
         ) : (
           <ul className="space-y-2">
             {pending.map((v) => {
@@ -367,7 +362,7 @@ export function TbilisiCoordVerifierPanel() {
                       )}
                       <div className="mt-1 flex flex-wrap gap-3 text-xs tabular-nums">
                         <span className="text-muted-foreground">
-                          было: {v.old_lat.toFixed(5)}, {v.old_lon.toFixed(5)}
+                          {tr("было:")} {v.old_lat.toFixed(5)}, {v.old_lon.toFixed(5)}
                         </span>
                         <ArrowRight className="h-3 w-3 self-center text-muted-foreground" />
                         <span
@@ -377,10 +372,10 @@ export function TbilisiCoordVerifierPanel() {
                               : "text-sky-700 dark:text-sky-300"
                           }
                         >
-                          стало: {v.new_lat.toFixed(5)}, {v.new_lon.toFixed(5)}
+                          {tr("стало:")} {v.new_lat.toFixed(5)}, {v.new_lon.toFixed(5)}
                         </span>
                         <span className="text-muted-foreground">
-                          сдвиг {Math.round(v.distance_m)} м · confidence{" "}
+                          {tr("сдвиг")} {Math.round(v.distance_m)} {tr("м · confidence")}{" "}
                           {Number(v.model_confidence).toFixed(2)}
                         </span>
                       </div>
@@ -421,7 +416,7 @@ export function TbilisiCoordVerifierPanel() {
                           rel="noopener noreferrer"
                           className="text-muted-foreground hover:underline"
                         >
-                          На карте Тбилиси ↗
+                          {tr("На карте Тбилиси ↗")}
                         </a>
                       </div>
                     </div>
@@ -433,7 +428,7 @@ export function TbilisiCoordVerifierPanel() {
                             onClick={() => review(v.id, "approve")}
                             className="h-7"
                           >
-                            <CheckCircle2 className="mr-1 h-3.5 w-3.5" /> Одобрить
+                            <CheckCircle2 className="mr-1 h-3.5 w-3.5" /> {tr("Одобрить")}
                           </Button>
                           <Button
                             size="sm"
@@ -441,7 +436,7 @@ export function TbilisiCoordVerifierPanel() {
                             onClick={() => review(v.id, "reject")}
                             className="h-7"
                           >
-                            <XCircle className="mr-1 h-3.5 w-3.5" /> Отклонить
+                            <XCircle className="mr-1 h-3.5 w-3.5" /> {tr("Отклонить")}
                           </Button>
                         </>
                       ) : (
@@ -454,7 +449,7 @@ export function TbilisiCoordVerifierPanel() {
                                 : "bg-muted text-muted-foreground")
                             }
                           >
-                            {v.status === "approved" ? "Одобрено" : "Отклонено"}
+                            {v.status === "approved" ? tr("Одобрено") : tr("Отклонено")}
                           </span>
                           <Button
                             size="sm"
@@ -462,7 +457,7 @@ export function TbilisiCoordVerifierPanel() {
                             onClick={() => review(v.id, "reset")}
                             className="h-6"
                           >
-                            <RotateCcw className="mr-1 h-3 w-3" /> Вернуть в очередь
+                            <RotateCcw className="mr-1 h-3 w-3" /> {tr("Вернуть в очередь")}
                           </Button>
                         </>
                       )}

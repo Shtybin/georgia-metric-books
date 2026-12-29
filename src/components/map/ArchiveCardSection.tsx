@@ -3,9 +3,10 @@ import { Copy, Check, ChevronDown, ChevronUp, ExternalLink, Archive } from "luci
 import { supabase } from "@/integrations/supabase/client";
 import type { Lang } from "@/lib/i18n";
 import { tA } from "@/lib/i18n-archives";
+import { localizeArchiveNote } from "@/lib/archiveNotes";
 import {
   archiveName, archiveShort, compareCoverage, coverageOf, formatIntervals, parseIntervals,
-  splitAliases, unionIntervals, coordClass,
+  splitAliases, unionIntervals, coordClass, localizeArchiveRef,
   type ArchiveInfo, type ArchivePlace, type Interval,
 } from "@/lib/archives";
 
@@ -200,7 +201,7 @@ export function ArchiveCardSection({
         {registers === null ? (
           <p className="text-xs text-muted-foreground">{A.loading}</p>
         ) : registers.length === 0 ? (
-          <p className="break-words text-xs">{place.archive_refs}</p>
+          <p className="break-words text-xs">{localizeArchiveRef(place.archive_refs, lang, archive)}</p>
         ) : (
           <ul className="space-y-1.5">
             {shown.map((r) => (
@@ -211,9 +212,9 @@ export function ArchiveCardSection({
                     <span className="ml-1.5 font-normal text-muted-foreground" title={A.yearStatus[r.year_status] ?? ""}>· {(A.yearStatus[r.year_status] ?? r.year_status).replace(/\.$/, "")}</span>
                   )}
                 </div>
-                <div className="break-words">{r.archive_ref}</div>
+                <div className="break-words">{localizeArchiveRef(r.archive_ref, lang, archive)}</div>
                 {r.film_candidates && <div className="text-[11px] text-muted-foreground">{A.films}: {r.film_candidates}</div>}
-                {r.notes && <div className="text-[11px] text-muted-foreground">{r.notes}</div>}
+                {r.notes && <div className="text-[11px] text-muted-foreground">{localizeArchiveNote(r.notes, lang)}</div>}
               </li>
             ))}
           </ul>
@@ -254,7 +255,7 @@ export function ArchiveCardSection({
         <details className="rounded-md border border-amber-500/30 bg-amber-500/5 px-2.5 py-2">
           <summary className="cursor-pointer text-[11px] font-semibold text-amber-700 dark:text-amber-300">{A.quality} ({issues.length})</summary>
           <ul className="mt-1.5 space-y-1 text-[11px] leading-snug">
-            {issues.map((i) => (<li key={i.id}>{i.value ? <span className="font-medium">{i.value}: </span> : null}{i.comment}</li>))}
+            {issues.map((i) => (<li key={i.id}>{i.value ? <span className="font-medium">{i.value}: </span> : null}{localizeArchiveNote(i.comment, lang)}</li>))}
           </ul>
         </details>
       )}

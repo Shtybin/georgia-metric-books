@@ -17,6 +17,10 @@ describe("Armenian names", () => {
     expect(hyOf(dict, "church", "Св. Георгия | Св. Марины")).toBe("Սուրբ Գևորգ | Սուրբ Մարինե");
     expect(hyOf(dict, "church", "Св. Георгия | Св. Варвары")).toBe("");
   });
+  it("keeps the numeral of same-named parishes and splits comma lists", () => {
+    expect(hyOf(dict, "settlement", "Ахалцихе (II)")).toBe("Ախալցխա (II)");
+    expect(hyOf(dict, "church", "Св. Георгия, Св. Марины")).toBe("Սուրբ Գևորգ, Սուրբ Մարինե");
+  });
   it("prefers the Armenian-script alias of an archive place and its source region and uezd", () => {
     const props = withHyNames({
       place: { aliases: "Джагир | Ջագիր | Dağ Cəyir", region_ru: "Елисаветпольская", uezd_ru: "Елисаветпольский" },

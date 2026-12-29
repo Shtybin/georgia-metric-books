@@ -1,3 +1,6 @@
+import { tr } from "@/lib/adminI18n";
+import { useAdminLang } from "@/lib/adminI18n";
+import { AdminLangSwitch } from "@/components/admin/AdminLangSwitch";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -27,8 +30,8 @@ interface OsmActionProps {
 
 function OsmAction({ lat, lon, zoom, title }: OsmActionProps) {
   const accessibleLabel = title
-    ? `Открыть карту OpenStreetMap для ${title} (${lat.toFixed(5)}, ${lon.toFixed(5)})`
-    : `Открыть карту OpenStreetMap для координат ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+    ? tr("Открыть карту OpenStreetMap для {0} ({1}, {2})", [title, lat.toFixed(5), lon.toFixed(5)])
+    : tr("Открыть карту OpenStreetMap для координат {0}, {1}", [lat.toFixed(5), lon.toFixed(5)]);
   return (
     <OsmLeafletDialog
       lat={lat}
@@ -114,6 +117,7 @@ interface Diagnostics {
 }
 
 function AdminPage() {
+  const { lang: uiLang, key: uiKey } = useAdminLang();
   const navigate = useNavigate();
   const [checking, setChecking] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -320,7 +324,7 @@ function AdminPage() {
   }
 
   async function deleteReport(id: string) {
-    if (!confirm("Удалить сообщение?")) return;
+    if (!confirm(tr("Удалить сообщение?"))) return;
     const { error } = await supabase.from("problem_reports").delete().eq("id", id);
     if (error) { alert(error.message); return; }
     setReports((prev) => prev.filter((r) => r.id !== id));
@@ -345,7 +349,7 @@ function AdminPage() {
   }
 
   if (checking) {
-    return <main className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Проверка доступа…</main>;
+    return <main className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">{tr("Проверка доступа…")}</main>;
   }
 
   const diagPanel = (
@@ -364,16 +368,17 @@ function AdminPage() {
   if (!myRole) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center">
-        <h1 className="font-serif text-2xl">Доступ запрещён</h1>
+        <h1 className="font-serif text-2xl">{tr("Доступ запрещён")}</h1>
         <p className="text-sm text-muted-foreground">
-          Учётной записи <span className="font-mono">{email}</span> не назначена роль.
+          {tr("Учётной записи")} <span className="font-mono">{email}</span> {tr("не назначена роль.")}
         </p>
+        <AdminLangSwitch />
         <div className="flex gap-2">
           <Button onClick={logout} variant="outline" size="sm">
-            <LogOut className="mr-1 h-4 w-4" /> Выйти
+            <LogOut className="mr-1 h-4 w-4" /> {tr("Выйти")}
           </Button>
-          <Link to="/map" search={{ lang: "ru" }}>
-            <Button size="sm" variant="ghost">На карту</Button>
+          <Link to="/map" search={{ lang: uiLang }}>
+            <Button size="sm" variant="ghost">{tr("На карту")}</Button>
           </Link>
         </div>
         <div className="w-full max-w-xl text-left">{diagPanel}</div>
@@ -387,21 +392,22 @@ function AdminPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
           <div>
             <h1 className="font-serif text-lg font-semibold">
-              {tab === "coords" ? "Модерация координат" : tab === "ai_orchestration" ? "AI-оркестрация" : tab === "reports" ? "Сообщения от пользователей" : tab === "uezd" ? "Корректировки уездов" : tab === "log" ? "Журнал правок" : tab === "quality" ? "Качество данных" : tab === "sources" ? "Внешние источники (FamilySearch и др.)" : tab === "tbilisi_edit" ? "Точки церквей Тбилиси (старые карты)" : tab === "users" ? "Пользователи и доступ" : tab === "confessions" ? "Конфессии: аудит классификации" : tab === "archives" ? "Архивы: публикация, импорт, сверка" : "Карточки и точки на карте"}
+              {tab === "coords" ? tr("Модерация координат") : tab === "ai_orchestration" ? tr("AI-оркестрация") : tab === "reports" ? tr("Сообщения от пользователей") : tab === "uezd" ? tr("Корректировки уездов") : tab === "log" ? tr("Журнал правок") : tab === "quality" ? tr("Качество данных") : tab === "sources" ? tr("Внешние источники (FamilySearch и др.)") : tab === "tbilisi_edit" ? tr("Точки церквей Тбилиси (старые карты)") : tab === "users" ? tr("Пользователи и доступ") : tab === "confessions" ? tr("Конфессии: аудит классификации") : tab === "archives" ? tr("Архивы: публикация, импорт, сверка") : tr("Карточки и точки на карте")}
             </h1>
             <p className="text-xs text-muted-foreground">{email} · <span className="font-medium">{myRole}</span></p>
           </div>
-          <div className="flex gap-2">
-            <Link to="/map" search={{ lang: "ru" }}>
-              <Button variant="outline" size="sm">На карту</Button>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <AdminLangSwitch />
+            <Link to="/map" search={{ lang: uiLang }}>
+              <Button variant="outline" size="sm">{tr("На карту")}</Button>
             </Link>
             <Button onClick={logout} variant="ghost" size="sm">
-              <LogOut className="mr-1 h-4 w-4" /> Выйти
+              <LogOut className="mr-1 h-4 w-4" /> {tr("Выйти")}
             </Button>
           </div>
         </div>
         <div className="mx-auto max-w-6xl px-4 pb-3">{diagPanel}</div>
-        <div className="mx-auto flex max-w-6xl gap-1 border-b border-border/60 px-4 text-xs">
+        <div className="mx-auto flex max-w-6xl flex-wrap gap-x-1 border-b border-border/60 px-4 text-xs">
           {(["coords", "ai_orchestration", "tbilisi_edit", "reports", "cards", "uezd", "log", "quality", "confessions", "sources", "archives", "users"] as const).filter((k) => k !== "users" || isAdmin).map((k) => (
             <button
               key={k}
@@ -413,46 +419,46 @@ function AdminPage() {
                   : "border-transparent text-muted-foreground hover:text-foreground")
               }
             >
-              {k === "archives" ? "Архивы" : k === "coords" ? "Координаты" : k === "ai_orchestration" ? (
+              {k === "archives" ? tr("Архивы") : k === "coords" ? tr("Координаты") : k === "ai_orchestration" ? (
                 <span className="inline-flex items-center gap-1">
-                  <Bot className="h-3.5 w-3.5" /> AI-оркестрация
+                  <Bot className="h-3.5 w-3.5" /> {tr("AI-оркестрация")}
                 </span>
               ) : k === "tbilisi_edit" ? (
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5" /> Тбилиси
+                  <MapPin className="h-3.5 w-3.5" /> {tr("Тбилиси")}
                 </span>
               ) : k === "reports" ? (
                 <span className="inline-flex items-center gap-1">
-                  <MessageSquare className="h-3.5 w-3.5" /> Сообщения
+                  <MessageSquare className="h-3.5 w-3.5" /> {tr("Сообщения")}
                 </span>
 
               ) : k === "cards" ? (
                 <span className="inline-flex items-center gap-1">
-                  <FileEdit className="h-3.5 w-3.5" /> Карточки
+                  <FileEdit className="h-3.5 w-3.5" /> {tr("Карточки")}
                 </span>
               ) : k === "uezd" ? (
                 <span className="inline-flex items-center gap-1">
-                  <Flag className="h-3.5 w-3.5" /> Уезды
+                  <Flag className="h-3.5 w-3.5" /> {tr("Уезды")}
                 </span>
               ) : k === "quality" ? (
                 <span className="inline-flex items-center gap-1">
-                  <BarChart3 className="h-3.5 w-3.5" /> Качество
+                  <BarChart3 className="h-3.5 w-3.5" /> {tr("Качество")}
                 </span>
               ) : k === "sources" ? (
                 <span className="inline-flex items-center gap-1">
-                  <BookOpen className="h-3.5 w-3.5" /> Источники
+                  <BookOpen className="h-3.5 w-3.5" /> {tr("Источники")}
                 </span>
               ) : k === "confessions" ? (
                 <span className="inline-flex items-center gap-1">
-                  <Church className="h-3.5 w-3.5" /> Конфессии
+                  <Church className="h-3.5 w-3.5" /> {tr("Конфессии")}
                 </span>
               ) : k === "users" ? (
                 <span className="inline-flex items-center gap-1">
-                  <Users className="h-3.5 w-3.5" /> Пользователи
+                  <Users className="h-3.5 w-3.5" /> {tr("Пользователи")}
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1">
-                  <ScrollText className="h-3.5 w-3.5" /> Журнал
+                  <ScrollText className="h-3.5 w-3.5" /> {tr("Журнал")}
                 </span>
               )}
             </button>
@@ -469,7 +475,7 @@ function AdminPage() {
                     (filter === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-accent")
                   }
                 >
-                  {s === "pending" ? "Ожидают" : s === "approved" ? "Одобрены" : s === "rejected" ? "Отклонены" : "Все"}
+                  {s === "pending" ? tr("Ожидают") : s === "approved" ? tr("Одобрены") : s === "rejected" ? tr("Отклонены") : tr("Все")}
                 </button>
               ))
             : (
@@ -483,7 +489,7 @@ function AdminPage() {
                       (reportFilter === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-accent")
                     }
                   >
-                    {s === "new" ? "Новые" : s === "in_progress" ? "В работе" : s === "resolved" ? "Решено" : "Все"}
+                    {s === "new" ? tr("Новые") : s === "in_progress" ? tr("В работе") : s === "resolved" ? tr("Решено") : tr("Все")}
                   </button>
                 ))}
                 <div className="ml-auto flex items-center gap-2">
@@ -491,7 +497,7 @@ function AdminPage() {
                     type="search"
                     value={reportSearch}
                     onChange={(e) => setReportSearch(e.target.value)}
-                    placeholder="Поиск по тексту или контакту…"
+                    placeholder={tr("Поиск по тексту или контакту…")}
                     className="w-56 rounded-md border border-border bg-background px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   {reportsTotal != null && (
@@ -505,6 +511,7 @@ function AdminPage() {
         </div>}
       </header>
 
+      <div key={uiKey}>
       {tab === "quality" ? (
         <section className="mx-auto max-w-6xl px-4 py-4">
           <DataQualitySummary />
@@ -533,9 +540,9 @@ function AdminPage() {
 
         <section className="mx-auto max-w-6xl px-4 py-4">
           {loading ? (
-            <p className="text-sm text-muted-foreground">Загрузка…</p>
+            <p className="text-sm text-muted-foreground">{tr("Загрузка…")}</p>
           ) : items.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Записей нет.</p>
+            <p className="text-sm text-muted-foreground">{tr("Записей нет.")}</p>
           ) : (
             <ul className="space-y-2">
               {items.map((it) => (
@@ -565,16 +572,16 @@ function AdminPage() {
                     {it.status === "pending" && (
                       <div className="flex shrink-0 gap-1">
                         <Button size="sm" onClick={() => setStatus(it.id, "approved")}>
-                          <Check className="mr-1 h-3.5 w-3.5" /> Одобрить
+                          <Check className="mr-1 h-3.5 w-3.5" /> {tr("Одобрить")}
                         </Button>
                         <Button size="sm" variant="outline" onClick={() => setStatus(it.id, "rejected")}>
-                          <X className="mr-1 h-3.5 w-3.5" /> Отклонить
+                          <X className="mr-1 h-3.5 w-3.5" /> {tr("Отклонить")}
                         </Button>
                       </div>
                     )}
                     {it.status !== "pending" && (
                       <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-                        {it.status === "approved" ? "одобрено" : "отклонено"}
+                        {it.status === "approved" ? tr("одобрено") : tr("отклонено")}
                       </span>
                     )}
                   </div>
@@ -586,9 +593,9 @@ function AdminPage() {
       ) : (
         <section className="mx-auto max-w-6xl px-4 py-4">
           {reportsLoading ? (
-            <p className="text-sm text-muted-foreground">Загрузка…</p>
+            <p className="text-sm text-muted-foreground">{tr("Загрузка…")}</p>
           ) : reports.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Сообщений нет.</p>
+            <p className="text-sm text-muted-foreground">{tr("Сообщений нет.")}</p>
           ) : (
             <ul className="space-y-2">
               {reports.map((r) => (
@@ -607,7 +614,7 @@ function AdminPage() {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-0.5 text-primary hover:underline"
                           >
-                            страница <ExternalLink className="h-3 w-3" />
+                            {tr("страница")} <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
                         <span className={
@@ -618,7 +625,7 @@ function AdminPage() {
                             ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
                             : "bg-muted")
                         }>
-                          {r.status === "new" ? "новое" : r.status === "in_progress" ? "в работе" : "решено"}
+                          {r.status === "new" ? tr("новое") : r.status === "in_progress" ? tr("в работе") : tr("решено")}
                         </span>
                       </div>
                       {r.user_agent && (
@@ -644,15 +651,15 @@ function AdminPage() {
                     <div className="flex shrink-0 flex-wrap gap-1">
                       {r.status !== "in_progress" && (
                         <Button size="sm" variant="outline" onClick={() => setReportStatus(r.id, "in_progress")}>
-                          В работу
+                          {tr("В работу")}
                         </Button>
                       )}
                       {r.status !== "resolved" && (
                         <Button size="sm" onClick={() => setReportStatus(r.id, "resolved")}>
-                          <Check className="mr-1 h-3.5 w-3.5" /> Решено
+                          <Check className="mr-1 h-3.5 w-3.5" /> {tr("Решено")}
                         </Button>
                       )}
-                      <Button size="sm" variant="ghost" onClick={() => deleteReport(r.id)} aria-label="Удалить">
+                      <Button size="sm" variant="ghost" onClick={() => deleteReport(r.id)} aria-label={tr("Удалить")}>
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </div>
@@ -660,7 +667,7 @@ function AdminPage() {
 
                   <div className="mt-3 border-t border-border pt-3">
                     <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                      Заметки модератора
+                      {tr("Заметки модератора")}
                     </label>
                     <textarea
                       value={notesDraft[r.id] ?? r.admin_notes ?? ""}
@@ -669,7 +676,7 @@ function AdminPage() {
                       }
                       rows={2}
                       maxLength={4000}
-                      placeholder="Внутренние заметки видны только администраторам…"
+                      placeholder={tr("Внутренние заметки видны только администраторам…")}
                       className="w-full rounded-md border border-border bg-background p-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     <div className="mt-1 flex items-center justify-between gap-2">
@@ -679,7 +686,7 @@ function AdminPage() {
                         className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground"
                       >
                         <History className="h-3 w-3" />
-                        {historyOpen[r.id] ? "Скрыть историю" : "История изменений"}
+                        {historyOpen[r.id] ? tr("Скрыть историю") : tr("История изменений")}
                       </button>
                       <Button
                         size="sm"
@@ -691,21 +698,21 @@ function AdminPage() {
                         }
                         onClick={() => saveNotes(r.id)}
                       >
-                        {notesSaving[r.id] ? "Сохранение…" : "Сохранить заметки"}
+                        {notesSaving[r.id] ? tr("Сохранение…") : tr("Сохранить заметки")}
                       </Button>
                     </div>
 
                     {historyOpen[r.id] && (
                       <div className="mt-2 rounded-md bg-muted/40 p-2">
                         {historyLoading[r.id] ? (
-                          <p className="text-[11px] text-muted-foreground">Загрузка истории…</p>
+                          <p className="text-[11px] text-muted-foreground">{tr("Загрузка истории…")}</p>
                         ) : (historyData[r.id]?.length ?? 0) === 0 ? (
-                          <p className="text-[11px] text-muted-foreground">История пуста.</p>
+                          <p className="text-[11px] text-muted-foreground">{tr("История пуста.")}</p>
                         ) : (
                           <ol className="space-y-1 text-[11px]">
                             {historyData[r.id].map((h) => {
                               const label = (s: ReportHistoryEntry["new_status"] | null) =>
-                                s === "new" ? "новое" : s === "in_progress" ? "в работе" : s === "resolved" ? "решено" : "—";
+                                s === "new" ? tr("новое") : s === "in_progress" ? tr("в работе") : s === "resolved" ? tr("решено") : "—";
                               return (
                                 <li key={h.id} className="flex flex-wrap items-baseline gap-x-2">
                                   <span className="tabular-nums text-muted-foreground">
@@ -718,7 +725,7 @@ function AdminPage() {
                                         {" → "}
                                       </>
                                     ) : (
-                                      <span className="text-muted-foreground">создано · </span>
+                                      <span className="text-muted-foreground">{tr("создано ·")} </span>
                                     )}
                                     <span className="font-medium">{label(h.new_status)}</span>
                                   </span>
@@ -743,12 +750,13 @@ function AdminPage() {
                 disabled={reportsLoadingMore}
                 onClick={() => loadReports({ append: true, offset: reports.length })}
               >
-                {reportsLoadingMore ? "Загрузка…" : "Показать ещё"}
+                {reportsLoadingMore ? tr("Загрузка…") : tr("Показать ещё")}
               </Button>
             </div>
           )}
         </section>
       )}
+      </div>
     </main>
   );
 }
@@ -775,8 +783,8 @@ function DiagnosticsPanel({
     expiresInMs == null
       ? "—"
       : expiresInMs <= 0
-        ? "истекла"
-        : `через ${Math.round(expiresInMs / 60000)} мин`;
+        ? tr("истекла")
+        : tr("через {0} мин", [Math.round(expiresInMs / 60000)]);
 
   return (
     <div className="rounded-lg border border-border bg-muted/30 text-xs">
@@ -787,9 +795,9 @@ function DiagnosticsPanel({
       >
         <span className="flex items-center gap-2">
           <Activity className="h-3.5 w-3.5 text-muted-foreground" />
-          <span className="font-medium">Диагностика</span>
-          <Badge ok={sessionOk} label={sessionOk ? "сессия" : "нет сессии"} />
-          <Badge ok={isAdmin} label={isAdmin ? "admin" : "не admin"} />
+          <span className="font-medium">{tr("Диагностика")}</span>
+          <Badge ok={sessionOk} label={sessionOk ? tr("сессия") : tr("нет сессии")} />
+          <Badge ok={isAdmin} label={isAdmin ? "admin" : tr("не admin")} />
         </span>
         {open ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
       </button>
@@ -800,21 +808,21 @@ function DiagnosticsPanel({
             <dd className="break-all">{diagnostics?.email ?? "—"}</dd>
             <dt className="text-muted-foreground">user id</dt>
             <dd className="break-all">{diagnostics?.userId ?? "—"}</dd>
-            <dt className="text-muted-foreground">провайдер</dt>
+            <dt className="text-muted-foreground">{tr("провайдер")}</dt>
             <dd>{diagnostics?.provider ?? "—"}</dd>
-            <dt className="text-muted-foreground">истекает</dt>
+            <dt className="text-muted-foreground">{tr("истекает")}</dt>
             <dd>
               {diagnostics?.expiresAt ?? "—"}
               <span className="ml-1 text-muted-foreground">({expiresLabel})</span>
             </dd>
             <dt className="text-muted-foreground">has_role rpc</dt>
             <dd>
-              {diagnostics?.rpcOk ? "ok" : "ошибка"} → {String(diagnostics?.rpcResult ?? "null")}
+              {diagnostics?.rpcOk ? "ok" : tr("ошибка")} → {String(diagnostics?.rpcResult ?? "null")}
               {diagnostics?.rpcError && (
                 <span className="ml-1 text-destructive">({diagnostics.rpcError})</span>
               )}
             </dd>
-            <dt className="text-muted-foreground">проверено</dt>
+            <dt className="text-muted-foreground">{tr("проверено")}</dt>
             <dd>{diagnostics?.checkedAt ?? "—"}</dd>
           </dl>
           <div className="flex justify-end">
@@ -832,7 +840,7 @@ function DiagnosticsPanel({
               }}
             >
               <RefreshCw className={"mr-1 h-3.5 w-3.5 " + (refreshing ? "animate-spin" : "")} />
-              Обновить
+              {tr("Обновить")}
             </Button>
           </div>
         </div>

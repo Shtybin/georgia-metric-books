@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useMemo, useRef, useState } from "react";
 import Papa from "papaparse";
 import * as XLSX from "xlsx";
@@ -214,7 +215,7 @@ export function FeatureImportDialog({
         parsedHeaders = res.meta.fields ?? (parsedRows[0] ? Object.keys(parsedRows[0]) : []);
       }
       if (!parsedHeaders.length) {
-        setParseError("Не найдены заголовки колонок. Первая строка должна содержать названия полей.");
+        setParseError(tr("Не найдены заголовки колонок. Первая строка должна содержать названия полей."));
         return;
       }
       setHeaders(parsedHeaders);
@@ -294,7 +295,7 @@ export function FeatureImportDialog({
       // Hard guard: never accept (0,0) coordinates from import.
       if (data.lat === 0 && data.lon === 0) {
         failed++;
-        errors.push(`Строка ${i + 2}: координаты (0, 0) — пропущено, чтобы не затереть существующие.`);
+        errors.push(tr("Строка {0}: координаты (0, 0) — пропущено, чтобы не затереть существующие.", [i + 2]));
         continue;
       }
 
@@ -302,7 +303,7 @@ export function FeatureImportDialog({
       const errs = issues.filter((x) => x.severity === "error");
       if (errs.length) {
         failed++;
-        errors.push(`Строка ${i + 2}: ${errs.map((e) => e.message).join("; ")}`);
+        errors.push(tr("Строка {0}: {1}", [i + 2, errs.map((e) => e.message).join("; ")]));
         continue;
       }
       try {
@@ -339,7 +340,7 @@ export function FeatureImportDialog({
         ok++;
       } catch (e: any) {
         failed++;
-        errors.push(`Строка ${i + 2}: ${e?.message ?? String(e)}`);
+        errors.push(tr("Строка {0}: {1}", [i + 2, e?.message ?? String(e)]));
       }
     }
 
@@ -352,12 +353,11 @@ export function FeatureImportDialog({
     <Dialog open={open} onOpenChange={(o) => { if (!o) reset(); onOpenChange(o); }}>
       <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Импорт точек из CSV / Excel</DialogTitle>
+          <DialogTitle>{tr("Импорт точек из CSV / Excel")}</DialogTitle>
         </DialogHeader>
 
         <p className="text-xs text-muted-foreground">
-          Загрузите .csv или .xlsx. Первая строка — заголовки. Сопоставьте колонки с полями ниже.
-          Если указан «ID точки», существующая карточка будет обновлена; иначе добавится новая.
+          {tr("Загрузите .csv или .xlsx. Первая строка — заголовки. Сопоставьте колонки с полями ниже. Если указан «ID точки», существующая карточка будет обновлена; иначе добавится новая.")}
         </p>
 
         <div className="mt-2">
@@ -373,11 +373,11 @@ export function FeatureImportDialog({
           />
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={() => fileInput.current?.click()}>
-              <Upload className="mr-1 h-4 w-4" /> Выбрать файл
+              <Upload className="mr-1 h-4 w-4" /> {tr("Выбрать файл")}
             </Button>
             {fileName && (
               <span className="text-xs text-muted-foreground">
-                {fileName} · строк: {rows.length} · колонок: {headers.length}
+                {fileName} {tr("· строк:")} {rows.length} {tr("· колонок:")} {headers.length}
               </span>
             )}
             {fileName && (
@@ -393,12 +393,12 @@ export function FeatureImportDialog({
           <>
             <div className="mt-3 rounded-md border border-border p-3">
               <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Маппинг полей ({mappedCount} из {TARGETS.length})
+                {tr("Маппинг полей (")}{mappedCount} {tr("из")} {TARGETS.length})
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
                 {TARGETS.map((t) => (
                   <div key={t.key} className="grid grid-cols-[1fr_1fr] items-center gap-2">
-                    <label className="text-xs">{t.label}</label>
+                    <label className="text-xs">{tr(t.label)}</label>
                     <Select
                       value={mapping[t.key] ?? NONE}
                       onValueChange={(v) =>
@@ -420,19 +420,19 @@ export function FeatureImportDialog({
               </div>
               {!hasAnySettlement && (
                 <p className="mt-2 text-xs text-amber-600 dark:text-amber-400">
-                  Не сопоставлено ни одно поле «Село» — карточки не пройдут валидацию.
+                  {tr("Не сопоставлено ни одно поле «Село» — карточки не пройдут валидацию.")}
                 </p>
               )}
               {!hasCoords && (
                 <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
-                  Не сопоставлены координаты (lat/lon).
+                  {tr("Не сопоставлены координаты (lat/lon).")}
                 </p>
               )}
             </div>
 
             <div className="mt-3">
               <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Превью (первые {preview.length} строк)
+                {tr("Превью (первые")} {preview.length} {tr("строк)")}
               </div>
               <div className="max-h-60 overflow-auto rounded-md border border-border">
                 <table className="w-full text-xs">
@@ -440,11 +440,11 @@ export function FeatureImportDialog({
                     <tr>
                       <th className="px-2 py-1 text-left">#</th>
                       <th className="px-2 py-1 text-left">ID</th>
-                      <th className="px-2 py-1 text-left">Село</th>
-                      <th className="px-2 py-1 text-left">Уезд</th>
+                      <th className="px-2 py-1 text-left">{tr("Село")}</th>
+                      <th className="px-2 py-1 text-left">{tr("Уезд")}</th>
                       <th className="px-2 py-1 text-left">lat, lon</th>
-                      <th className="px-2 py-1 text-left">Годы</th>
-                      <th className="px-2 py-1 text-left">Проверка</th>
+                      <th className="px-2 py-1 text-left">{tr("Годы")}</th>
+                      <th className="px-2 py-1 text-left">{tr("Проверка")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -453,7 +453,7 @@ export function FeatureImportDialog({
                       return (
                         <tr key={p.idx} className="border-t border-border">
                           <td className="px-2 py-1 tabular-nums text-muted-foreground">{p.idx + 2}</td>
-                          <td className="px-2 py-1 tabular-nums">{p.featureId ?? "новая"}</td>
+                          <td className="px-2 py-1 tabular-nums">{p.featureId ?? tr("новая")}</td>
                           <td className="px-2 py-1">{p.data.settlement.ru || p.data.settlement.en || p.data.settlement.ka || "—"}</td>
                           <td className="px-2 py-1">{p.data.uezd.ru || p.data.uezd.en || "—"}</td>
                           <td className="px-2 py-1 tabular-nums">{p.data.lat.toFixed(4)}, {p.data.lon.toFixed(4)}</td>
@@ -477,7 +477,7 @@ export function FeatureImportDialog({
               </div>
               {totalErrors > 0 && (
                 <p className="mt-1 text-xs text-destructive">
-                  В превью {totalErrors} ошибок валидации. Такие строки будут пропущены при импорте.
+                  {tr("В превью")} {totalErrors} {tr("ошибок валидации. Такие строки будут пропущены при импорте.")}
                 </p>
               )}
             </div>
@@ -489,7 +489,7 @@ export function FeatureImportDialog({
                 onChange={(e) => setPublish(e.target.checked)}
                 className="h-4 w-4 rounded border-border"
               />
-              Сразу опубликовать импортированные карточки
+              {tr("Сразу опубликовать импортированные карточки")}
             </label>
           </>
         )}
@@ -497,7 +497,7 @@ export function FeatureImportDialog({
         {result && (
           <div className="mt-3 rounded-md border border-border bg-muted/30 p-3 text-xs">
             <div className="font-medium">
-              Импорт завершён: успешно {result.ok}, с ошибками {result.failed}.
+              {tr("Импорт завершён: успешно")} {result.ok}{tr(", с ошибками")} {result.failed}.
             </div>
             {result.errors.length > 0 && (
               <ul className="mt-1 ml-5 max-h-40 list-disc overflow-auto text-destructive">
@@ -509,15 +509,15 @@ export function FeatureImportDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => { reset(); onOpenChange(false); }} disabled={importing}>
-            Закрыть
+            {tr("Закрыть")}
           </Button>
           <Button
             onClick={runImport}
             disabled={importing || rows.length === 0 || !hasAnySettlement || !hasCoords}
-            title={!hasAnySettlement || !hasCoords ? "Сопоставьте Село и координаты" : undefined}
+            title={!hasAnySettlement || !hasCoords ? tr("Сопоставьте Село и координаты") : undefined}
           >
             <Upload className="mr-1 h-4 w-4" />
-            {importing ? "Импорт…" : `Импортировать ${rows.length || ""}`}
+            {importing ? tr("Импорт…") : tr("Импортировать {0}", [rows.length || ""])}
           </Button>
         </DialogFooter>
       </DialogContent>

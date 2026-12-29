@@ -1,3 +1,4 @@
+import { getAdminLang, tr } from "@/lib/adminI18n";
 import { useEffect, useMemo, useState } from "react";
 import { CONFESSION_ORDER, CONFESSION_COLORS, TBILISI_STRINGS, type Confession } from "@/lib/i18n-tbilisi";
 import { categorizeParish } from "@/lib/confessionRules";
@@ -24,10 +25,10 @@ type Row = {
   isDefaultOnly: boolean;
 };
 
-const LABEL = TBILISI_STRINGS.ru.confessions;
-const SHORT = TBILISI_STRINGS.ru.confessionsShort;
 
 export function ConfessionAuditPanel() {
+  const LABEL = TBILISI_STRINGS[getAdminLang()].confessions;
+  const SHORT = TBILISI_STRINGS[getAdminLang()].confessionsShort;
   const [rows, setRows] = useState<Row[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -115,36 +116,35 @@ export function ConfessionAuditPanel() {
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="outline" onClick={load} disabled={loading}>
           <RefreshCw className={"mr-1 h-4 w-4 " + (loading ? "animate-spin" : "")} />
-          Перепрогнать
+          {tr("Перепрогнать")}
         </Button>
         <Button size="sm" variant="outline" onClick={downloadCsv} disabled={!rows}>
-          <Download className="mr-1 h-4 w-4" /> Скачать CSV
+          <Download className="mr-1 h-4 w-4" /> {tr("Скачать CSV")}
         </Button>
         <p className="text-xs text-muted-foreground">
-          Категории вычисляются на лету по логике <code>src/lib/confessionRules.ts</code>.
-          Чтобы повлиять на классификацию — отредактируйте <code>KEYWORD_RULES</code> или
-          <code> AREA_RULES</code> и перезагрузите страницу.
+          {tr("Категории вычисляются на лету по логике")} <code>src/lib/confessionRules.ts</code>{tr(". Чтобы повлиять на классификацию — отредактируйте")} <code>KEYWORD_RULES</code> {tr("или")}
+          <code> AREA_RULES</code> {tr("и перезагрузите страницу.")}
         </p>
       </div>
 
-      {error && <p className="text-sm text-destructive">Ошибка: {error}</p>}
-      {loading && <p className="text-sm text-muted-foreground">Загрузка датасета…</p>}
+      {error && <p className="text-sm text-destructive">{tr("Ошибка:")} {error}</p>}
+      {loading && <p className="text-sm text-muted-foreground">{tr("Загрузка датасета…")}</p>}
 
       {stats && (
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-border bg-card p-3">
-            <div className="text-xs uppercase tracking-wide text-muted-foreground">Всего точек</div>
+            <div className="text-xs uppercase tracking-wide text-muted-foreground">{tr("Всего точек")}</div>
             <div className="text-2xl font-semibold tabular-nums">{stats.total.toLocaleString("ru-RU")}</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-3">
-            <div className="text-xs uppercase tracking-wide text-muted-foreground">Классифицировано (не только дефолт)</div>
+            <div className="text-xs uppercase tracking-wide text-muted-foreground">{tr("Классифицировано (не только дефолт)")}</div>
             <div className="text-2xl font-semibold tabular-nums">
               {stats.classified.toLocaleString("ru-RU")}
               <span className="ml-1 text-sm text-muted-foreground">({stats.classifiedPct.toFixed(1)}%)</span>
             </div>
           </div>
           <div className="rounded-xl border border-border bg-card p-3">
-            <div className="text-xs uppercase tracking-wide text-muted-foreground">Мульти-конфессиональных</div>
+            <div className="text-xs uppercase tracking-wide text-muted-foreground">{tr("Мульти-конфессиональных")}</div>
             <div className="text-2xl font-semibold tabular-nums">{stats.multi.toLocaleString("ru-RU")}</div>
           </div>
         </div>
@@ -153,7 +153,7 @@ export function ConfessionAuditPanel() {
       {stats && (
         <div className="rounded-xl border border-border bg-card p-3">
           <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Распределение по конфессиям
+            {tr("Распределение по конфессиям")}
           </div>
           <ul className="space-y-1">
             {CONFESSION_ORDER.map((c) => {
@@ -188,10 +188,10 @@ export function ConfessionAuditPanel() {
           onChange={(e) => { setFilter(e.target.value as any); setLimit(100); }}
           className="rounded-md border border-border bg-background px-2 py-1 text-sm"
         >
-          <option value="all">Все точки</option>
-          <option value="multi">Мульти-конфессиональные</option>
-          <option value="default_only">Только дефолт (orthodox_georgian)</option>
-          <optgroup label="По конфессии">
+          <option value="all">{tr("Все точки")}</option>
+          <option value="multi">{tr("Мульти-конфессиональные")}</option>
+          <option value="default_only">{tr("Только дефолт (orthodox_georgian)")}</option>
+          <optgroup label={tr("По конфессии")}>
             {CONFESSION_ORDER.map((c) => (
               <option key={c} value={c}>{LABEL[c]}</option>
             ))}
@@ -201,7 +201,7 @@ export function ConfessionAuditPanel() {
           type="search"
           value={search}
           onChange={(e) => { setSearch(e.target.value); setLimit(100); }}
-          placeholder="Поиск: селение, уезд, церковь…"
+          placeholder={tr("Поиск: селение, уезд, церковь…")}
           className="min-w-[260px] flex-1 rounded-md border border-border bg-background px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
         />
         <span className="text-xs text-muted-foreground tabular-nums">
@@ -213,10 +213,10 @@ export function ConfessionAuditPanel() {
         <table className="w-full text-sm">
           <thead className="bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
             <tr>
-              <th className="px-3 py-2 text-left">Селение</th>
-              <th className="px-3 py-2 text-left">Уезд / регион</th>
-              <th className="px-3 py-2 text-left">Конфессии</th>
-              <th className="px-3 py-2 text-left">Церкви</th>
+              <th className="px-3 py-2 text-left">{tr("Селение")}</th>
+              <th className="px-3 py-2 text-left">{tr("Уезд / регион")}</th>
+              <th className="px-3 py-2 text-left">{tr("Конфессии")}</th>
+              <th className="px-3 py-2 text-left">{tr("Церкви")}</th>
             </tr>
           </thead>
           <tbody>
@@ -253,7 +253,7 @@ export function ConfessionAuditPanel() {
         {filtered.length > limit && (
           <div className="border-t border-border/60 px-3 py-2 text-center">
             <Button size="sm" variant="ghost" onClick={() => setLimit((n) => n + 200)}>
-              Показать ещё ({filtered.length - limit})
+              {tr("Показать ещё (")}{filtered.length - limit})
             </Button>
           </div>
         )}

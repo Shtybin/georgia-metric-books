@@ -19,5 +19,8 @@
 - [ ] Owner: confirm FEEFHS republication permission for the locality list (source page asks for written permission).
 - [x] Armenian interface language (HY) across map, cards, Tbilisi map, guide, landing, region pages; names of places and churches from public/data/hy-names.json.
 - [x] Undated Armenian places: own legend entry, near-black diamonds.
-- [ ] Owner: have an Armenian speaker proofread the machine-translated interface, guide and names.
-- [ ] Later: Tbilisi map base labels stay English/Georgian in HY; a few merged church lists and region names without an Armenian form fall back to English; admin panel stays Russian; region SEO pages and Tbilisi map still cover Georgia only.
+- [x] Armenian texts and guide proofread by a second model; a native reader's check is still welcome.
+- [x] Tbilisi map base labels follow the interface language (districts and streets fall back to English/Georgian where the map supplier has no Armenian name).
+- [x] Names with numerals and merged church lists now get Armenian forms; NAA references and notes shown in the reader's language.
+- [x] Admin panel, sign-in and invitation pages in RU/EN/KA/HY with a language switch (data being moderated stays as stored).
+- [ ] Later: region SEO pages and Tbilisi map still cover Georgia only; error messages coming from the server stay Russian.

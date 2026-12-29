@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
@@ -67,9 +68,9 @@ function fmtDuration(ms: number) {
   const s = Math.floor(ms / 1000);
   const m = Math.floor(s / 60);
   const h = Math.floor(m / 60);
-  if (h > 0) return `${h}ч ${m % 60}м`;
-  if (m > 0) return `${m}м ${s % 60}с`;
-  return `${s}с`;
+  if (h > 0) return tr("{0}ч {1}м", [h, m % 60]);
+  if (m > 0) return tr("{0}м {1}с", [m, s % 60]);
+  return tr("{0}с", [s]);
 }
 
 /**
@@ -179,7 +180,7 @@ export function AiOrchestrationPanel() {
         runningRef.current = true;
         runLoop(candidate.id, (candidate.task_kind as TaskKind) ?? "audit");
       } catch (e: any) {
-        setError(`Авто-возобновление не удалось: ${e?.message ?? e}`);
+        setError(tr("Авто-возобновление не удалось: {0}", [e?.message ?? e]));
       }
     })();
   }, [runs]);
@@ -234,7 +235,7 @@ export function AiOrchestrationPanel() {
       } catch (e: any) {
         consecutiveErrors += 1;
         if (viewedRunIdRef.current === runId) {
-          setError(`${e?.message ?? String(e)} · продолжаем (попытка ${consecutiveErrors})`);
+          setError(tr("{0} · продолжаем (попытка {1})", [e?.message ?? String(e), consecutiveErrors]));
         }
         const delay = Math.min(30_000, 3000 * 2 ** (consecutiveErrors - 1));
         await new Promise((r) => setTimeout(r, delay));
@@ -330,17 +331,17 @@ export function AiOrchestrationPanel() {
         <div className="mb-3 flex items-center gap-2">
           <Bot className="h-5 w-5 text-primary" />
           <div>
-            <h2 className="font-medium">AI-оркестрация · автономные задачи</h2>
+            <h2 className="font-medium">{tr("AI-оркестрация · автономные задачи")}</h2>
             <p className="text-xs text-muted-foreground">
-              Coordinator → GeoAgent + MetricsAgent + ArchiveAgent → Reviewer · модель: <code>{task === "geolocate" ? ORCHESTRATION_GEO_MODEL : ORCHESTRATION_AUDIT_MODEL}</code>
+              {tr("Coordinator → GeoAgent + MetricsAgent + ArchiveAgent → Reviewer · модель:")} <code>{task === "geolocate" ? ORCHESTRATION_GEO_MODEL : ORCHESTRATION_AUDIT_MODEL}</code>
             </p>
           </div>
         </div>
         {/* Task switch */}
         <div className="mb-3 inline-flex rounded-lg border border-border bg-muted/40 p-0.5 text-xs">
           {([
-            { id: "audit", label: "Аудит точек" },
-            { id: "geolocate", label: "Геолокация селений без координат" },
+            { id: "audit", label: tr("Аудит точек") },
+            { id: "geolocate", label: tr("Геолокация селений без координат") },
           ] as const).map((t) => (
             <button
               key={t.id}
@@ -360,21 +361,21 @@ export function AiOrchestrationPanel() {
         <div className="grid gap-3 sm:grid-cols-3">
           {task === "audit" ? (
             <label className="text-xs">
-              <span className="mb-1 block text-muted-foreground">Область</span>
+              <span className="mb-1 block text-muted-foreground">{tr("Область")}</span>
               <select
                 value={scope}
                 onChange={(e) => setScope(e.target.value)}
                 className="w-full rounded-md border border-border bg-background px-2 py-1.5"
                 disabled={runningRef.current}
               >
-                {SCOPE_PRESETS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+                {SCOPE_PRESETS.map((p) => <option key={p.id} value={p.id}>{tr(p.label)}</option>)}
               </select>
             </label>
           ) : (
             <label className="text-xs">
               <span className="mb-1 block text-muted-foreground">
-                Уезд / район (опционально)
-                {unlocSummary && <span className="ml-1 text-muted-foreground/70">· всего {unlocSummary.total} селений</span>}
+                {tr("Уезд / район (опционально)")}
+                {unlocSummary && <span className="ml-1 text-muted-foreground/70">{tr("· всего")} {unlocSummary.total} {tr("селений")}</span>}
               </span>
               <select
                 value={geoUezd}
@@ -382,7 +383,7 @@ export function AiOrchestrationPanel() {
                 className="w-full rounded-md border border-border bg-background px-2 py-1.5"
                 disabled={runningRef.current}
               >
-                <option value="">— все уезды —</option>
+                <option value="">{tr("— все уезды —")}</option>
                 {(unlocSummary?.byUezd ?? []).map((u) => (
                   <option key={u.uezd} value={u.uezd}>{u.uezd} ({u.count})</option>
                 ))}
@@ -390,7 +391,7 @@ export function AiOrchestrationPanel() {
             </label>
           )}
           <label className="text-xs">
-            <span className="mb-1 block text-muted-foreground">Бюджет, $</span>
+            <span className="mb-1 block text-muted-foreground">{tr("Бюджет, $")}</span>
             <input
               type="number"
               min={0.5}
@@ -405,14 +406,14 @@ export function AiOrchestrationPanel() {
           </label>
           <div className="text-xs">
             <span className="mb-1 block text-muted-foreground">
-              {task === "audit" ? "База PDF метрических книг" : "Источники геолокации"}
+              {task === "audit" ? tr("База PDF метрических книг") : tr("Источники геолокации")}
             </span>
             {task === "audit" ? (
               <PdfDbStatus />
             ) : (
               <span className="inline-flex items-center gap-2 text-muted-foreground">
                 <Globe className="h-3.5 w-3.5 text-emerald-600" />
-                Nominatim (OSM) → AI-арбитр → авто-слияние / очередь координат
+                {tr("Nominatim (OSM) → AI-арбитр → авто-слияние / очередь координат")}
               </span>
             )}
           </div>
@@ -421,30 +422,30 @@ export function AiOrchestrationPanel() {
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {!currentRun || currentRun.status !== "running" ? (
             <Button onClick={doStart} disabled={busy} size="sm">
-              <Play className="mr-1 h-3.5 w-3.5" /> Запустить
+              <Play className="mr-1 h-3.5 w-3.5" /> {tr("Запустить")}
             </Button>
           ) : (
             <Button onClick={doPause} variant="outline" size="sm">
-              <Pause className="mr-1 h-3.5 w-3.5" /> Пауза
+              <Pause className="mr-1 h-3.5 w-3.5" /> {tr("Пауза")}
             </Button>
           )}
           {currentRun?.status === "paused" && (
             <Button onClick={doResume} size="sm">
-              <Play className="mr-1 h-3.5 w-3.5" /> Продолжить
+              <Play className="mr-1 h-3.5 w-3.5" /> {tr("Продолжить")}
             </Button>
           )}
           {currentRun && currentRun.status !== "done" && currentRun.status !== "cancelled" && (
             <Button onClick={doCancel} variant="outline" size="sm">
-              <Square className="mr-1 h-3.5 w-3.5" /> Стоп
+              <Square className="mr-1 h-3.5 w-3.5" /> {tr("Стоп")}
             </Button>
           )}
           {currentRun && isStalled && (
             <Button onClick={doRestart} variant="default" size="sm" className="bg-amber-600 hover:bg-amber-700">
-              <RefreshCw className="mr-1 h-3.5 w-3.5" /> Перезапуск (watchdog)
+              <RefreshCw className="mr-1 h-3.5 w-3.5" /> {tr("Перезапуск (watchdog)")}
             </Button>
           )}
           <Button onClick={refreshRuns} variant="ghost" size="sm">
-            <RefreshCw className="mr-1 h-3.5 w-3.5" /> Обновить
+            <RefreshCw className="mr-1 h-3.5 w-3.5" /> {tr("Обновить")}
           </Button>
           {error && <span className="text-xs text-destructive">{error}</span>}
         </div>
@@ -455,7 +456,7 @@ export function AiOrchestrationPanel() {
         <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-medium">
-              Прогон <span className="font-mono text-xs text-muted-foreground">{currentRun.id.slice(0, 8)}</span>
+              {tr("Прогон")} <span className="font-mono text-xs text-muted-foreground">{currentRun.id.slice(0, 8)}</span>
               {currentRun.task_kind && (
                 <span className="ml-2 rounded-md bg-muted px-1.5 py-0.5 text-[10px] uppercase text-muted-foreground">
                   {currentRun.task_kind}
@@ -474,7 +475,7 @@ export function AiOrchestrationPanel() {
               {currentRun.points_done} / {currentRun.points_total} ({pct}%) ·
               {" "}${Number(currentRun.spent_usd).toFixed(4)} / ${Number(currentRun.budget_usd).toFixed(2)} ·
               {" "}ETA: {eta != null ? fmtDuration(eta) : "—"} ·
-              {" "}прошло: {fmtDuration(elapsedMs)}
+              {" "}{tr("прошло:")} {fmtDuration(elapsedMs)}
             </div>
           </div>
           <div className="h-2 w-full rounded-full bg-muted">
@@ -497,7 +498,7 @@ export function AiOrchestrationPanel() {
                   <span className="text-sm font-medium">{a.label}</span>
                   <span className={"ml-auto h-2 w-2 rounded-full " + (isActive ? "bg-emerald-500 animate-pulse" : "bg-muted-foreground/40")} />
                 </div>
-                <p className="mb-2 text-[10px] leading-tight text-muted-foreground">{a.desc}</p>
+                <p className="mb-2 text-[10px] leading-tight text-muted-foreground">{tr(a.desc)}</p>
                 <div className="flex justify-between text-xs tabular-nums">
                   <span>done <strong>{ap.done}</strong></span>
                   <span className={ap.failed > 0 ? "text-destructive" : "text-muted-foreground"}>
@@ -526,15 +527,15 @@ export function AiOrchestrationPanel() {
             )}
             <span className="text-sm font-medium">Watchdog</span>
             <span className="text-xs text-muted-foreground">
-              · последняя активность: {lastBeatAgo != null ? fmtDuration(lastBeatAgo) + " назад" : "—"}
-              {" · стопов: "}{watchdogState.stallCount ?? 0}
-              {" · авто-перезапусков: "}{watchdogState.autoRestartCount ?? 0}
-              {watchdogState.lastTickMs != null && ` · цикл ${watchdogState.lastTickMs}мс`}
+              {tr("· последняя активность:")} {lastBeatAgo != null ? fmtDuration(lastBeatAgo) + tr(" назад") : "—"}
+              {tr(" · стопов: ")}{watchdogState.stallCount ?? 0}
+              {tr(" · авто-перезапусков: ")}{watchdogState.autoRestartCount ?? 0}
+              {watchdogState.lastTickMs != null && tr(" · цикл {0}мс", [watchdogState.lastTickMs])}
             </span>
           </div>
           {isStalled && (
             <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
-              Прогон не отвечает дольше 60 сек. Нажмите «Перезапуск» чтобы продолжить с последней успешной точки.
+              {tr("Прогон не отвечает дольше 60 сек. Нажмите «Перезапуск» чтобы продолжить с последней успешной точки.")}
             </p>
           )}
         </div>
@@ -544,7 +545,7 @@ export function AiOrchestrationPanel() {
       {currentRun && (
         <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-medium">Находки</h3>
+            <h3 className="font-medium">{tr("Находки")}</h3>
             <div className="flex flex-wrap gap-1 text-xs">
               {(["pending", "approved", "rejected", "applied", "all"] as const).map((f) => (
                 <button
@@ -552,13 +553,13 @@ export function AiOrchestrationPanel() {
                   onClick={() => { setFilter(f); reloadFindings(currentRun.id, f); }}
                   className={"rounded-md px-2 py-1 " + (filter === f ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-accent")}
                 >
-                  {f === "pending" ? "Ожидают" : f === "approved" ? "Одобрены" : f === "rejected" ? "Отклонены" : f === "applied" ? "Применены" : "Все"}
+                  {f === "pending" ? tr("Ожидают") : f === "approved" ? tr("Одобрены") : f === "rejected" ? tr("Отклонены") : f === "applied" ? tr("Применены") : tr("Все")}
                 </button>
               ))}
             </div>
           </div>
           <ul className="space-y-2">
-            {findings.length === 0 && <li className="text-sm text-muted-foreground">Записей нет.</li>}
+            {findings.length === 0 && <li className="text-sm text-muted-foreground">{tr("Записей нет.")}</li>}
             {findings.map((f) => (
               <li key={f.id} className="rounded-xl border border-border bg-background p-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -572,22 +573,22 @@ export function AiOrchestrationPanel() {
                     <p className="mb-2 text-foreground">{f.rationale}</p>
                     <div className="grid gap-2 sm:grid-cols-2">
                       <div className="rounded-md bg-muted/40 p-2">
-                        <div className="mb-1 text-[10px] uppercase text-muted-foreground">было</div>
+                        <div className="mb-1 text-[10px] uppercase text-muted-foreground">{tr("было")}</div>
                         <pre className="whitespace-pre-wrap break-words text-[11px]">{JSON.stringify(f.current, null, 2)}</pre>
                       </div>
                       <div className="rounded-md bg-primary/5 p-2">
-                        <div className="mb-1 text-[10px] uppercase text-primary">предложено</div>
+                        <div className="mb-1 text-[10px] uppercase text-primary">{tr("предложено")}</div>
                         <pre className="whitespace-pre-wrap break-words text-[11px]">{JSON.stringify(f.proposed, null, 2)}</pre>
                       </div>
                     </div>
                     {Array.isArray(f.sources) && f.sources.length > 0 && (
-                      <p className="mt-2 text-[10px] text-muted-foreground">Источники: {f.sources.join(" · ")}</p>
+                      <p className="mt-2 text-[10px] text-muted-foreground">{tr("Источники:")} {f.sources.join(" · ")}</p>
                     )}
                   </div>
                   {f.status === "pending" && (
                     <div className="flex shrink-0 flex-col gap-1">
-                      <Button size="sm" onClick={() => doReview(f.id, "approved")}><Check className="mr-1 h-3.5 w-3.5" /> Одобрить</Button>
-                      <Button size="sm" variant="outline" onClick={() => doReview(f.id, "rejected")}><X className="mr-1 h-3.5 w-3.5" /> Отклонить</Button>
+                      <Button size="sm" onClick={() => doReview(f.id, "approved")}><Check className="mr-1 h-3.5 w-3.5" /> {tr("Одобрить")}</Button>
+                      <Button size="sm" variant="outline" onClick={() => doReview(f.id, "rejected")}><X className="mr-1 h-3.5 w-3.5" /> {tr("Отклонить")}</Button>
                     </div>
                   )}
                   {f.status !== "pending" && (
@@ -602,9 +603,9 @@ export function AiOrchestrationPanel() {
 
       {/* Run history */}
       <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
-        <h3 className="mb-2 font-medium">История прогонов</h3>
+        <h3 className="mb-2 font-medium">{tr("История прогонов")}</h3>
         {runs.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Прогонов ещё не было.</p>
+          <p className="text-sm text-muted-foreground">{tr("Прогонов ещё не было.")}</p>
         ) : (
           <ul className="space-y-1 text-xs">
             {runs.map((r) => {
@@ -648,15 +649,15 @@ function PdfDbStatus() {
     return () => { alive = false; };
   }, [fetchStatus]);
   if (err) return <span className="text-destructive">PDF: {err}</span>;
-  if (!s) return <span className="text-muted-foreground">Загрузка…</span>;
-  if (s.totalChunks === 0) return <span className="text-muted-foreground">PDF не загружены</span>;
+  if (!s) return <span className="text-muted-foreground">{tr("Загрузка…")}</span>;
+  if (s.totalChunks === 0) return <span className="text-muted-foreground">{tr("PDF не загружены")}</span>;
   const range = s.sources.length
     ? `${Math.min(...s.sources.map(x => x.from))}–${Math.max(...s.sources.map(x => x.to))}`
     : "—";
   return (
     <span className="inline-flex items-center gap-2">
       <Upload className="h-3.5 w-3.5 text-emerald-600" />
-      <span className="tabular-nums">{s.totalChunks} фрагм.</span>
+      <span className="tabular-nums">{s.totalChunks} {tr("фрагм.")}</span>
       <span className="text-muted-foreground">/ {s.sources.length} PDF / {range}</span>
     </span>
   );

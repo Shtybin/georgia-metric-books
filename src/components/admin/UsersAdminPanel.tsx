@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
@@ -71,7 +72,7 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
       setUsers(res.users as UserRow[]);
       setInvitations(res.invitations as Invitation[]);
     } catch (e: any) {
-      setErr(e?.message ?? "Ошибка загрузки");
+      setErr(e?.message ?? tr("Ошибка загрузки"));
     } finally {
       setLoading(false);
     }
@@ -99,7 +100,7 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
       setNewEmail("");
       await reload();
     } catch (e: any) {
-      setErr(e?.message ?? "Не удалось создать приглашение");
+      setErr(e?.message ?? tr("Не удалось создать приглашение"));
     } finally {
       setBusy(false);
     }
@@ -110,27 +111,27 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
       await setRole({ data: { userId, role } });
       await reload();
     } catch (e: any) {
-      setErr(e?.message ?? "Не удалось изменить роль");
+      setErr(e?.message ?? tr("Не удалось изменить роль"));
     }
   }
 
   async function handleDelete(userId: string, email: string | null) {
-    if (!confirm(`Удалить пользователя ${email ?? userId}? Это действие необратимо.`)) return;
+    if (!confirm(tr("Удалить пользователя {0}? Это действие необратимо.", [email ?? userId]))) return;
     try {
       await remove({ data: { userId } });
       await reload();
     } catch (e: any) {
-      setErr(e?.message ?? "Не удалось удалить");
+      setErr(e?.message ?? tr("Не удалось удалить"));
     }
   }
 
   async function handleRevoke(invitationId: string) {
-    if (!confirm("Отозвать приглашение?")) return;
+    if (!confirm(tr("Отозвать приглашение?"))) return;
     try {
       await revoke({ data: { invitationId } });
       await reload();
     } catch (e: any) {
-      setErr(e?.message ?? "Не удалось отозвать");
+      setErr(e?.message ?? tr("Не удалось отозвать"));
     }
   }
 
@@ -147,7 +148,7 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
   async function handleChangePassword(e: React.FormEvent) {
     e.preventDefault();
     if (newPw.length < 8) {
-      setPwMsg("Пароль должен быть не короче 8 символов");
+      setPwMsg(tr("Пароль должен быть не короче 8 символов"));
       return;
     }
     setPwBusy(true);
@@ -155,9 +156,9 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
     try {
       await changePw({ data: { newPassword: newPw } });
       setNewPw("");
-      setPwMsg("Пароль обновлён ✓");
+      setPwMsg(tr("Пароль обновлён ✓"));
     } catch (e: any) {
-      setPwMsg(e?.message ?? "Ошибка");
+      setPwMsg(e?.message ?? tr("Ошибка"));
     } finally {
       setPwBusy(false);
     }
@@ -168,22 +169,22 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
       {/* Смена своего пароля */}
       <section className="rounded-xl border border-border bg-card p-4 shadow-sm">
         <h3 className="flex items-center gap-2 font-serif text-base font-semibold">
-          <KeyRound className="h-4 w-4" /> Мой пароль
+          <KeyRound className="h-4 w-4" /> {tr("Мой пароль")}
         </h3>
         <p className="mt-1 text-xs text-muted-foreground">
-          Если ваш пароль был передан вам в открытом виде — смените его сразу.
+          {tr("Если ваш пароль был передан вам в открытом виде — смените его сразу.")}
         </p>
         <form onSubmit={handleChangePassword} className="mt-3 flex flex-wrap items-center gap-2">
           <input
             type="password"
             value={newPw}
             onChange={(e) => setNewPw(e.target.value)}
-            placeholder="Новый пароль (мин. 8 символов)"
+            placeholder={tr("Новый пароль (мин. 8 символов)")}
             minLength={8}
             className="w-72 rounded-md border border-input bg-background px-3 py-2 text-sm"
           />
           <Button type="submit" disabled={pwBusy}>
-            {pwBusy ? "…" : "Обновить пароль"}
+            {pwBusy ? "…" : tr("Обновить пароль")}
           </Button>
           {pwMsg && <span className="text-xs text-muted-foreground">{pwMsg}</span>}
         </form>
@@ -192,11 +193,10 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
       {/* Пригласить */}
       <section className="rounded-xl border border-border bg-card p-4 shadow-sm">
         <h3 className="flex items-center gap-2 font-serif text-base font-semibold">
-          <UserPlus className="h-4 w-4" /> Пригласить пользователя
+          <UserPlus className="h-4 w-4" /> {tr("Пригласить пользователя")}
         </h3>
         <p className="mt-1 text-xs text-muted-foreground">
-          Создаёт ссылку-приглашение на 7 дней. Отправьте её получателю — он задаст свой пароль
-          и получит выбранную роль автоматически.
+          {tr("Создаёт ссылку-приглашение на 7 дней. Отправьте её получателю — он задаст свой пароль и получит выбранную роль автоматически.")}
         </p>
         <div className="mt-3 flex flex-wrap items-end gap-2">
           <label className="block">
@@ -210,24 +210,24 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
             />
           </label>
           <label className="block">
-            <span className="mb-1 block text-xs text-muted-foreground">Роль</span>
+            <span className="mb-1 block text-xs text-muted-foreground">{tr("Роль")}</span>
             <select
               value={newRole}
               onChange={(e) => setNewRole(e.target.value as AppRole)}
               className="rounded-md border border-input bg-background px-3 py-2 text-sm"
             >
-              <option value="admin">{ROLE_LABEL.admin}</option>
-              <option value="editor">{ROLE_LABEL.editor}</option>
-              <option value="contributor">{ROLE_LABEL.contributor}</option>
+              <option value="admin">{tr(ROLE_LABEL.admin)}</option>
+              <option value="editor">{tr(ROLE_LABEL.editor)}</option>
+              <option value="contributor">{tr(ROLE_LABEL.contributor)}</option>
             </select>
           </label>
           <Button onClick={handleInvite} disabled={busy || !newEmail.trim()}>
-            {busy ? "…" : "Создать приглашение"}
+            {busy ? "…" : tr("Создать приглашение")}
           </Button>
         </div>
         {lastInviteUrl && (
           <div className="mt-3 rounded-md border border-primary/30 bg-primary/5 p-3">
-            <p className="text-xs font-medium text-foreground">Ссылка приглашения готова:</p>
+            <p className="text-xs font-medium text-foreground">{tr("Ссылка приглашения готова:")}</p>
             <div className="mt-2 flex items-center gap-2">
               <input
                 readOnly
@@ -237,12 +237,11 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
               />
               <Button size="sm" variant="outline" onClick={() => handleCopy(lastInviteUrl)}>
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                <span className="ml-1">{copied ? "Скопировано" : "Копировать"}</span>
+                <span className="ml-1">{copied ? tr("Скопировано") : tr("Копировать")}</span>
               </Button>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
-              Отправьте эту ссылку получателю любым удобным способом (email, мессенджер).
-              Ссылка действует 7 дней.
+              {tr("Отправьте эту ссылку получателю любым удобным способом (email, мессенджер). Ссылка действует 7 дней.")}
             </p>
           </div>
         )}
@@ -256,17 +255,17 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
 
       {/* Список пользователей */}
       <section className="rounded-xl border border-border bg-card p-4 shadow-sm">
-        <h3 className="font-serif text-base font-semibold">Пользователи ({users.length})</h3>
+        <h3 className="font-serif text-base font-semibold">{tr("Пользователи (")}{users.length})</h3>
         {loading ? (
-          <p className="mt-3 text-sm text-muted-foreground">Загрузка…</p>
+          <p className="mt-3 text-sm text-muted-foreground">{tr("Загрузка…")}</p>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-left text-xs text-muted-foreground">
                 <tr>
                   <th className="py-2 pr-3">Email</th>
-                  <th className="py-2 pr-3">Роль</th>
-                  <th className="py-2 pr-3">Добавлен</th>
+                  <th className="py-2 pr-3">{tr("Роль")}</th>
+                  <th className="py-2 pr-3">{tr("Добавлен")}</th>
                   <th className="py-2 pr-3"></th>
                 </tr>
               </thead>
@@ -284,10 +283,10 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
                   return (
                     <tr key={u.id} className="border-t border-border">
                       <td className="py-2 pr-3 font-mono text-xs">
-                        {u.email ?? "(нет email)"}
+                        {u.email ?? tr("(нет email)")}
                         {isSelf && (
                           <span className="ml-2 rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
-                            это вы
+                            {tr("это вы")}
                           </span>
                         )}
                       </td>
@@ -313,7 +312,7 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
                             onClick={() => handleDelete(u.id, u.email)}
                             className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-destructive hover:bg-destructive/10"
                           >
-                            <Trash2 className="h-3 w-3" /> Удалить
+                            <Trash2 className="h-3 w-3" /> {tr("Удалить")}
                           </button>
                         )}
                       </td>
@@ -329,20 +328,20 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
       {/* Приглашения */}
       <section className="rounded-xl border border-border bg-card p-4 shadow-sm">
         <h3 className="font-serif text-base font-semibold">
-          Приглашения ({invitations.length})
+          {tr("Приглашения (")}{invitations.length})
         </h3>
         {invitations.length === 0 ? (
-          <p className="mt-3 text-sm text-muted-foreground">Приглашений пока нет.</p>
+          <p className="mt-3 text-sm text-muted-foreground">{tr("Приглашений пока нет.")}</p>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-left text-xs text-muted-foreground">
                 <tr>
                   <th className="py-2 pr-3">Email</th>
-                  <th className="py-2 pr-3">Роль</th>
-                  <th className="py-2 pr-3">Создано</th>
-                  <th className="py-2 pr-3">Истекает</th>
-                  <th className="py-2 pr-3">Статус</th>
+                  <th className="py-2 pr-3">{tr("Роль")}</th>
+                  <th className="py-2 pr-3">{tr("Создано")}</th>
+                  <th className="py-2 pr-3">{tr("Истекает")}</th>
+                  <th className="py-2 pr-3">{tr("Статус")}</th>
                   <th className="py-2 pr-3"></th>
                 </tr>
               </thead>
@@ -350,10 +349,10 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
                 {invitations.map((inv) => {
                   const expired = new Date(inv.expires_at) < new Date();
                   const status = inv.accepted_at
-                    ? "принято"
+                    ? tr("принято")
                     : expired
-                      ? "истекло"
-                      : "ожидает";
+                      ? tr("истекло")
+                      : tr("ожидает");
                   return (
                     <tr key={inv.id} className="border-t border-border">
                       <td className="py-2 pr-3 font-mono text-xs">{inv.email}</td>
@@ -371,7 +370,7 @@ export function UsersAdminPanel({ currentUserId }: { currentUserId: string }) {
                             onClick={() => handleRevoke(inv.id)}
                             className="text-xs text-destructive hover:underline"
                           >
-                            Отозвать
+                            {tr("Отозвать")}
                           </button>
                         )}
                       </td>

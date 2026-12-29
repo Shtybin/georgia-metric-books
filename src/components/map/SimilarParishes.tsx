@@ -17,7 +17,7 @@ const COPY: Record<Lang, { title: string; empty: string; hint: string }> = {
   hy: {
     title: "Նմանատիպ ծխեր",
     empty: "Նմանատիպ ծխեր չեն գտնվել",
-    hint: "նույն գավառ, համընկնող տարիներ",
+    hint: "նույն գավառ, համընկնող ժամանակահատված",
   },
   ka: {
     title: "მსგავსი სამრევლოები",

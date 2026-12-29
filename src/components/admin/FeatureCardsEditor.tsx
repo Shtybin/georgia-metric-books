@@ -1,3 +1,4 @@
+import { tr } from "@/lib/adminI18n";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -211,15 +212,15 @@ export function FeatureCardsEditor() {
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Поиск по селу, церкви, уезду, региону…"
+          placeholder={tr("Поиск по селу, церкви, уезду, региону…")}
           className="max-w-sm"
         />
         <div className="flex gap-1 text-xs">
           {([
-            ["all", "Изменённые"],
-            ["drafts", "Черновики"],
-            ["published", "Опубликовано"],
-            ["deleted", "Удалённые"],
+            ["all", tr("Изменённые")],
+            ["drafts", tr("Черновики")],
+            ["published", tr("Опубликовано")],
+            ["deleted", tr("Удалённые")],
           ] as const).map(([k, label]) => (
             <button
               key={k}
@@ -241,36 +242,36 @@ export function FeatureCardsEditor() {
             variant="outline"
             onClick={() => exportPublishedGeoJSON(base, overrides, "published")}
             disabled={!base}
-            title="Скачать опубликованную карту с учётом правок"
+            title={tr("Скачать опубликованную карту с учётом правок")}
           >
-            <Download className="mr-1 h-4 w-4" /> Экспорт (опубл.)
+            <Download className="mr-1 h-4 w-4" /> {tr("Экспорт (опубл.)")}
           </Button>
           <Button
             size="sm"
             variant="outline"
             onClick={() => exportPublishedGeoJSON(base, overrides, "all")}
             disabled={!base}
-            title="Скачать с учётом всех правок, включая черновики"
+            title={tr("Скачать с учётом всех правок, включая черновики")}
           >
-            <Download className="mr-1 h-4 w-4" /> Экспорт (все)
+            <Download className="mr-1 h-4 w-4" /> {tr("Экспорт (все)")}
           </Button>
           <Button size="sm" variant="outline" onClick={() => setImporting(true)}>
-            <Upload className="mr-1 h-4 w-4" /> Импорт CSV/Excel
+            <Upload className="mr-1 h-4 w-4" /> {tr("Импорт CSV/Excel")}
           </Button>
           <Button size="sm" onClick={() => setCreating(true)}>
-            <Plus className="mr-1 h-4 w-4" /> Добавить точку
+            <Plus className="mr-1 h-4 w-4" /> {tr("Добавить точку")}
           </Button>
         </div>
       </div>
       <p className="mb-3 text-xs text-muted-foreground">
-        Базовых точек: {base?.features.length ?? "—"} · правок: {overrides.length}
-        {filter === "all" && !search && " · введите поисковый запрос, чтобы увидеть оригинальные карточки"}
+        {tr("Базовых точек:")} {base?.features.length ?? "—"} {tr("· правок:")} {overrides.length}
+        {filter === "all" && !search && tr(" · введите поисковый запрос, чтобы увидеть оригинальные карточки")}
       </p>
 
       {loading ? (
-        <p className="text-sm text-muted-foreground">Загрузка…</p>
+        <p className="text-sm text-muted-foreground">{tr("Загрузка…")}</p>
       ) : filtered.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Ничего не найдено.</p>
+        <p className="text-sm text-muted-foreground">{tr("Ничего не найдено.")}</p>
       ) : (
         <ul className="space-y-2">
           {filtered.map((r) => (
@@ -281,7 +282,7 @@ export function FeatureCardsEditor() {
               onDeleteToggle={async () => {
                 if (r.source === "deleted" && r.override) {
                   // restore: remove the delete override
-                  if (!confirm("Восстановить точку?")) return;
+                  if (!confirm(tr("Восстановить точку?"))) return;
                   const { error } = await supabase
                     .from("feature_overrides")
                     .delete()
@@ -289,7 +290,7 @@ export function FeatureCardsEditor() {
                   if (error) return alert(error.message);
                   await reloadOverrides();
                 } else if (r.feature_id != null) {
-                  if (!confirm("Скрыть эту точку с карты? (Можно отменить)")) return;
+                  if (!confirm(tr("Скрыть эту точку с карты? (Можно отменить)"))) return;
                   const { error } = await supabase.from("feature_overrides").insert({
                     feature_id: r.feature_id,
                     action: "delete",
@@ -300,7 +301,7 @@ export function FeatureCardsEditor() {
                   await reloadOverrides();
                 } else if (r.override) {
                   // delete the addition entirely
-                  if (!confirm("Удалить добавленную точку?")) return;
+                  if (!confirm(tr("Удалить добавленную точку?"))) return;
                   const { error } = await supabase
                     .from("feature_overrides")
                     .delete()
@@ -320,7 +321,7 @@ export function FeatureCardsEditor() {
               }}
               onRevert={async () => {
                 if (!r.override) return;
-                if (!confirm("Удалить правку и вернуть оригинальные данные?")) return;
+                if (!confirm(tr("Удалить правку и вернуть оригинальные данные?"))) return;
                 const { error } = await supabase
                   .from("feature_overrides")
                   .delete()
@@ -378,15 +379,15 @@ function RowCard({
   const d = row.data;
   const statusBadge = (() => {
     if (row.source === "deleted") {
-      return <Badge tone="destructive">{row.override?.published ? "удалено · публично" : "удалено · черновик"}</Badge>;
+      return <Badge tone="destructive">{row.override?.published ? tr("удалено · публично") : tr("удалено · черновик")}</Badge>;
     }
     if (row.source === "added") {
-      return <Badge tone="info">{row.override?.published ? "новая · публично" : "новая · черновик"}</Badge>;
+      return <Badge tone="info">{row.override?.published ? tr("новая · публично") : tr("новая · черновик")}</Badge>;
     }
     if (row.source === "edited") {
-      return <Badge tone="amber">{row.override?.published ? "правка · публично" : "правка · черновик"}</Badge>;
+      return <Badge tone="amber">{row.override?.published ? tr("правка · публично") : tr("правка · черновик")}</Badge>;
     }
-    return <Badge tone="muted">оригинал</Badge>;
+    return <Badge tone="muted">{tr("оригинал")}</Badge>;
   })();
 
   return (
@@ -406,7 +407,7 @@ function RowCard({
             </div>
           )}
           <div className="mt-1 flex flex-wrap gap-x-3 text-xs tabular-nums text-muted-foreground">
-            <span>id {row.feature_id ?? "новый"}</span>
+            <span>id {row.feature_id ?? tr("новый")}</span>
             <span>lat {typeof d.lat === "number" ? d.lat.toFixed(4) : "—"}, lon {typeof d.lon === "number" ? d.lon.toFixed(4) : "—"}</span>
             {d.yearsRaw?.ru && <span>{d.yearsRaw.ru}</span>}
           </div>
@@ -415,16 +416,16 @@ function RowCard({
         <div className="flex shrink-0 flex-wrap gap-1">
           {row.override && (
             <Button size="sm" variant="outline" onClick={onTogglePublished}>
-              {row.override.published ? <><EyeOff className="mr-1 h-3.5 w-3.5" /> Снять</> : <><Eye className="mr-1 h-3.5 w-3.5" /> Опубликовать</>}
+              {row.override.published ? <><EyeOff className="mr-1 h-3.5 w-3.5" /> {tr("Снять")}</> : <><Eye className="mr-1 h-3.5 w-3.5" /> {tr("Опубликовать")}</>}
             </Button>
           )}
           {row.source !== "deleted" && (
             <Button size="sm" variant="outline" onClick={onEdit}>
-              <Pencil className="mr-1 h-3.5 w-3.5" /> Править
+              <Pencil className="mr-1 h-3.5 w-3.5" /> {tr("Править")}
             </Button>
           )}
           {row.source === "edited" && (
-            <Button size="sm" variant="ghost" onClick={onRevert} title="Вернуть оригинал">
+            <Button size="sm" variant="ghost" onClick={onRevert} title={tr("Вернуть оригинал")}>
               <RotateCcw className="h-3.5 w-3.5" />
             </Button>
           )}
@@ -526,10 +527,10 @@ function EditDialog({
   }
 
   const title = !row
-    ? "Новая точка"
+    ? tr("Новая точка")
     : row.feature_id != null
-      ? `Правка точки #${row.feature_id}`
-      : "Правка добавленной точки";
+      ? tr("Правка точки #{0}", [row.feature_id])
+      : tr("Правка добавленной точки");
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
@@ -539,25 +540,25 @@ function EditDialog({
         </DialogHeader>
 
         <div className="grid gap-4">
-          <FieldGroup label="Село" field="settlement" data={data} setLang={setLang} />
-          <FieldGroup label="Уезд" field="uezd" data={data} setLang={setLang} />
-          <FieldGroup label="Регион" field="region" data={data} setLang={setLang} />
-          <FieldGroup label="Церковь" field="church" data={data} setLang={setLang} />
+          <FieldGroup label={tr("Село")} field="settlement" data={data} setLang={setLang} />
+          <FieldGroup label={tr("Уезд")} field="uezd" data={data} setLang={setLang} />
+          <FieldGroup label={tr("Регион")} field="region" data={data} setLang={setLang} />
+          <FieldGroup label={tr("Церковь")} field="church" data={data} setLang={setLang} />
           <FieldGroup
-            label="Историческое название (бывш. …)"
+            label={tr("Историческое название (бывш. …)")}
             field="historicalName"
             data={data}
             setLang={setLang}
           />
           <FieldGroup
-            label="Бывшие / альтернативные названия (через запятую) — попадают в поиск"
+            label={tr("Бывшие / альтернативные названия (через запятую) — попадают в поиск")}
             field="aliases"
             data={data}
             setLang={setLang}
-            placeholder="напр.: Ахалкалаки, Akhalkalaki"
+            placeholder={tr("напр.: Ахалкалаки, Akhalkalaki")}
           />
           <FieldGroup
-            label="Заметка о расхождении (уезд / атрибуция)"
+            label={tr("Заметка о расхождении (уезд / атрибуция)")}
             field="discrepancyNote"
             data={data}
             setLang={setLang}
@@ -565,7 +566,7 @@ function EditDialog({
 
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">Годы (текстом)</label>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground">{tr("Годы (текстом)")}</label>
               <Input
                 value={data.yearsRaw.ru}
                 onChange={(e) => setData((d) => ({ ...d, yearsRaw: { ru: e.target.value, en: e.target.value, ka: e.target.value } }))}
@@ -574,7 +575,7 @@ function EditDialog({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">Начало</label>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground">{tr("Начало")}</label>
               <Input
                 type="number"
                 value={data.startYear}
@@ -583,7 +584,7 @@ function EditDialog({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">Конец</label>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground">{tr("Конец")}</label>
               <Input
                 type="number"
                 value={data.endYear}
@@ -595,7 +596,7 @@ function EditDialog({
 
           <div>
             <label className="mb-1 block text-xs font-medium text-muted-foreground">
-              Пропущенные годы (Missing Years) — например «1850, 1855-1857»
+              {tr("Пропущенные годы (Missing Years) — например «1850, 1855-1857»")}
             </label>
             <Input
               value={data.missingYearsRaw?.ru ?? ""}
@@ -612,7 +613,7 @@ function EditDialog({
 
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">Широта (lat)</label>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground">{tr("Широта (lat)")}</label>
               <Input
                 type="number"
                 step="0.000001"
@@ -622,7 +623,7 @@ function EditDialog({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">Долгота (lon)</label>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground">{tr("Долгота (lon)")}</label>
               <Input
                 type="number"
                 step="0.000001"
@@ -635,7 +636,7 @@ function EditDialog({
 
           <div>
             <label className="mb-1 block text-xs font-medium text-muted-foreground">
-              Перетащите маркер или кликните по карте, чтобы изменить координаты
+              {tr("Перетащите маркер или кликните по карте, чтобы изменить координаты")}
             </label>
             <div className="overflow-hidden rounded-md border border-border">
               <EditableMiniMap
@@ -654,7 +655,7 @@ function EditDialog({
               onChange={(e) => setPublish(e.target.checked)}
               className="h-4 w-4 rounded border-border"
             />
-            Сразу опубликовать на карте
+            {tr("Сразу опубликовать на карте")}
           </label>
         </div>
 
@@ -670,15 +671,15 @@ function EditDialog({
             <div className="mb-1 flex items-center gap-2 font-medium">
               <AlertTriangle className="h-4 w-4" />
               {errors.length > 0
-                ? `Ошибок: ${errors.length}${warnings.length ? `, предупреждений: ${warnings.length}` : ""}`
-                : `Предупреждений: ${warnings.length}`}
+                ? tr("Ошибок: {0}{1}", [errors.length, warnings.length ? tr(", предупреждений: {0}", [warnings.length]) : ""])
+                : tr("Предупреждений: {0}", [warnings.length])}
               {!showAllIssues && (errors.length + warnings.length) > 3 && (
                 <button
                   type="button"
                   className="ml-auto underline"
                   onClick={() => setShowAllIssues(true)}
                 >
-                  показать все
+                  {tr("показать все")}
                 </button>
               )}
             </div>
@@ -692,10 +693,10 @@ function EditDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            <XIcon className="mr-1 h-4 w-4" /> Отмена
+            <XIcon className="mr-1 h-4 w-4" /> {tr("Отмена")}
           </Button>
-          <Button onClick={save} disabled={saving || errors.length > 0} title={errors.length > 0 ? "Исправьте ошибки перед сохранением" : undefined}>
-            <Save className="mr-1 h-4 w-4" /> {saving ? "Сохранение…" : "Сохранить"}
+          <Button onClick={save} disabled={saving || errors.length > 0} title={errors.length > 0 ? tr("Исправьте ошибки перед сохранением") : undefined}>
+            <Save className="mr-1 h-4 w-4" /> {saving ? tr("Сохранение…") : tr("Сохранить")}
           </Button>
         </DialogFooter>
       </DialogContent>

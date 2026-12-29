@@ -1,3 +1,6 @@
+import { tr } from "@/lib/adminI18n";
+import { useAdminLang } from "@/lib/adminI18n";
+import { AdminLangSwitch } from "@/components/admin/AdminLangSwitch";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -18,6 +21,7 @@ export const Route = createFileRoute("/accept-invite")({
 });
 
 function AcceptInvitePage() {
+  useAdminLang();
   const { token } = Route.useSearch();
   const navigate = useNavigate();
   const [hasUser, setHasUser] = useState<boolean | null>(null);
@@ -40,11 +44,11 @@ function AcceptInvitePage() {
     setErr(null);
     try {
       const data = await acceptInvitationFn({ data: { token } });
-      setMsg("Готово! Роль назначена. Открываем админ-панель…");
+      setMsg(tr("Готово! Роль назначена. Открываем админ-панель…"));
       setTimeout(() => navigate({ to: "/admin" }), 800);
       void data;
     } catch (e: any) {
-      setErr(e?.message ?? "Не удалось принять приглашение");
+      setErr(e?.message ?? tr("Не удалось принять приглашение"));
     } finally {
       setBusy(false);
     }
@@ -53,7 +57,7 @@ function AcceptInvitePage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!token) {
-      setErr("Ссылка недействительна (нет токена)");
+      setErr(tr("Ссылка недействительна (нет токена)"));
       return;
     }
     setBusy(true);
@@ -72,7 +76,7 @@ function AcceptInvitePage() {
         if (user) {
           await acceptNow();
         } else {
-          setMsg("Подтвердите email и вернитесь по этой же ссылке.");
+          setMsg(tr("Подтвердите email и вернитесь по этой же ссылке."));
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -83,7 +87,7 @@ function AcceptInvitePage() {
         await acceptNow();
       }
     } catch (e: any) {
-      setErr(e?.message ?? "Ошибка");
+      setErr(e?.message ?? tr("Ошибка"));
     } finally {
       setBusy(false);
     }
@@ -93,10 +97,10 @@ function AcceptInvitePage() {
     return (
       <main className="flex min-h-screen items-center justify-center px-4 text-center">
         <div>
-          <h1 className="font-serif text-xl">Ссылка недействительна</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Не указан токен приглашения.</p>
+          <h1 className="font-serif text-xl">{tr("Ссылка недействительна")}</h1>
+          <p className="mt-2 text-sm text-muted-foreground">{tr("Не указан токен приглашения.")}</p>
           <Link to="/" className="mt-4 inline-block text-sm text-primary hover:underline">
-            На главную
+            {tr("На главную")}
           </Link>
         </div>
       </main>
@@ -106,19 +110,19 @@ function AcceptInvitePage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-lg">
-        <h1 className="font-serif text-2xl font-semibold">Приглашение в команду</h1>
+        <div className="mb-3 flex justify-end"><AdminLangSwitch /></div>
+        <h1 className="font-serif text-2xl font-semibold">{tr("Приглашение в команду")}</h1>
         <p className="mt-1 text-xs text-muted-foreground">
-          Создайте аккаунт или войдите, чтобы принять приглашение. Email должен совпадать
-          с тем, на который выслана ссылка.
+          {tr("Создайте аккаунт или войдите, чтобы принять приглашение. Email должен совпадать с тем, на который выслана ссылка.")}
         </p>
 
         {hasUser ? (
           <div className="mt-5 space-y-3">
             <p className="text-sm">
-              Вы вошли как <span className="font-mono">{email}</span>.
+              {tr("Вы вошли как")} <span className="font-mono">{email}</span>.
             </p>
             <Button onClick={acceptNow} disabled={busy} className="w-full">
-              {busy ? "…" : "Принять приглашение"}
+              {busy ? "…" : tr("Принять приглашение")}
             </Button>
           </div>
         ) : (
@@ -134,7 +138,7 @@ function AcceptInvitePage() {
               />
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs text-muted-foreground">Пароль</span>
+              <span className="mb-1 block text-xs text-muted-foreground">{tr("Пароль")}</span>
               <input
                 type="password"
                 required
@@ -145,14 +149,14 @@ function AcceptInvitePage() {
               />
             </label>
             <Button type="submit" disabled={busy} className="w-full">
-              {busy ? "…" : mode === "signup" ? "Создать аккаунт и принять" : "Войти и принять"}
+              {busy ? "…" : mode === "signup" ? tr("Создать аккаунт и принять") : tr("Войти и принять")}
             </Button>
             <button
               type="button"
               onClick={() => setMode(mode === "signup" ? "signin" : "signup")}
               className="w-full text-xs text-muted-foreground hover:text-foreground"
             >
-              {mode === "signup" ? "У меня уже есть аккаунт" : "Создать новый аккаунт"}
+              {mode === "signup" ? tr("У меня уже есть аккаунт") : tr("Создать новый аккаунт")}
             </button>
           </form>
         )}
