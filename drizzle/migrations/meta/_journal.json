@@ -64,6 +64,13 @@
       "when": 1798549900545,
       "tag": "0008_archive_text_i18n",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798551046069,
+      "tag": "0009_archive_records_search_i18n",
+      "breakpoints": true
     }
   ]
 }

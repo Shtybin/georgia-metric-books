@@ -232,11 +232,14 @@ export interface CaseQuery { fond: string; opis?: string; caseNo?: string }
 export function parseCaseQuery(raw: string): CaseQuery | null {
   let s = raw.trim().toLocaleLowerCase();
   if (!s) return null;
-  const hadPrefix = /^(наа|naa|ф\.?\s*\d|f\.?\s*\d)/.test(s);
+  // The abbreviations the cards print in each interface language: Ф./Оп./Д., F./Op./D., ფ./ან./საქ., Ֆ./Ց./Գ.
+  const hadPrefix = /^(наа|naa|სეა|հաա|(?:ф|f|ფ|ֆ)\.?\s*\d)/.test(s);
   const hadSlash = /\d\s*\/\s*\d/.test(s);
   if (!hadPrefix && !hadSlash) return null;
-  s = s.replace(/^(наа|naa)[\s.,:]*/, "");
-  s = s.replace(/(^|[\s.,/])(фонд|ф|f)\.?\s*/g, "$1").replace(/(^|[\s.,/])(опись|оп|op)\.?\s*/g, "$1").replace(/(^|[\s.,/])(дело|д|d)\.?\s*/g, "$1");
+  s = s.replace(/^(наа|naa|სეა|հաա)[\s.,:]*/, "");
+  s = s.replace(/(^|[\s.,/])(фонд|fond|ფონდი|ֆոնդ|ф|f|ფ|ֆ)\.?\s*/g, "$1")
+    .replace(/(^|[\s.,/])(опись|ანაწერი|ցուցակ|оп|op|ან|ց)\.?\s*/g, "$1")
+    .replace(/(^|[\s.,/])(дело|საქმე|գործ|საქ|д|d|գ)\.?\s*/g, "$1");
   const parts = s.split(/[\s/.,;:]+/).filter(Boolean);
   if (!parts.length || parts.length > 3) return null;
   if (!parts.every((p) => /^\d+[\w-]*$/.test(p))) return null;

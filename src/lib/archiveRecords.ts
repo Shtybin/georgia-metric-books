@@ -278,7 +278,9 @@ export async function queryRecords(f: RecordFilters, page: number): Promise<{ ro
       if (cq.caseNo) b = b.eq("case_no", cq.caseNo);
     } else {
       for (const word of foldName(q).split(" ").filter(Boolean).slice(0, 6)) {
-        b = b.ilike("search_text", `%${word.replace(/[%_\\]/g, "")}%`);
+        // Russian source text or its English, Georgian and Armenian renderings.
+        const w = word.replace(/[%_\\*,()"]/g, "");
+        if (w) b = b.or(`search_text.ilike.*${w}*,search_i18n.ilike.*${w}*`);
       }
     }
   }

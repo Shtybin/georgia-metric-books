@@ -56,6 +56,11 @@ describe("search", () => {
     expect(parseCaseQuery("53/4")).toEqual({ fond: "53", opis: "4" });
     expect(parseCaseQuery("53/4/325")).toEqual({ fond: "53", opis: "4", caseNo: "325" });
     expect(parseCaseQuery("НАА 47 3")).toEqual({ fond: "47", opis: "3" });
+    // References as the cards print them in the other interface languages.
+    expect(parseCaseQuery("f. 801 op. 4 d. 1")).toEqual({ fond: "801", opis: "4", caseNo: "1" });
+    expect(parseCaseQuery("ფ. 801 ან. 4 საქ. 1")).toEqual({ fond: "801", opis: "4", caseNo: "1" });
+    expect(parseCaseQuery("Ֆ. 801 Ց. 4 Գ. 1")).toEqual({ fond: "801", opis: "4", caseNo: "1" });
+    expect(parseCaseQuery("აბინსკაია")).toBeNull();
     expect(parseCaseQuery("1845")).toBeNull();
     expect(parseCaseQuery("Джагир")).toBeNull();
   });

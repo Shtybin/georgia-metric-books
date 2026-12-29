@@ -763,6 +763,7 @@ export type Database = {
           place_key: string | null
           review: string
           scope: string
+          search_i18n: string
           search_text: string
           settlement_ru: string
           source: NonNullable<Json>
@@ -802,6 +803,7 @@ export type Database = {
           place_key?: string | null
           review?: string
           scope?: string
+          search_i18n?: string
           search_text?: string
           settlement_ru?: string
           source?: NonNullable<Json>
@@ -840,6 +842,7 @@ export type Database = {
           place_key?: string | null
           review?: string
           scope?: string
+          search_i18n?: string
           search_text?: string
           settlement_ru?: string
           source?: NonNullable<Json>
