@@ -92,9 +92,9 @@ function GuidePage() {
         .from("user_roles")
         .select("role")
         .eq("user_id", user.id)
-        .eq("role", "admin")
-        .maybeSingle();
-      if (!cancelled) setIsAdmin(!!data);
+        .in("role", ["admin", "editor"]);
+      // Editors may change the guide too: the database allows both roles.
+      if (!cancelled) setIsAdmin(!!data?.length);
     })();
     return () => { cancelled = true; };
   }, []);

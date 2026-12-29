@@ -1,3 +1,4 @@
+import { useRecordTexts, trText } from "@/lib/recordTexts";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
@@ -64,6 +65,7 @@ function CatalogPage() {
   const s = Route.useSearch();
   const lang = s.lang as Lang;
   const R = tR(lang);
+  const texts = useRecordTexts(lang);
   const navigate = useNavigate({ from: "/catalog" });
   const [archives, setArchives] = useState<ArchiveInfo[]>([]);
   const [stats, setStats] = useState<RecordStats[]>([]);
@@ -219,7 +221,7 @@ function CatalogPage() {
           <label className="text-xs text-muted-foreground" title={R.collectionNote}>{R.collection}
             <select value={s.col ?? ""} onChange={(e) => set({ col: e.target.value })} className={selectCls}>
               <option value="">{R.anyCollection}</option>
-              {collections.map((c) => <option key={c} value={c}>{c}</option>)}
+              {collections.map((c) => <option key={c} value={c}>{trText(texts, "collection", c)}</option>)}
             </select>
           </label>
         </div>

@@ -945,6 +945,37 @@ export type Database = {
           },
         ]
       }
+      archive_text_i18n: {
+        Row: {
+          archive_ids: string[]
+          en: string
+          hy: string
+          ka: string
+          kind: string
+          ru: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          archive_ids?: string[]
+          en?: string
+          hy?: string
+          ka?: string
+          kind: string
+          ru: string
+          updated_at?: string
+        }
+        Update: {
+          archive_ids?: string[]
+          en?: string
+          hy?: string
+          ka?: string
+          kind?: string
+          ru?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       archives: {
         Row: {
           created_at: string

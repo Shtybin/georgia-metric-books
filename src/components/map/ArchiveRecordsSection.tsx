@@ -12,6 +12,7 @@ import {
   decodeEvents, hostOf, isOfficialSource, recordCoversRange, recordIntervals, recordsOfPlace, safeHttps, yearKind,
   type ArchiveRecord,
 } from "@/lib/archiveRecords";
+import { useRecordTexts, trText } from "@/lib/recordTexts";
 import { ArchiveBadge } from "./ArchiveCardSection";
 
 const KIND_CLASS: Record<string, string> = {
@@ -27,6 +28,7 @@ export function RecordItem({
   r: ArchiveRecord; lang: Lang; archive?: ArchiveInfo | undefined; showPlace?: boolean; highlight?: boolean;
 }) {
   const R = tR(lang);
+  const texts = useRecordTexts(lang);
   const ivs = recordIntervals(r);
   const kind = yearKind(r.year_status);
   const events = decodeEvents(r.events);
@@ -50,18 +52,18 @@ export function RecordItem({
         {archive && <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">{archiveShort(archive, lang)}</span>}
       </div>
       {showPlace && (
-        <div className="mt-1 font-medium">{r.settlement_ru || <span className="font-normal text-muted-foreground">{R.noPlace}</span>}</div>
+        <div className="mt-1 font-medium">{trText(texts, "settlement", r.settlement_ru) || <span className="font-normal text-muted-foreground">{R.noPlace}</span>}</div>
       )}
       <dl className="mt-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-0.5">
         <dt className="text-muted-foreground">{R.community}</dt>
-        <dd className="break-words">{r.church_ru || <span className="text-muted-foreground">{R.notSpecified}</span>}</dd>
+        <dd className="break-words">{trText(texts, "church", r.church_ru) || <span className="text-muted-foreground">{R.notSpecified}</span>}</dd>
         <dt className="text-muted-foreground">{R.events}</dt>
         <dd data-testid="record-events">
           {events.length ? events.map((e) => R.eventNames[e]).join(", ") : <span className="text-muted-foreground">{R.notSpecified}</span>}
         </dd>
         <dt className="text-muted-foreground">{R.reference}</dt>
         <dd className="break-words" data-testid="record-ref">{r.archive_ref ? localizeArchiveRef(r.archive_ref, lang, archive) : <span className="text-muted-foreground">{R.notSpecified}</span>}</dd>
-        {r.area_ru && (<><dt className="text-muted-foreground">{R.area}</dt><dd className="break-words">{r.area_ru}</dd></>)}
+        {r.area_ru && (<><dt className="text-muted-foreground">{R.area}</dt><dd className="break-words">{trText(texts, "area", r.area_ru)}</dd></>)}
         {r.catalog_dates && (<><dt className="text-muted-foreground">{R.catalogDates}</dt><dd className="tabular-nums">{r.catalog_dates}</dd></>)}
       </dl>
       {(r.document_type !== "register" || r.level !== "case" || r.units != null || r.collection) && (
@@ -73,7 +75,7 @@ export function RecordItem({
             <span className="rounded-full border border-border px-1.5 py-0.5 text-[10px]">{R.level}: {R.levels[r.level] ?? r.level}</span>
           )}
           {r.units != null && <span className="rounded-full border border-border px-1.5 py-0.5 text-[10px] tabular-nums">{R.units(r.units)}</span>}
-          {r.collection && <span title={R.collectionNote} className="rounded-full border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">{R.collection}: {r.collection}</span>}
+          {r.collection && <span title={R.collectionNote} className="rounded-full border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">{R.collection}: {trText(texts, "collection", r.collection)}</span>}
         </div>
       )}
       {docHint && <p className="mt-1 text-[11px] text-muted-foreground">{docHint}</p>}
@@ -83,7 +85,7 @@ export function RecordItem({
           <span>{R.yearStatus[r.year_status] ?? R.yearKind["warn"]}</span>
         </p>
       )}
-      {r.notes && <p className="mt-1 break-words text-[11px] text-muted-foreground"><span className="font-medium">{R.notes}:</span> {r.notes}</p>}
+      {r.notes && <p className="mt-1 break-words text-[11px] text-muted-foreground"><span className="font-medium">{R.notes}:</span> {trText(texts, "note", r.notes)}</p>}
       <p className="mt-1 text-[11px] text-muted-foreground">
         <span className={official ? "font-medium text-foreground" : ""}>{official ? R.official : R.secondary}</span>
         {r.source_type ? ` · ${R.sourceTypes[r.source_type] ?? r.source_type}` : ""}

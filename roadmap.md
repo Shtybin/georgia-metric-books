@@ -32,5 +32,9 @@
 - [x] Names of new places in EN/KA/HY (machine-made).
 - [x] Desktop: period legend stays below the zoom buttons.
 - [ ] Owner: check the 2,393 rows marked for manual checking and confirm provisional coordinates (Admin → Архивы → Координаты и названия).
-- [ ] Later: re-import of Places.csv through the admin panel (new places currently need a load by the agent); church names and notes of the new records stay in Russian.
-- [ ] Not checked: saving the guide as an editor after the server-side "last edited by" change.
+- [ ] Later: re-import of Places.csv through the admin panel (new places currently need a load by the agent).
+- [x] Church names, notes, territories, place names and collections of the new records in EN/KA/HY (machine-made, stored in the database next to the records; newly imported texts stay Russian until translated).
+- [x] Guide saving checked as administrator (create and update, editor stamped by the server); the Edit button now also shows for the editor role. Not run under a separate editor account.
+- [x] All 188 new points checked against OpenStreetMap: none needed moving (report in Files: caucasus_coords_check_2026-12-29.csv).
+- [ ] Offer: 32 of the 141 places without coordinates have a single same-named settlement in their archive's region and could be added as provisional points.
+- [ ] Later: catalogue search matches Russian text only; translated church names are not searchable yet.

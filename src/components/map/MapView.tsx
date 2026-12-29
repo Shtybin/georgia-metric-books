@@ -50,6 +50,7 @@ import { ArchiveRecordsSection } from "./ArchiveRecordsSection";
 import { loadRecordStats, type RecordStats } from "@/lib/archiveRecords";
 import { ArchiveFilterPanel, type CoordFilter } from "./ArchiveFilterPanel";
 import { useHyNames, withHyNames } from "@/lib/hyNames";
+import { useRecordTexts, withRecordTexts, trText } from "@/lib/recordTexts";
 
 // Diamond marker images for non-home archives: one per chronological colour,
 // plus a dashed-outline variant for provisional (unverified) coordinates.
@@ -435,6 +436,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
   const archiveData = useArchiveData();
   const A = tA(lang);
   const hyDict = useHyNames(lang);
+  const recordTexts = useRecordTexts(lang);
   const availableArchives = useMemo(() => {
     const ids = new Set(archiveData.places.map((p) => p.archive_id));
     return [HOME_ARCHIVE, ...archiveData.archives.map((a) => a.id).filter((id) => id !== HOME_ARCHIVE && ids.has(id))];
@@ -504,8 +506,9 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
       feats = feats.filter((f) => (f.properties.archive ? keys.has(f.properties.placeKey) : ids.has(f.id as number)));
     }
     if (hyDict) feats = feats.map((f) => ({ ...f, properties: withHyNames(f.properties, hyDict) }));
+    if (recordTexts) feats = feats.map((f) => (f.properties.archive ? { ...f, properties: withRecordTexts(f.properties, recordTexts, lang) } : f));
     return { ...nagData, features: feats };
-  }, [nagData, archiveFeatures, enabledArchives, yearFrom, yearTo, coordFilter, multiOnly, verifiedLinks, hyDict]);
+  }, [nagData, archiveFeatures, enabledArchives, yearFrom, yearTo, coordFilter, multiOnly, verifiedLinks, hyDict, recordTexts, lang]);
 
   // The undated entry joins the period legend only while such places are on the map.
   const hasUndated = useMemo(
@@ -525,7 +528,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
         const uezd = p.uezd_ru ? `${p.uezd_ru} уезд` : "";
         return {
           settlement: { ru: p.settlement_ru, en: p.settlement_en || p.settlement_ru, ka: (p.archive_id !== "NAA" && p.geo_name_ka) || p.settlement_en || p.settlement_ru },
-          church: { ru: p.church_ru, en: p.church_ru, ka: p.church_ru },
+          church: { ru: p.church_ru, en: p.church_ru, ka: p.church_ru, ...(lang !== "ru" && recordTexts ? { [lang]: trText(recordTexts, "church", p.church_ru) } : {}) },
           region: { ru: p.region_ru, en: p.region_ru, ka: p.region_ru },
           uezd: { ru: uezd, en: uezd, ka: uezd },
           years: p.years,
@@ -537,7 +540,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
           searchBlob: [p.aliases, p.geo_name, p.geo_name_hy, p.geo_name_ka, p.modern_hint, p.place_id, p.archive_refs].join(" "),
         };
       });
-  }, [archiveData, enabledArchives, lang]);
+  }, [archiveData, enabledArchives, lang, recordTexts]);
 
   // Archival reference search ("53/4/325", "Ф. 53", "НАА 47 3").
   const [caseHits, setCaseHits] = useState<ArchivePlace[] | null>(null);
