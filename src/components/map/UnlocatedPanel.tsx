@@ -93,7 +93,8 @@ export function UnlocatedPanel({
     return [...(extraItems ?? []), ...items].filter(
       (it) =>
         (it.settlement.ru || it.settlement.en).trim().length > 0 &&
-        !excludeKeys.has(itemKey(it)),
+        // Other-archive rows are never hidden by home-archive pins.
+        (!!it.archiveBadge || !excludeKeys.has(itemKey(it))),
     );
   }, [items, excludeKeys, extraItems]);
 
@@ -269,7 +270,7 @@ export function UnlocatedPanel({
                             )}
                           </div>
                           <div className="flex shrink-0 items-center gap-1">
-                            {featureId !== undefined && (
+                            {featureId !== undefined && !it.archiveBadge && (
                               <button
                                 onClick={() => {
                                   onJumpToFeature(featureId);
@@ -282,7 +283,9 @@ export function UnlocatedPanel({
                                 <MapPin className="h-4 w-4" />
                               </button>
                             )}
-                            <button
+                            {/* Coordinates of other archives are set by an administrator in the
+                                archive tab, never through the home-archive suggestion flow. */}
+                            {!it.archiveBadge && <button
                               onClick={() => setEditingKey(isEditing ? null : k)}
                               className={cn(
                                 "inline-flex h-10 items-center gap-1.5 rounded-md border px-2.5 transition-colors",
@@ -295,10 +298,10 @@ export function UnlocatedPanel({
                             >
                               <MapPinPlus className="h-4 w-4" />
                               <span className="text-xs font-medium">{T.addCoords}</span>
-                            </button>
+                            </button>}
                           </div>
                         </div>
-                        {isEditing && (
+                        {isEditing && !it.archiveBadge && (
                           <CoordsForm
                             lang={lang}
                             onCancel={() => setEditingKey(null)}
