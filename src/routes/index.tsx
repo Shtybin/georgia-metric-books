@@ -7,6 +7,7 @@ import { t, type Lang, STRINGS } from "@/lib/i18n";
 import { AuthorHero, CopyrightFooter, authorName } from "@/components/AuthorCredit";
 import { DonateButton } from "@/components/DonateButton";
 import { NAA_SOURCES, NAA_SOURCE_LINKS } from "@/lib/i18n-archives";
+import { ArchivesOverview } from "@/components/ArchivesOverview";
 
 const searchSchema = z.object({
   lang: fallback(z.enum(["ru", "en", "ka", "hy"]), "ru").default("ru"),
@@ -237,6 +238,8 @@ function Index() {
             </p>
           </div>
         </section>
+
+        <ArchivesOverview lang={lang as Lang} />
 
         {/* Section: map features (short highlights) */}
         <section className="mt-16">

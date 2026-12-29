@@ -2,6 +2,15 @@
 
 **Georgia Metric Books Atlas** is an interactive map of settlements, churches and parishes of 19th-century Georgia, built from the metric books of the Russian Empire. An open research tool for historians, genealogists and local-history enthusiasts.
 
+Since 2026 the atlas is published as **Caucasus Parish Registers** (Метрические книги Кавказа) and covers more than the Georgian archive:
+
+- National Archives of Georgia — the core of the map;
+- National Archives of Armenia;
+- North Caucasus: State Archives of Krasnodar Krai and Stavropol Krai, National Archive of the Republic of Adygea, Central State Archives of North Ossetia–Alania and of Dagestan, State Archive of the Karachay-Cherkess Republic, Civil Registry Office of the Kabardino-Balkar Republic;
+- single records from the State Historical Archive of Azerbaijan, the archives in Sukhumi and Tskhinvali and the Central State Historical Archive of St Petersburg.
+
+Data of the archives other than the Georgian one is kept in the database, not in this repository. The interface is available in Russian, English, Georgian and Armenian.
+
 👤 **Author:** Vitalii Shtybin — independent researcher · [datatells.info](https://datatells.info)
 © 2025 Vitalii Shtybin. Maps, data compilations and accompanying texts are an authored project protected by copyright. See [`COPYRIGHT.md`](./COPYRIGHT.md) for details.
 

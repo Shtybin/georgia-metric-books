@@ -1,7 +1,7 @@
-# Metric Books of Georgia 1819–1930 — Map Guide
+# Caucasus Parish Registers — Map Guide
 
 This is a short manual for everyone using the interactive
-"Metric Books of Georgia" map. It describes every feature, button and
+"Caucasus Parish Registers" map. It describes every feature, button and
 mode, explains what is shown on the map and where to find the original
 documents.
 
@@ -19,7 +19,7 @@ years.
 
 What every point card contains:
 
-- **Settlement** (name in Russian, English, Georgian);
+- **Settlement** (name in Russian, English, Georgian, Armenian);
 - **Church** — name of the temple (if known);
 - **Uezd** and **region** (historical administrative attribution);
 - **Years** the metric book was kept, start and end dates;
@@ -30,6 +30,45 @@ What every point card contains:
 
 The colour of a point matches the period when its book started. The
 palette follows the Okabe-Ito scheme and is colour-blind friendly.
+
+### Which archives are on the map
+
+The map began with the holdings of the National Historical Archive of
+Georgia and now brings together several archives of the Caucasus:
+
+- National Archives of Georgia — the core of the map (circles);
+- National Archives of Armenia;
+- State Archive of Krasnodar Krai;
+- State Archive of Stavropol Krai;
+- National Archive of the Republic of Adygea;
+- Central State Archive of North Ossetia–Alania;
+- Central State Archive of the Republic of Dagestan;
+- State Archive of the Karachay-Cherkess Republic;
+- Civil Registry Office of the Kabardino-Balkar Republic;
+- State Historical Archive of the Republic of Azerbaijan;
+- State Archival Administration, Sukhumi;
+- State Archive, Tskhinvali;
+- Central State Historical Archive of St Petersburg.
+
+How it looks:
+
+- **Circles** are parishes from the Georgian archive, **diamonds** are
+  places from all other archives. Near-black diamonds are places whose
+  source gives no years.
+- The **"Archives"** button on the map switches individual archives on
+  and off.
+- Cards of the Armenian archive and the North Caucasus archives have no
+  link to an online catalogue: they give a reference — archive, fond,
+  inventory, case number, years and kinds of records.
+- The **Record catalogue** (<https://metrics.datatells.info/catalog>)
+  lists the register descriptions of the North Caucasus archives, with
+  search by church, settlement, territory, note, years and case
+  reference. A record without an identified place stays in the catalogue
+  but has no point on the map.
+- Data for the North Caucasus archives comes from the archives' online
+  catalogues, inventories and guides and has not been checked against
+  the originals. A year not named in the source means "not listed", not
+  "lost". Some coordinates are provisional (dashed outline).
 
 ---
 
@@ -197,8 +236,8 @@ blogs, regional communities and educational sites.
 
 ## 11. Sources, attribution and feedback
 
-- All data comes from the holdings of the National Historical Archive
-  of Georgia.
+- The core data comes from the holdings of the National Historical
+  Archive of Georgia; the other archives are listed in section 1.
 - The map is maintained on the basis of open data and user
   corrections.
 - Any remarks and clarifications — through the **"Report an issue"**

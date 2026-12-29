@@ -350,6 +350,34 @@ export const NAA_SOURCES: Record<Lang, { title: string; body: string; names: str
     body: "სომხური მეტრიკული წიგნები საერთო რუკაზე რომბებით არის ნაჩვენები. ონლაინ კატალოგის ბმულის ნაცვლად ბარათში მოცემულია მოკლე ცნობა: ფონდის ნომერი, აღწერა და საქმეების შიფრები. არქივის დაფარვა არასრულია; ზოგი ისტორიული სახელი და კოორდინატი წინასწარია და შემოწმებას საჭიროებს.",
   },
 };
+/** Texts of the "archives on the map" block of the landing page; the list itself comes from the `archives` table. */
+export const ARCHIVES_OVERVIEW: Record<Lang, { title: string; intro: string; note: string; home: string; records: string; onMap: string; inCatalog: string }> = {
+  ru: {
+    title: "Архивы на карте",
+    intro: "Кружки — Национальный архив Грузии, ромбы — все остальные архивы. В карточке места и в каталоге записей указаны архив, фонд, опись и шифр дела.",
+    note: "Сведения по архивам Северного Кавказа взяты из электронных каталогов, описей и путеводителей архивов и с подлинниками не сверялись; координаты части мест предварительные.",
+    home: "основа карты", records: "записей", onMap: "на карте", inCatalog: "в каталоге",
+  },
+  en: {
+    title: "Archives on the map",
+    intro: "Circles are the National Archives of Georgia, diamonds are all other archives. A place card and the record catalogue give the archive, fond, inventory and case reference.",
+    note: "Data for the North Caucasus archives comes from the archives' online catalogues, inventories and guides and has not been checked against the originals; some coordinates are provisional.",
+    home: "core of the map", records: "records", onMap: "on the map", inCatalog: "in the catalogue",
+  },
+  ka: {
+    title: "არქივები რუკაზე",
+    intro: "წრეები — საქართველოს ეროვნული არქივი, რომბები — ყველა სხვა არქივი. ადგილის ბარათსა და ჩანაწერების კატალოგში მითითებულია არქივი, ფონდი, ანაწერი და საქმის შიფრი.",
+    note: "ჩრდილოეთ კავკასიის არქივების მონაცემები აღებულია არქივების ელექტრონული კატალოგებიდან, ანაწერებიდან და გზამკვლევებიდან და დედნებთან შედარებული არ არის; ზოგი ადგილის კოორდინატი წინასწარია.",
+    home: "რუკის საფუძველი", records: "ჩანაწერი", onMap: "რუკაზე", inCatalog: "კატალოგში",
+  },
+  hy: {
+    title: "Արխիվները քարտեզի վրա",
+    intro: "Շրջանակները Վրաստանի ազգային արխիվն են, շեղանկյունները՝ մնացած բոլոր արխիվները։ Վայրի քարտում և գրառումների կատալոգում նշված են արխիվը, ֆոնդը, ցուցակը և գործի ծածկագիրը։",
+    note: "Հյուսիսային Կովկասի արխիվների տվյալները վերցված են արխիվների էլեկտրոնային կատալոգներից, ցուցակներից և ուղեցույցներից և բնօրինակների հետ չեն համեմատվել. որոշ վայրերի կոորդինատները նախնական են։",
+    home: "քարտեզի հիմքը", records: "գրառում", onMap: "քարտեզի վրա", inCatalog: "կատալոգում",
+  },
+};
+
 export const NAA_SOURCE_LINKS = [
   { label: "Locality List for Armenian Parish Registers — Sonja Mirzoyan, Kahlile Mehr (FEEFHS)", url: "https://feefhs.org/resource/armenian-locality-lists" },
   { label: "Archival reference and microfilm correspondence (FEEFHS)", url: "https://feefhs.org/resource/armenian-historical-archive" },

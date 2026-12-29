@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           alternateName: ["Метрические книги Кавказа", "კავკასიის მეტრიკული წიგნები", "Կովկասի չափաբերական մատյաններ"],
           url: "https://metrics.datatells.info",
           description:
-            "Interactive atlas of surviving parish registers in the archives of the Caucasus (National Archives of Georgia and Armenia): search settlements, churches, uezds and archival references.",
+            "Interactive atlas of surviving parish registers in the archives of the Caucasus (National Archives of Georgia and Armenia and the archives of the North Caucasus: Krasnodar, Stavropol, Adygea, North Ossetia, Dagestan and others): search settlements, churches, uezds and archival references.",
           inLanguage: ["ru", "en", "ka", "hy"],
           publisher: {
             "@type": "Organization",
