@@ -37,4 +37,5 @@
 - [x] Guide saving checked as administrator (create and update, editor stamped by the server); the Edit button now also shows for the editor role. Not run under a separate editor account.
 - [x] All 188 new points checked against OpenStreetMap: none needed moving (report in Files: caucasus_coords_check_2026-12-29.csv).
 - [ ] Offer: 32 of the 141 places without coordinates have a single same-named settlement in their archive's region and could be added as provisional points.
-- [x] Catalogue search works in RU/EN/KA/HY (church, place, territory, collection) and reads case references in each language's notation; notes are not searched.
+- [x] Catalogue search works in RU/EN/KA/HY (church, place, territory, collection) and reads case references in each language's notation; notes are searched too (words with й and Armenian և included).
+- [x] Audit of the package: record data consistent (years, places, links, duplicates); translations checked automatically (numbers, links, scripts) and unified in style; 3 mixed-script Georgian strings, 1 untranslated word, 1 wrong English note and Russian acronyms fixed. Meaning of each translation was not proofread by a native reader.

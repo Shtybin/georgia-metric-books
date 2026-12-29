@@ -71,6 +71,13 @@
       "when": 1798551046069,
       "tag": "0009_archive_records_search_i18n",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798551359636,
+      "tag": "0010_archive_records_search_notes",
+      "breakpoints": true
     }
   ]
 }

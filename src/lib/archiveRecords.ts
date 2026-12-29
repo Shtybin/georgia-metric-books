@@ -267,6 +267,18 @@ const KIND_STATUSES: Record<YearKind, string[]> = {
   warn: ["mixed", "partial", "uncertain", "unknown"],
 };
 
+/**
+ * Words of a catalogue query in two forms. `search_text` is stored folded (й → и, accents stripped),
+ * the notes and translations are stored as written, so «древнеармянский» and «Գևորգի» need the plain form there.
+ */
+export function searchWords(q: string): [folded: string, plain: string][] {
+  const clean = (w: string) => w.replace(/[%_\\*,()"]/g, "");
+  return q.toLocaleLowerCase().replace(/ё/g, "е").split(/[\s\-‐‑–—'’`.]+/)
+    .map((w): [string, string] => [clean(foldName(w)), clean(w)])
+    .filter(([a, b]) => !!a && !!b)
+    .slice(0, 6);
+}
+
 export async function queryRecords(f: RecordFilters, page: number): Promise<{ rows: ArchiveRecord[]; total: number }> {
   let b = supabase.from("archive_records").select(RECORD_COLUMNS, { count: "exact" });
   const q = (f.q ?? "").trim();
@@ -277,10 +289,9 @@ export async function queryRecords(f: RecordFilters, page: number): Promise<{ ro
       if (cq.opis) b = b.eq("opis", cq.opis);
       if (cq.caseNo) b = b.eq("case_no", cq.caseNo);
     } else {
-      for (const word of foldName(q).split(" ").filter(Boolean).slice(0, 6)) {
-        // Russian source text or its English, Georgian and Armenian renderings.
-        const w = word.replace(/[%_\\*,()"]/g, "");
-        if (w) b = b.or(`search_text.ilike.*${w}*,search_i18n.ilike.*${w}*`);
+      for (const [folded, plain] of searchWords(q)) {
+        // Russian source text, or the note and the English, Georgian and Armenian renderings.
+        b = b.or(`search_text.ilike.*${folded}*,search_i18n.ilike.*${plain}*`);
       }
     }
   }

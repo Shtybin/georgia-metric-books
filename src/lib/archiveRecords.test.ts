@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   countCases, countsForCoverage, decodeEvents, isOfficialSource, planRecordImport, recordCoversRange, recordFromCsv,
-  safeHttps, summarizePlace, yearKind, type ArchiveRecord, type CsvContext,
-} from "./archiveRecords";
+  safeHttps, summarizePlace, yearKind, type ArchiveRecord, type CsvContext, searchWords } from "./archiveRecords";
 import { placeCategories, placeFeatureId } from "./archives";
 
 const ctx: CsvContext = { archiveIds: new Map([["ГАКК", "GAKK"], ["ГА КЧР", "GAKCHR"]]), version: "v2", pkg: "caucasus" };
@@ -112,5 +111,14 @@ describe("archive places of other archives", () => {
     expect(placeCategories({ archive_id: "GAKK", church_ru: "Николаевская церковь" })).toEqual(["orthodox_russian"]);
     expect(placeCategories({ archive_id: "NARA", church_ru: "" })).toEqual(["other"]);
     expect(placeCategories({ archive_id: "NAA", church_ru: "" })).toEqual(["armenian_apostolic"]);
+  });
+});
+
+describe("catalogue query words", () => {
+  it("keeps й and և for notes and translations, folds them for the Russian index", () => {
+    expect(searchWords("Древнеармянский язык")).toEqual([["древнеармянскии", "древнеармянский"], ["язык", "язык"]]);
+    expect(searchWords("Գևորգի")[0]![1]).toBe("գևորգի");
+    expect(searchWords("St. Nicholas")).toEqual([["st", "st"], ["nicholas", "nicholas"]]);
+    expect(searchWords("a,b(c)*")).toEqual([["abc", "abc"]]);
   });
 });
