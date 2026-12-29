@@ -50,6 +50,13 @@
       "when": 1798546696450,
       "tag": "0006_guide_content_stamp_editor",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798547034559,
+      "tag": "0007_archive_records_caucasus",
+      "breakpoints": true
     }
   ]
 }

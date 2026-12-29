@@ -42,10 +42,12 @@ import { Landmark } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import {
   useArchiveData, placeToFeature, parseArchivesParam, formatArchivesParam, parseIntervals, intersectsRange,
-  parseCaseQuery, searchPlacesByCase, archiveShort, HOME_ARCHIVE, type ArchivePlace,
+  parseCaseQuery, searchPlacesByCase, archiveShort, isRecordsArchive, HOME_ARCHIVE, type ArchivePlace,
 } from "@/lib/archives";
 import { tA } from "@/lib/i18n-archives";
 import { ArchiveCardSection } from "./ArchiveCardSection";
+import { ArchiveRecordsSection } from "./ArchiveRecordsSection";
+import { loadRecordStats, type RecordStats } from "@/lib/archiveRecords";
 import { ArchiveFilterPanel, type CoordFilter } from "./ArchiveFilterPanel";
 import { useHyNames, withHyNames } from "@/lib/hyNames";
 
@@ -212,6 +214,8 @@ interface Props {
   /** Comma-separated archive ids from the URL (?archives=NAG,NAA). */
   archivesParam?: string | undefined;
   onArchivesChange?: (v: string | undefined) => void;
+  /** Archive place to open on load (?place=GAKK:CP-…), e.g. from the catalogue. */
+  focusPlace?: string | undefined;
 }
 
 function useIsMobileSm() {
@@ -227,7 +231,7 @@ function useIsMobileSm() {
   return m;
 }
 
-export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesChange }: Props) {
+export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesChange, focusPlace }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const popupRef = useRef<Popup | null>(null);
@@ -462,6 +466,8 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
     }
     return out;
   }, [archiveData]);
+  const [recordStats, setRecordStats] = useState<RecordStats[]>([]);
+  useEffect(() => { void loadRecordStats().then(setRecordStats).catch(() => setRecordStats([])); }, []);
   const verifiedLinks = useMemo(() => archiveData.links.filter((l) => l.status === "verified"), [archiveData.links]);
   const placeByKey = useMemo(() => new Map(archiveData.places.map((p) => [p.id, p])), [archiveData.places]);
 
@@ -518,7 +524,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
         const arch = archiveData.archives.find((a) => a.id === p.archive_id);
         const uezd = p.uezd_ru ? `${p.uezd_ru} уезд` : "";
         return {
-          settlement: { ru: p.settlement_ru, en: p.settlement_en || p.settlement_ru, ka: p.settlement_en || p.settlement_ru },
+          settlement: { ru: p.settlement_ru, en: p.settlement_en || p.settlement_ru, ka: (p.archive_id !== "NAA" && p.geo_name_ka) || p.settlement_en || p.settlement_ru },
           church: { ru: p.church_ru, en: p.church_ru, ka: p.church_ru },
           region: { ru: p.region_ru, en: p.region_ru, ka: p.region_ru },
           uezd: { ru: uezd, en: uezd, ka: uezd },
@@ -1365,6 +1371,18 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
     pulseRafRef.current = requestAnimationFrame(step);
   }
 
+  // Open the place named in the URL (link from the catalogue) once its marker exists.
+  const focusedRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!focusPlace || focusedRef.current === focusPlace || !styleReady || !data) return;
+    const f = data.features.find((x) => x.properties.placeKey === focusPlace) as Feature | undefined;
+    if (!f) return;
+    focusedRef.current = focusPlace;
+    mapRef.current?.jumpTo({ center: f.geometry.coordinates as [number, number], zoom: 10 });
+    selectFeature(f);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusPlace, data, styleReady]);
+
   function selectFeature(f: Feature) {
     // Capture keyboard/UI trigger to restore focus on close.
     try {
@@ -1947,6 +1965,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
             onMultiOnly={setMultiOnly}
             onFit={fitToArchives}
             places={archiveData.places}
+            recordStats={recordStats}
             links={archiveData.links}
             nagStats={stats ? { total: stats.total, withCoords: Math.max(0, stats.total - stats.withoutCoords + addedKeys.size), withoutCoords: Math.max(0, stats.withoutCoords - addedKeys.size) } : null}
             shownCount={data?.features.length ?? 0}
@@ -2274,6 +2293,15 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
               const otherF = link ? (nagData?.features.find((f) => f.id === link.other_feature_id) as Feature | undefined) : undefined;
               return (
                 <div className="mt-3">
+                  {isRecordsArchive(selArchive) ? (
+                    <ArchiveRecordsSection
+                      place={selPlace}
+                      archive={selArchive}
+                      lang={lang}
+                      yearFrom={yearFrom.length === 4 ? Number(yearFrom) : null}
+                      yearTo={yearTo.length === 4 ? Number(yearTo) : null}
+                    />
+                  ) : (
                   <ArchiveCardSection
                     place={selPlace}
                     archive={selArchive}
@@ -2281,6 +2309,7 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
                     otherArchive={other}
                     otherYears={otherF?.properties?.yearsRaw?.ru ?? link?.other_snapshot?.years}
                   />
+                  )}
                 </div>
               );
             })()}
@@ -2760,24 +2789,25 @@ export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesCh
           The whole column is bottom-anchored, so when the legend collapses
           the buttons slide down and the distance between them and the legend
           stays constant. */}
-      <div className="pointer-events-none absolute bottom-12 right-3 z-10 hidden w-[min(92vw,260px)] flex-col items-stretch gap-2 sm:flex">
+      <div className="pointer-events-none absolute bottom-12 right-3 top-[calc(var(--map-overlay-gap-top)+7.25rem)] z-10 hidden w-[min(92vw,260px)] flex-col items-stretch justify-end gap-2 sm:flex">
         <button
           onClick={() => setHowToOpen(true)}
-          className="pointer-events-auto inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/40 bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-xl ring-1 ring-primary/30 transition-transform hover:-translate-y-0.5"
+          className="pointer-events-auto inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-primary/40 bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-xl ring-1 ring-primary/30 transition-transform hover:-translate-y-0.5"
         >
           <BookOpen className="h-4 w-4" />
           {T.howToButton}
         </button>
         <button
           onClick={() => setDocsOpen(true)}
-          className="pointer-events-auto inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-card/95 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-lg backdrop-blur transition-colors hover:bg-accent"
+          className="pointer-events-auto inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-border bg-card/95 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-lg backdrop-blur transition-colors hover:bg-accent"
         >
           <HelpCircle className="h-4 w-4" />
           {T.docsButton}
         </button>
 
-        {/* Desktop: full legend + stats panel — collapsible. */}
-        <div className="pointer-events-auto rounded-2xl border border-border bg-card/98 p-3 shadow-2xl backdrop-blur">
+        {/* Desktop: full legend + stats panel — collapsible. The column stops
+            below the zoom buttons; a tall legend scrolls instead of covering them. */}
+        <div className="pointer-events-auto min-h-0 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card/98 p-3 shadow-2xl backdrop-blur">
 
         <div className="mb-2 flex items-center justify-between gap-2">
           <button

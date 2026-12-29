@@ -1,8 +1,11 @@
-import { Archive, Maximize2 } from "lucide-react";
+import { Archive, ListTree, Maximize2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { tR } from "@/lib/i18n-records";
+import type { RecordStats } from "@/lib/archiveRecords";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { Lang } from "@/lib/i18n";
 import { tA } from "@/lib/i18n-archives";
-import { archiveName, parseIntervals, HOME_ARCHIVE, type ArchiveInfo, type ArchiveLink, type ArchivePlace } from "@/lib/archives";
+import { archiveName, parseIntervals, isRecordsArchive, HOME_ARCHIVE, type ArchiveInfo, type ArchiveLink, type ArchivePlace } from "@/lib/archives";
 
 export type CoordFilter = "all" | "verified" | "auto" | "review";
 
@@ -31,6 +34,8 @@ interface Props {
   onMultiOnly: (v: boolean) => void;
   onFit: () => void;
   places: ArchivePlace[];
+  /** Register and case counts of register-level archives. */
+  recordStats?: RecordStats[];
   links: ArchiveLink[];
   nagStats: { total: number; withCoords: number; withoutCoords: number } | null;
   shownCount: number;
@@ -38,6 +43,8 @@ interface Props {
 
 export function ArchiveFilterPanel(p: Props) {
   const A = tA(p.lang);
+  const R = tR(p.lang);
+  const hasRecords = (p.recordStats?.length ?? 0) > 0;
   const list = p.archives.filter((a) => p.available.includes(a.id));
   if (list.length < 2) return null;
   const allOn = list.every((a) => p.enabled.has(a.id));
@@ -80,6 +87,13 @@ export function ArchiveFilterPanel(p: Props) {
             <DiamondIcon dashed className="h-3.5 w-3.5 shrink-0" /> {A.provisionalHint}
           </p>
         </fieldset>
+
+        {hasRecords && (
+          <Link to="/catalog" search={{ lang: p.lang }}
+            className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-border bg-background px-2 py-1.5 text-xs font-medium hover:bg-accent">
+            <ListTree className="h-3.5 w-3.5" /> {R.catalog}
+          </Link>
+        )}
 
         <div className="mt-3 border-t border-border pt-2.5">
           <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{A.yearFilter}</div>
@@ -124,6 +138,13 @@ export function ArchiveFilterPanel(p: Props) {
             const rows: Array<[string, number | undefined]> = [];
             if (a.id === HOME_ARCHIVE) {
               if (p.nagStats) rows.push([A.stats.registers, p.nagStats.total], [A.stats.geolocated, p.nagStats.withCoords], [A.stats.unlocated, p.nagStats.withoutCoords]);
+            } else if (isRecordsArchive(a)) {
+              const pl = p.places.filter((x) => x.archive_id === a.id);
+              const st = p.recordStats?.find((x) => x.archive_id === a.id);
+              rows.push(
+                [A.stats.places, pl.length], [A.stats.geolocated, pl.filter((x) => x.lat != null && x.lon != null).length],
+                [A.stats.registers, st?.records], [A.stats.cases, st?.cases],
+              );
             } else {
               const pl = p.places.filter((x) => x.archive_id === a.id);
               const geo = pl.filter((x) => x.lat != null && x.lon != null).length;
@@ -150,6 +171,7 @@ export function ArchiveFilterPanel(p: Props) {
             <dt className="text-muted-foreground">{A.stats.matches}</dt><dd className="tabular-nums">{verified}</dd>
           </dl>
           <p className="mt-1.5 text-[10px] leading-snug text-muted-foreground">{A.method}</p>
+          {hasRecords && <p className="mt-1 text-[10px] leading-snug text-muted-foreground">{R.casesNote}</p>}
         </div>
       </PopoverContent>
     </Popover>

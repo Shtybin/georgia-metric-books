@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { readAllRows } from "@/lib/paginatedRows";
 import { bucketOf } from "@/lib/userCoords";
 import type { Lang } from "@/lib/i18n";
+import { categorizeParish } from "@/lib/confessionRules";
 
 export type ArchiveId = string;
 export const HOME_ARCHIVE: ArchiveId = "NAG";
@@ -247,6 +248,10 @@ export function parseCaseQuery(raw: string): CaseQuery | null {
 
 /** Place keys whose registers match an archival reference query. */
 export async function searchPlacesByCase(q: CaseQuery): Promise<string[]> {
+  const [a, b] = await Promise.all([searchIndexPlacesByCase(q), searchRecordPlacesByCase(q).catch(() => [])]);
+  return [...new Set([...a, ...b])];
+}
+async function searchIndexPlacesByCase(q: CaseQuery): Promise<string[]> {
   if (q.caseNo && q.opis) {
     const { data } = await supabase.from("archive_cases").select("place_key")
       .eq("fond", q.fond).eq("opis", q.opis).eq("case_no", q.caseNo).limit(1000);
@@ -258,6 +263,17 @@ export async function searchPlacesByCase(q: CaseQuery): Promise<string[]> {
     return b.order("id").range(from, to);
   });
   return [...new Set(rows.map((r) => r.place_key))];
+}
+
+/** Places of register-level archives whose records carry this reference. */
+export async function searchRecordPlacesByCase(q: CaseQuery): Promise<string[]> {
+  const rows = await readAllRows<{ place_key: string | null }>((from, to) => {
+    let b = supabase.from("archive_records").select("place_key").eq("fond", q.fond).not("place_key", "is", null);
+    if (q.opis) b = b.eq("opis", q.opis);
+    if (q.caseNo) b = b.eq("case_no", q.caseNo);
+    return b.order("id").range(from, to) as any;
+  });
+  return [...new Set(rows.map((r) => r.place_key).filter((k): k is string => !!k))];
 }
 
 // ---------------------------------------------------------------------------
@@ -295,8 +311,26 @@ const REGION_LABELS: Record<string, { ru: string; en: string; ka: string }> = {
 };
 
 export const NAA_FEATURE_ID_BASE = 5_300_000;
+export const RECORD_FEATURE_ID_BASE = 6_000_000;
 export function placeFeatureId(p: Pick<ArchivePlace, "place_id">): number {
-  return NAA_FEATURE_ID_BASE + (parseInt(p.place_id.replace(/\D/g, ""), 10) || 0);
+  if (/^NAA\d+$/.test(p.place_id)) return NAA_FEATURE_ID_BASE + (parseInt(p.place_id.replace(/\D/g, ""), 10) || 0);
+  // Other archives use opaque ids ("CP-df96588e8d89"): a stable hash keeps marker ids unique.
+  let h = 2166136261;
+  for (let i = 0; i < p.place_id.length; i++) { h ^= p.place_id.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return RECORD_FEATURE_ID_BASE + ((h >>> 0) % 3_000_000);
+}
+
+/** True for archives whose data are register-level descriptions (archive_records), not an index of places. */
+export function isRecordsArchive(a: Pick<ArchiveInfo, "source_info"> | undefined): boolean {
+  return a?.source_info?.kind === "records";
+}
+
+/** Confession of an archive place: Armenian for the Armenian index, otherwise read from the church names only. */
+export function placeCategories(p: Pick<ArchivePlace, "archive_id" | "church_ru">): string[] {
+  if (p.archive_id === "NAA") return ["armenian_apostolic"];
+  if (!p.church_ru.trim()) return ["other"];
+  // Outside Georgia a church with no confession marker is a Russian Orthodox parish, not the Georgian Exarchate.
+  return [...new Set(categorizeParish({ church: p.church_ru }).map((c) => (c === "orthodox_georgian" ? "orthodox_russian" : c)))];
 }
 
 /** Map feature in the same shape the Georgian layer uses, plus archive fields. */
@@ -315,7 +349,8 @@ export function placeToFeature(p: ArchivePlace, extraAliases: string[] = []): Ge
       archive: p.archive_id,
       placeKey: p.id,
       place: p,
-      settlement: { ru: p.settlement_ru, en: p.settlement_en || p.settlement_ru, ka: p.settlement_en || p.settlement_ru },
+      // For the Armenian index geo_name_ka is the modern GeoNames place; elsewhere it is the Georgian spelling of the name itself.
+      settlement: { ru: p.settlement_ru, en: p.settlement_en || p.settlement_ru, ka: (p.archive_id !== "NAA" && p.geo_name_ka) || p.settlement_en || p.settlement_ru },
       church: { ru: p.church_ru, en: p.church_ru, ka: p.church_ru },
       region,
       uezd: { ru: uezdRu, en: uezdRu, ka: uezdRu },
@@ -327,7 +362,7 @@ export function placeToFeature(p: ArchivePlace, extraAliases: string[] = []): Ge
       coverage: ivs.length ? coverageOf(ivs) : 1,
       missingCount: 0,
       bucket: ivs.length ? bucketOf(ivs[0]![0]) : "undated",
-      categories: ["armenian_apostolic"],
+      categories: placeCategories(p),
       provisional: cls !== "verified",
       coordClass: cls,
       searchNames: searchNames(p, extraAliases),

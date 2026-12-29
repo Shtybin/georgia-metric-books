@@ -10,6 +10,7 @@ import {
   type ArchiveInfo, type ArchiveLink, type ArchivePlace,
 } from "@/lib/archives";
 import { tA } from "@/lib/i18n-archives";
+import { ArchiveRecordsAdmin } from "./ArchiveRecordsAdmin";
 import { Check, X, Download, Upload, RotateCcw, ExternalLink } from "lucide-react";
 
 const SOURCE_COLS = [
@@ -72,7 +73,7 @@ export function ArchivesAdminPanel({ isAdmin }: { isAdmin: boolean }) {
   const [runs, setRuns] = useState<any[]>([]);
   const [issues, setIssues] = useState<any[]>([]);
   const [archiveId, setArchiveId] = useState("NAA");
-  const [section, setSection] = useState<"status" | "import" | "links" | "coords" | "issues">("status");
+  const [section, setSection] = useState<"status" | "import" | "links" | "coords" | "issues" | "records">("status");
   const [preview, setPreview] = useState<Preview | null>(null);
   const [busy, setBusy] = useState(false);
   const [linkFilter, setLinkFilter] = useState("suggested");
@@ -226,6 +227,7 @@ export function ArchivesAdminPanel({ isAdmin }: { isAdmin: boolean }) {
         {tabBtn("links", tr("Совпадения между архивами ({0})", [links.filter((l) => l.status === "suggested").length]))}
         {tabBtn("coords", tr("Координаты и названия"))}
         {tabBtn("issues", tr("Замечания ({0})", [issues.filter((i) => i.status === "open").length]))}
+        {tabBtn("records", tr("Кавказ: записи"))}
         <span className="ml-auto flex gap-1">
           <Button size="sm" variant="outline" onClick={exportCsv}><Download className="mr-1 h-3.5 w-3.5" />CSV</Button>
           <Button size="sm" variant="outline" onClick={exportGeo}><Download className="mr-1 h-3.5 w-3.5" />GeoJSON</Button>
@@ -391,6 +393,8 @@ export function ArchivesAdminPanel({ isAdmin }: { isAdmin: boolean }) {
           <p className="text-xs text-muted-foreground">{tr("Показаны первые 80 записей; уточните поиск.")}</p>
         </div>
       )}
+
+      {section === "records" && <ArchiveRecordsAdmin isAdmin={isAdmin} archives={archives} places={places} onChanged={() => { void load(); }} />}
 
       {section === "issues" && (
         <div className="overflow-hidden rounded-lg border border-border">

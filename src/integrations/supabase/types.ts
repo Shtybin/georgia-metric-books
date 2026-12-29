@@ -500,6 +500,43 @@ export type Database = {
           },
         ]
       }
+      archive_leads: {
+        Row: {
+          archive_ref: string
+          collection: string
+          created_at: string
+          description: string
+          id: number
+          package: string
+          reason: string
+          source_url: string
+          years: string
+        }
+        ComputedFields: never
+        Insert: {
+          archive_ref?: string
+          collection?: string
+          created_at?: string
+          description?: string
+          id?: never
+          package?: string
+          reason?: string
+          source_url?: string
+          years?: string
+        }
+        Update: {
+          archive_ref?: string
+          collection?: string
+          created_at?: string
+          description?: string
+          id?: never
+          package?: string
+          reason?: string
+          source_url?: string
+          years?: string
+        }
+        Relationships: []
+      }
       archive_place_links: {
         Row: {
           created_at: string
@@ -695,6 +732,139 @@ export type Database = {
             columns: ["archive_id"]
             isOneToOne: false
             referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archive_records: {
+        Row: {
+          additional_url: string
+          aliases: string
+          approved: boolean
+          archive_id: string
+          archive_ref: string
+          area_ru: string
+          case_no: string
+          catalog_dates: string
+          church_ru: string
+          collection: string
+          created_at: string
+          dataset_version: string
+          document_type: string
+          end_year: number | null
+          events: string
+          folios: string
+          fond: string
+          id: string
+          level: string
+          notes: string
+          opis: string
+          package: string
+          place_key: string | null
+          review: string
+          scope: string
+          search_text: string
+          settlement_ru: string
+          source: NonNullable<Json>
+          source_type: string
+          source_url: string
+          start_year: number | null
+          units: number | null
+          updated_at: string
+          year_set: number[]
+          year_status: string
+          years: string
+        }
+        ComputedFields: never
+        Insert: {
+          additional_url?: string
+          aliases?: string
+          approved?: boolean
+          archive_id: string
+          archive_ref?: string
+          area_ru?: string
+          case_no?: string
+          catalog_dates?: string
+          church_ru?: string
+          collection?: string
+          created_at?: string
+          dataset_version?: string
+          document_type?: string
+          end_year?: number | null
+          events?: string
+          folios?: string
+          fond?: string
+          id: string
+          level?: string
+          notes?: string
+          opis?: string
+          package?: string
+          place_key?: string | null
+          review?: string
+          scope?: string
+          search_text?: string
+          settlement_ru?: string
+          source?: NonNullable<Json>
+          source_type?: string
+          source_url?: string
+          start_year?: number | null
+          units?: number | null
+          updated_at?: string
+          year_set?: number[]
+          year_status?: string
+          years?: string
+        }
+        Update: {
+          additional_url?: string
+          aliases?: string
+          approved?: boolean
+          archive_id?: string
+          archive_ref?: string
+          area_ru?: string
+          case_no?: string
+          catalog_dates?: string
+          church_ru?: string
+          collection?: string
+          created_at?: string
+          dataset_version?: string
+          document_type?: string
+          end_year?: number | null
+          events?: string
+          folios?: string
+          fond?: string
+          id?: string
+          level?: string
+          notes?: string
+          opis?: string
+          package?: string
+          place_key?: string | null
+          review?: string
+          scope?: string
+          search_text?: string
+          settlement_ru?: string
+          source?: NonNullable<Json>
+          source_type?: string
+          source_url?: string
+          start_year?: number | null
+          units?: number | null
+          updated_at?: string
+          year_set?: number[]
+          year_status?: string
+          years?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archive_records_archive_id_fkey"
+            columns: ["archive_id"]
+            isOneToOne: false
+            referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "archive_records_place_key_fkey"
+            columns: ["place_key"]
+            isOneToOne: false
+            referencedRelation: "archive_places"
             referencedColumns: ["id"]
           },
         ]
@@ -1472,6 +1642,14 @@ export type Database = {
     }
     Functions: {
       accept_invitation: { Args: { _token: string }; Returns: Json }
+      archive_record_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          archive_id: string
+          cases: number
+          records: number
+        }[]
+      }
       has_min_role: {
         Args: {
           _min_role: Database["public"]["Enums"]["app_role"]

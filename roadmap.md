@@ -24,3 +24,12 @@
 - [x] Names with numerals and merged church lists now get Armenian forms; NAA references and notes shown in the reader's language.
 - [x] Admin panel, sign-in and invitation pages in RU/EN/KA/HY with a language switch (data being moderated stays as stored).
 - [ ] Later: region SEO pages and Tbilisi map still cover Georgia only; error messages coming from the server stay Russian.
+
+# North Caucasus package (Caucasus-map-kit-v2)
+- [ ] Load 4,855 register descriptions + 9 St Petersburg rows, 329 places, leads and geocoding candidates; publish for all visitors (owner's choice).
+- [ ] Map: new archives as markers with a register card (community, archive, reference, years, events, notes, source).
+- [ ] Catalogue page with search by name, alias, reference, archive, event, year, description level.
+- [ ] Admin: package switch, repeatable import with preview, leads and rows for manual check.
+- [ ] Names of new places in EN/KA/HY.
+- [ ] Desktop: period legend must not cover the zoom buttons.
+- [ ] Remember: owner chose to show the North Caucasus archives to everyone at once.
