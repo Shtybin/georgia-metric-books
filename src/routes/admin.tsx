@@ -13,6 +13,7 @@ import { ExternalSourcesPanel } from "@/components/admin/ExternalSourcesPanel";
 import { TbilisiCoordEditorPanel } from "@/components/admin/TbilisiCoordEditorPanel";
 import { UsersAdminPanel } from "@/components/admin/UsersAdminPanel";
 import { ConfessionAuditPanel } from "@/components/admin/ConfessionAuditPanel";
+import { ArchivesAdminPanel } from "@/components/admin/ArchivesAdminPanel";
 import { Check, X, LogOut, ExternalLink, MessageSquare, Trash2, History, Activity, ChevronDown, ChevronRight, RefreshCw, Map as MapIcon, FileEdit, Flag, ScrollText, Sparkles, BarChart3, BookOpen, MapPin, Users, Church, Bot } from "lucide-react";
 
 
@@ -50,10 +51,10 @@ function OsmAction({ lat, lon, zoom, title }: OsmActionProps) {
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin — Georgia Metric Books Atlas" },
-      { name: "description", content: "Moderation dashboard for the Georgia Metric Books Atlas: review user reports, coordinate suggestions, and content edits." },
-      { property: "og:title", content: "Admin — Georgia Metric Books Atlas" },
-      { property: "og:description", content: "Moderation dashboard for the Georgia Metric Books Atlas." },
+      { title: "Admin — Caucasus Parish Registers Atlas" },
+      { name: "description", content: "Moderation dashboard for the Caucasus Parish Registers Atlas: review user reports, coordinate suggestions, and content edits." },
+      { property: "og:title", content: "Admin — Caucasus Parish Registers Atlas" },
+      { property: "og:description", content: "Moderation dashboard for the Caucasus Parish Registers Atlas." },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -120,7 +121,7 @@ function AdminPage() {
   const [email, setEmail] = useState<string | null>(null);
   const [diagnostics, setDiagnostics] = useState<Diagnostics | null>(null);
   const [diagOpen, setDiagOpen] = useState(false);
-  const [tab, setTab] = useState<"coords" | "ai_orchestration" | "reports" | "cards" | "uezd" | "log" | "quality" | "sources" | "tbilisi_edit" | "users" | "confessions">("coords");
+  const [tab, setTab] = useState<"coords" | "ai_orchestration" | "reports" | "cards" | "uezd" | "log" | "quality" | "sources" | "tbilisi_edit" | "users" | "confessions" | "archives">("coords");
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
 
   const [filter, setFilter] = useState<"pending" | "approved" | "rejected" | "all">("pending");
@@ -386,7 +387,7 @@ function AdminPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
           <div>
             <h1 className="font-serif text-lg font-semibold">
-              {tab === "coords" ? "Модерация координат" : tab === "ai_orchestration" ? "AI-оркестрация" : tab === "reports" ? "Сообщения от пользователей" : tab === "uezd" ? "Корректировки уездов" : tab === "log" ? "Журнал правок" : tab === "quality" ? "Качество данных" : tab === "sources" ? "Внешние источники (FamilySearch и др.)" : tab === "tbilisi_edit" ? "Точки церквей Тбилиси (старые карты)" : tab === "users" ? "Пользователи и доступ" : tab === "confessions" ? "Конфессии: аудит классификации" : "Карточки и точки на карте"}
+              {tab === "coords" ? "Модерация координат" : tab === "ai_orchestration" ? "AI-оркестрация" : tab === "reports" ? "Сообщения от пользователей" : tab === "uezd" ? "Корректировки уездов" : tab === "log" ? "Журнал правок" : tab === "quality" ? "Качество данных" : tab === "sources" ? "Внешние источники (FamilySearch и др.)" : tab === "tbilisi_edit" ? "Точки церквей Тбилиси (старые карты)" : tab === "users" ? "Пользователи и доступ" : tab === "confessions" ? "Конфессии: аудит классификации" : tab === "archives" ? "Архивы: публикация, импорт, сверка" : "Карточки и точки на карте"}
             </h1>
             <p className="text-xs text-muted-foreground">{email} · <span className="font-medium">{myRole}</span></p>
           </div>
@@ -401,7 +402,7 @@ function AdminPage() {
         </div>
         <div className="mx-auto max-w-6xl px-4 pb-3">{diagPanel}</div>
         <div className="mx-auto flex max-w-6xl gap-1 border-b border-border/60 px-4 text-xs">
-          {(["coords", "ai_orchestration", "tbilisi_edit", "reports", "cards", "uezd", "log", "quality", "confessions", "sources", "users"] as const).filter((k) => k !== "users" || isAdmin).map((k) => (
+          {(["coords", "ai_orchestration", "tbilisi_edit", "reports", "cards", "uezd", "log", "quality", "confessions", "sources", "archives", "users"] as const).filter((k) => k !== "users" || isAdmin).map((k) => (
             <button
               key={k}
               onClick={() => setTab(k)}
@@ -412,7 +413,7 @@ function AdminPage() {
                   : "border-transparent text-muted-foreground hover:text-foreground")
               }
             >
-              {k === "coords" ? "Координаты" : k === "ai_orchestration" ? (
+              {k === "archives" ? "Архивы" : k === "coords" ? "Координаты" : k === "ai_orchestration" ? (
                 <span className="inline-flex items-center gap-1">
                   <Bot className="h-3.5 w-3.5" /> AI-оркестрация
                 </span>
@@ -457,7 +458,7 @@ function AdminPage() {
             </button>
           ))}
         </div>
-        {tab !== "cards" && tab !== "uezd" && tab !== "log" && tab !== "ai_orchestration" && tab !== "quality" && tab !== "sources" && tab !== "tbilisi_edit" && tab !== "users" && tab !== "confessions" && <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-1 px-4 py-2 text-xs">
+        {tab !== "cards" && tab !== "uezd" && tab !== "log" && tab !== "ai_orchestration" && tab !== "quality" && tab !== "sources" && tab !== "tbilisi_edit" && tab !== "users" && tab !== "confessions" && tab !== "archives" && <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-1 px-4 py-2 text-xs">
           {tab === "coords"
             ? (["pending", "approved", "rejected", "all"] as const).map((s) => (
                 <button
@@ -522,6 +523,8 @@ function AdminPage() {
         <TbilisiCoordEditorPanel />
       ) : tab === "confessions" ? (
         <ConfessionAuditPanel />
+      ) : tab === "archives" ? (
+        <ArchivesAdminPanel isAdmin={isAdmin} />
       ) : tab === "users" && isAdmin && currentUserId ? (
         <section className="mx-auto max-w-6xl px-4 py-4">
           <UsersAdminPanel currentUserId={currentUserId} />

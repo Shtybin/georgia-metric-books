@@ -39,6 +39,37 @@ import { DonateButton } from "@/components/DonateButton";
 import { Link } from "@tanstack/react-router";
 import { Landmark } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import {
+  useArchiveData, placeToFeature, parseArchivesParam, formatArchivesParam, parseIntervals, intersectsRange,
+  parseCaseQuery, searchPlacesByCase, archiveShort, HOME_ARCHIVE, type ArchivePlace,
+} from "@/lib/archives";
+import { tA } from "@/lib/i18n-archives";
+import { ArchiveCardSection } from "./ArchiveCardSection";
+import { ArchiveFilterPanel, type CoordFilter } from "./ArchiveFilterPanel";
+
+// Diamond marker images for non-home archives: one per chronological colour,
+// plus a dashed-outline variant for provisional (unverified) coordinates.
+function addDiamondImages(map: MLMap) {
+  const colors: Record<string, string> = { ...BUCKET_COLORS, undated: "#9ca3af" };
+  const S = 64;
+  for (const [bucket, color] of Object.entries(colors)) {
+    for (const dashed of [false, true]) {
+      const name = `dia-${bucket}${dashed ? "-p" : ""}`;
+      if (map.hasImage(name)) continue;
+      const c = document.createElement("canvas");
+      c.width = S; c.height = S;
+      const g = c.getContext("2d");
+      if (!g) continue;
+      g.beginPath();
+      g.moveTo(S / 2, 5); g.lineTo(S - 5, S / 2); g.lineTo(S / 2, S - 5); g.lineTo(5, S / 2); g.closePath();
+      g.fillStyle = color; g.globalAlpha = 0.72; g.fill();
+      g.globalAlpha = 1; g.lineWidth = 5; g.lineJoin = "round";
+      if (dashed) { g.setLineDash([10, 7]); g.lineCap = "butt"; g.strokeStyle = "#ffffff"; g.stroke(); }
+      else { g.lineWidth = 7; g.strokeStyle = "#1e293b"; g.stroke(); g.lineWidth = 4; g.strokeStyle = "#ffffff"; g.stroke(); }
+      map.addImage(name, g.getImageData(0, 0, S, S), { pixelRatio: 2 });
+    }
+  }
+}
 
 type Feature = GeoJSON.Feature<GeoJSON.Point, any>;
 type FC = GeoJSON.FeatureCollection<GeoJSON.Point, any>;
@@ -308,6 +339,9 @@ interface Props {
   lang: Lang;
   onLangChange: (l: Lang) => void;
   embed?: boolean;
+  /** Comma-separated archive ids from the URL (?archives=NAG,NAA). */
+  archivesParam?: string | undefined;
+  onArchivesChange?: (v: string | undefined) => void;
 }
 
 function useIsMobileSm() {
@@ -324,7 +358,7 @@ function useIsMobileSm() {
   return m;
 }
 
-export function MapView({ lang, onLangChange, embed }: Props) {
+export function MapView({ lang, onLangChange, embed, archivesParam, onArchivesChange }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const popupRef = useRef<Popup | null>(null);
@@ -394,10 +428,10 @@ export function MapView({ lang, onLangChange, embed }: Props) {
   // Auto-close the selected card when the user filters/toggles legends.
   const filterSigRef = useRef<string | null>(null);
   useEffect(() => {
-    const sig = [[...enabledBuckets].sort().join(","), [...enabledCategories].sort().join(","), legendOpen, categoryLegendOpen, mobileLegendOpen].join("|");
+    const sig = [[...enabledBuckets].sort().join(","), [...enabledCategories].sort().join(","), legendOpen, categoryLegendOpen, mobileLegendOpen, archivesParam ?? ""].join("|");
     if (filterSigRef.current !== null && filterSigRef.current !== sig) setSelected(null);
     filterSigRef.current = sig;
-  }, [enabledBuckets, enabledCategories, legendOpen, categoryLegendOpen, mobileLegendOpen]);
+  }, [enabledBuckets, enabledCategories, legendOpen, categoryLegendOpen, mobileLegendOpen, archivesParam]);
 
   // Auto-close the card on user zoom or significant user pan (>150px).
   useEffect(() => {
@@ -485,7 +519,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
   }, []);
 
   // Merge base GeoJSON with admin overrides + community-approved + user-pinned features.
-  const data: FC | null = useMemo(() => {
+  const nagData: FC | null = useMemo(() => {
     if (!baseData) return null;
     const effectiveOverrides = compareMode === "base" ? [] : overrides;
     const overriddenRaw = normalizeAliases(applyOverrides(baseData, effectiveOverrides));
@@ -521,6 +555,119 @@ export function MapView({ lang, onLangChange, embed }: Props) {
         ]);
     return { ...overridden, features: merged };
   }, [baseData, userCoords.records, approved, overrides, compareMode]);
+
+  // ---- Other archives -------------------------------------------------
+  const archiveData = useArchiveData();
+  const A = tA(lang);
+  const availableArchives = useMemo(() => {
+    const ids = new Set(archiveData.places.map((p) => p.archive_id));
+    return [HOME_ARCHIVE, ...archiveData.archives.map((a) => a.id).filter((id) => id !== HOME_ARCHIVE && ids.has(id))];
+  }, [archiveData]);
+  const enabledArchives = useMemo(
+    () => parseArchivesParam(archivesParam, availableArchives),
+    [archivesParam, availableArchives],
+  );
+  const setEnabledArchives = (next: Set<string>) => {
+    const n = next.size === 0 ? new Set(availableArchives) : next;
+    onArchivesChange?.(formatArchivesParam(n, availableArchives));
+  };
+  const [yearFrom, setYearFrom] = useState("");
+  const [yearTo, setYearTo] = useState("");
+  const [coordFilter, setCoordFilter] = useState<CoordFilter>("all");
+  const [multiOnly, setMultiOnly] = useState(false);
+  const archiveFeatures = useMemo(() => {
+    const extra = new Map<string, string[]>();
+    for (const a of archiveData.aliases) {
+      if (!a.place_key) continue;
+      const arr = extra.get(a.place_key) ?? [];
+      arr.push(a.alias, a.alias_latin);
+      extra.set(a.place_key, arr);
+    }
+    const out: Feature[] = [];
+    for (const p of archiveData.places) {
+      const f = placeToFeature(p, extra.get(p.id) ?? []);
+      if (f) out.push(f as Feature);
+    }
+    return out;
+  }, [archiveData]);
+  const verifiedLinks = useMemo(() => archiveData.links.filter((l) => l.status === "verified"), [archiveData.links]);
+  const placeByKey = useMemo(() => new Map(archiveData.places.map((p) => [p.id, p])), [archiveData.places]);
+
+  const data: FC | null = useMemo(() => {
+    if (!nagData) return null;
+    let feats: Feature[] = [];
+    if (enabledArchives.has(HOME_ARCHIVE)) feats.push(...(nagData.features as Feature[]));
+    feats.push(...archiveFeatures.filter((f) => enabledArchives.has(f.properties.archive)));
+    const yf = yearFrom.length === 4 ? Number(yearFrom) : null;
+    const yt = yearTo.length === 4 ? Number(yearTo) : null;
+    if (yf != null || yt != null) {
+      const from = yf ?? yt!;
+      const to = yt ?? yf!;
+      feats = feats.filter((f) => {
+        const p: any = f.properties;
+        let ivs = parseIntervals(p.yearsRaw?.ru || p.yearsRaw?.en);
+        // Home-archive rows without a parsable list fall back to their span;
+        // other archives never get years they do not document.
+        if (!ivs.length && !p.archive && p.startYear && p.endYear) ivs = [[p.startYear, p.endYear]];
+        return intersectsRange(ivs, Math.min(from, to), Math.max(from, to));
+      });
+    }
+    if (coordFilter !== "all") {
+      feats = feats.filter((f) => {
+        const p: any = f.properties;
+        if (!p.archive) return coordFilter === "verified";
+        const c = p.coordClass as string;
+        return coordFilter === "verified" ? c === "verified" : coordFilter === "auto" ? c === "auto" : c === "manual" || c === "review";
+      });
+    }
+    if (multiOnly) {
+      const keys = new Set(verifiedLinks.map((l) => l.place_key));
+      const ids = new Set(verifiedLinks.map((l) => l.other_feature_id));
+      feats = feats.filter((f) => (f.properties.archive ? keys.has(f.properties.placeKey) : ids.has(f.id as number)));
+    }
+    return { ...nagData, features: feats };
+  }, [nagData, archiveFeatures, enabledArchives, yearFrom, yearTo, coordFilter, multiOnly, verifiedLinks]);
+
+  // Unlocated places of the enabled non-home archives for the coordinates list.
+  const archiveUnlocated = useMemo<UnlocatedItem[]>(() => {
+    return archiveData.places
+      .filter((p) => enabledArchives.has(p.archive_id) && (p.lat == null || p.lon == null))
+      .map((p) => {
+        const arch = archiveData.archives.find((a) => a.id === p.archive_id);
+        const uezd = p.uezd_ru ? `${p.uezd_ru} уезд` : "";
+        return {
+          settlement: { ru: p.settlement_ru, en: p.settlement_en || p.settlement_ru, ka: p.settlement_en || p.settlement_ru },
+          church: { ru: p.church_ru, en: p.church_ru, ka: p.church_ru },
+          region: { ru: p.region_ru, en: p.region_ru, ka: p.region_ru },
+          uezd: { ru: uezd, en: uezd, ka: uezd },
+          years: p.years,
+          startYear: p.start_year,
+          endYear: p.end_year,
+          count: 1,
+          archiveBadge: arch ? archiveShort(arch, lang) : p.archive_id,
+          refs: p.archive_refs,
+          searchBlob: [p.aliases, p.geo_name, p.geo_name_hy, p.geo_name_ka, p.modern_hint, p.place_id, p.archive_refs].join(" "),
+        };
+      });
+  }, [archiveData, enabledArchives, lang]);
+
+  // Archival reference search ("53/4/325", "Ф. 53", "НАА 47 3").
+  const [caseHits, setCaseHits] = useState<ArchivePlace[] | null>(null);
+  useEffect(() => {
+    const q = parseCaseQuery(debouncedQuery);
+    if (!q || availableArchives.length < 2) { setCaseHits(null); return; }
+    let alive = true;
+    searchPlacesByCase(q)
+      .then((keys) => { if (alive) setCaseHits(keys.map((k) => placeByKey.get(k)).filter((x): x is ArchivePlace => !!x)); })
+      .catch(() => { if (alive) setCaseHits([]); });
+    return () => { alive = false; };
+  }, [debouncedQuery, placeByKey, availableArchives.length]);
+
+  // Drop the open card when filters remove its point from the map.
+  useEffect(() => {
+    if (selected && data && !data.features.some((f) => f.id === selected.id)) setSelected(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
 
   const dataRef = useRef<FC | null>(null);
   useEffect(() => { dataRef.current = data; }, [data]);
@@ -787,7 +934,10 @@ export function MapView({ lang, onLangChange, embed }: Props) {
         { name: "properties.historicalName.ru", weight: 1.0 },
         { name: "properties.historicalName.en", weight: 1.0 },
         { name: "properties.historicalName.ka", weight: 1.0 },
+        // Other archives: alternative, modern, Armenian/Georgian names and ids.
+        { name: "properties.searchNames", weight: 1.0 },
       ],
+      ignoreDiacritics: true,
       threshold: 0.35,
       minMatchCharLength: 1,
       ignoreLocation: true,
@@ -832,7 +982,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
       .search(q, { limit: RESULT_LIMIT * 2 })
       .map((r) => {
         const matches = (r.matches ?? []) as ReadonlyArray<MatchInfo>;
-        const aliasHit = pickBest(matches, "properties.aliases");
+        const aliasHit = pickBest(matches, "properties.aliases") ?? pickBest(matches, "properties.searchNames");
         const histHit  = pickBest(matches, "properties.historicalName");
         const settHit  = pickBest(matches, "properties.settlement");
         const churchHit = pickBest(matches, "properties.church");
@@ -1126,6 +1276,28 @@ export function MapView({ lang, onLangChange, embed }: Props) {
       },
     });
 
+    // Other archives: diamond markers in the same chronological colours.
+    addDiamondImages(map);
+    map.addLayer({
+      id: "points-naa",
+      type: "symbol",
+      source: "parishes",
+      filter: ["has", "archive"],
+      layout: {
+        "icon-image": ["concat", "dia-", ["get", "bucket"], ["case", ["==", ["get", "provisional"], true], "-p", ""]],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-size": [
+          "interpolate", ["linear"], ["zoom"],
+          4, ["/", ["max", 9, ["*", ["sqrt", ["get", "coverage"]], 2.6]], 32],
+          10, ["/", ["max", 12, ["*", ["sqrt", ["get", "coverage"]], 4.2]], 32],
+        ],
+      },
+      paint: {
+        "icon-opacity": ["case", ["boolean", ["feature-state", "dimmed"], false], 0.12, 0.95],
+      },
+    });
+
     // Top layer: only highlighted points (filtered by id list). Rendered above
     // the base "points" layer so the selected area visually stands out, even
     // when neighbours are densely packed.
@@ -1189,7 +1361,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
           [e.point.x - hitbox, e.point.y - hitbox],
           [e.point.x + hitbox, e.point.y + hitbox],
         ],
-        { layers: ["points-top", "points"] },
+        { layers: ["points-top", "points-naa", "points"] },
       );
       const orig = features[0] ? findOriginalFeature(features[0]) : findNearestFeature(e.point, hitbox);
       if (!orig) return;
@@ -1198,6 +1370,8 @@ export function MapView({ lang, onLangChange, embed }: Props) {
     });
     map.on("mouseenter", "points", () => { map.getCanvas().style.cursor = "pointer"; });
     map.on("mouseleave", "points", () => { map.getCanvas().style.cursor = ""; });
+    map.on("mouseenter", "points-naa", () => { map.getCanvas().style.cursor = "pointer"; });
+    map.on("mouseleave", "points-naa", () => { map.getCanvas().style.cursor = ""; });
   }, [data, styleReady]);
 
   // Push subsequent data updates (e.g. user-added coords) into the source.
@@ -1219,12 +1393,18 @@ export function MapView({ lang, onLangChange, embed }: Props) {
     const catExpr: any = enabledCats.length === CATEGORY_ORDER.length
       ? true
       : ["any", ...enabledCats.map((c) => ["in", c, ["get", "categories"]])];
+    // Undated places (other archives) are shown only while every period is on.
+    const bucketExpr: any = enabledBuckets.size === BUCKET_ORDER.length
+      ? true
+      : ["in", ["get", "bucket"], ["literal", [...enabledBuckets]]];
     const filter: any = ["all",
       ["!", ["has", "point_count"]],
-      ["in", ["get", "bucket"], ["literal", [...enabledBuckets]]],
+      ["!", ["has", "archive"]],
+      bucketExpr,
       catExpr,
     ];
     if (map.getLayer("points")) map.setFilter("points", filter);
+    if (map.getLayer("points-naa")) map.setFilter("points-naa", ["all", ["has", "archive"], bucketExpr, catExpr]);
   }, [enabledBuckets, enabledCategories, styleReady]);
 
   // Apply neighbor dimming + (for area) highlighted boost
@@ -1260,6 +1440,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
       : ["any", ...enabledCats.map((c) => ["in", c, ["get", "categories"]])];
     map.setFilter("points-top", [
       "all",
+      ["!", ["has", "archive"]],
       ["in", ["id"], ["literal", ids]],
       ["in", ["get", "bucket"], ["literal", [...enabledBuckets]]],
       catExpr,
@@ -1430,6 +1611,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
     setShowResults(false);
     setEnabledBuckets(new Set(BUCKET_ORDER));
     setEnabledCategories(new Set(CATEGORY_ORDER));
+    setYearFrom(""); setYearTo(""); setCoordFilter("all"); setMultiOnly(false);
     const map = mapRef.current;
     if (map) {
       map.easeTo({ center: [43.5, 42.0], zoom: 6.4, duration: 700 });
@@ -1504,7 +1686,43 @@ export function MapView({ lang, onLangChange, embed }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [regionFilter, uezdFilter, areaIndex]);
 
+  function fitToArchives() {
+    const map = mapRef.current;
+    if (!map || !data || data.features.length === 0) return;
+    let w = 180, s = 90, e = -180, n = -90;
+    for (const f of data.features) {
+      const [x, y] = f.geometry.coordinates as [number, number];
+      if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y;
+    }
+    map.fitBounds([[w, s], [e, n]], { padding: 60, duration: 700, maxZoom: 11 });
+  }
+  // Other records at (practically) the same point, plus verified matches in
+  // another archive — so overlapping markers are never silently hidden.
+  const coLocated = useMemo(() => {
+    if (!selected || !data) return [] as Array<{ f: Feature; linked: boolean }>;
+    const [lon, lat] = selected.geometry.coordinates as [number, number];
+    const p: any = selected.properties;
+    const linkedIds = new Set<number>();
+    const linkedKeys = new Set<string>();
+    for (const l of verifiedLinks) {
+      if (p.archive ? l.place_key === p.placeKey : l.other_feature_id === selected.id) {
+        linkedIds.add(l.other_feature_id); linkedKeys.add(l.place_key);
+      }
+    }
+    const out: Array<{ f: Feature; linked: boolean }> = [];
+    for (const f of data.features as Feature[]) {
+      if (f.id === selected.id) continue;
+      const fp: any = f.properties;
+      const linked = fp.archive ? linkedKeys.has(fp.placeKey) : linkedIds.has(f.id as number);
+      const [x, y] = f.geometry.coordinates as [number, number];
+      const near = Math.abs(x - lon) < 0.0006 && Math.abs(y - lat) < 0.0005;
+      if (linked || near) out.push({ f, linked });
+    }
+    return out.slice(0, 12);
+  }, [selected, data, verifiedLinks]);
   const sel = selected?.properties;
+  const selPlace: ArchivePlace | null = sel?.archive ? (sel.place as ArchivePlace) : null;
+  const selArchive = selPlace ? archiveData.archives.find((a) => a.id === selPlace.archive_id) : undefined;
   const nearbyCount = Math.max(0, neighborIds.size - 1);
   const mapLoading = !styleReady || !data;
 
@@ -1644,6 +1862,30 @@ export function MapView({ lang, onLangChange, embed }: Props) {
                 role="listbox"
                 className="absolute z-30 mt-20 max-h-[min(42dvh,360px)] w-full overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover text-popover-foreground shadow-2xl animate-fade-in sm:mt-2 sm:max-h-[70vh]"
               >
+                {caseHits && (
+                  <div className="border-b border-border" data-testid="case-search-results">
+                    <div className="bg-muted/40 px-3 py-1.5 text-[11px] font-semibold text-muted-foreground">{A.caseSearch(caseHits.length)}</div>
+                    {caseHits.slice(0, 40).map((pl) => {
+                      const feat = data?.features.find((f) => f.properties.placeKey === pl.id) as Feature | undefined;
+                      return (
+                        <button
+                          key={pl.id}
+                          type="button"
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => {
+                            setShowResults(false);
+                            if (feat) selectFeature(feat);
+                            else setUnlocatedOpen(true);
+                          }}
+                          className="flex w-full items-baseline gap-2 px-3 py-1.5 text-left text-sm hover:bg-accent"
+                        >
+                          <span className="min-w-0 flex-1 truncate">{lang === "ru" ? pl.settlement_ru : pl.settlement_en || pl.settlement_ru}</span>
+                          <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{feat ? pl.years.slice(0, 22) : A.noCoordsSuffix}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
                 {(areaMatches.uezds.length > 0 || areaMatches.regions.length > 0) && (
                   <div className="border-b border-border bg-muted/40">
                     {areaMatches.uezds.map((u) => (
@@ -1693,6 +1935,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
                   </div>
                 )}
                 {searchResults.length === 0 && areaMatches.uezds.length === 0 && areaMatches.regions.length === 0 ? (
+                  caseHits ? null :
                   <div className="p-3 text-sm text-muted-foreground">
                     {query !== debouncedQuery ? "…" : T.notFoundTitle}
                   </div>
@@ -1797,20 +2040,44 @@ export function MapView({ lang, onLangChange, embed }: Props) {
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
+          <ArchiveFilterPanel
+            lang={lang}
+            archives={archiveData.archives}
+            available={availableArchives}
+            enabled={enabledArchives}
+            onToggle={(id) => {
+              const n = new Set(enabledArchives);
+              if (n.has(id)) n.delete(id); else n.add(id);
+              setEnabledArchives(n);
+            }}
+            onAll={() => setEnabledArchives(new Set(availableArchives))}
+            yearFrom={yearFrom}
+            yearTo={yearTo}
+            onYears={(a, b) => { setYearFrom(a); setYearTo(b); }}
+            coordFilter={coordFilter}
+            onCoordFilter={(v) => { if (v === "none") { setCoordFilter("all"); setUnlocatedOpen(true); } else setCoordFilter(v); }}
+            multiOnly={multiOnly}
+            onMultiOnly={setMultiOnly}
+            onFit={fitToArchives}
+            places={archiveData.places}
+            links={archiveData.links}
+            nagStats={stats ? { total: stats.total, withCoords: Math.max(0, stats.total - stats.withoutCoords + addedKeys.size), withoutCoords: Math.max(0, stats.withoutCoords - addedKeys.size) } : null}
+            shownCount={data?.features.length ?? 0}
+          />
           <button
             onClick={() => setUnlocatedOpen(true)}
             title={T.unlocatedButton}
             className="flex h-8 items-center gap-1.5 rounded-lg border border-border bg-card/95 px-2.5 text-xs font-medium text-foreground shadow-lg backdrop-blur transition-colors hover:bg-accent"
           >
             <ListX className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden lg:inline">{T.unlocatedButton}</span>
-            <span className="lg:hidden">{T.unlocatedButtonShort}</span>
+            <span className="hidden whitespace-nowrap xl:inline">{T.unlocatedButton}</span>
+            <span className="whitespace-nowrap xl:hidden">{T.unlocatedButtonShort}</span>
             {(() => {
               const base = stats?.unlocatedGroups ?? stats?.withoutCoords;
               if (!base) return null;
-              const remaining = Math.max(0, base - addedKeys.size);
+              const remaining = Math.max(0, base - addedKeys.size) + archiveUnlocated.length;
               return (
-                <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] tabular-nums text-muted-foreground">
+                <span className="hidden rounded-full bg-muted px-1.5 py-0.5 text-[10px] tabular-nums text-muted-foreground min-[430px]:inline">
                   {remaining.toLocaleString()}
                 </span>
               );
@@ -1850,7 +2117,8 @@ export function MapView({ lang, onLangChange, embed }: Props) {
         totalCount={Math.max(
           0,
           (stats?.unlocatedGroups ?? stats?.withoutCoords ?? 0) - addedKeys.size,
-        )}
+        ) + archiveUnlocated.length}
+        extraItems={archiveUnlocated}
         onAddCoords={handleAddCoords}
       />
 
@@ -2066,6 +2334,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
                 <dt className="text-muted-foreground">{T.uezd}</dt>
                 <dd>{sel.uezd[lang] || sel.uezd.en}</dd>
               </>)}
+              {!selPlace && (<>
               <dt className="text-muted-foreground">{T.years}</dt>
               <dd className="tabular-nums">
                 {sel.startYear}–{sel.endYear}
@@ -2073,6 +2342,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
                   ({sel.coverage} {T.coverage})
                 </span>
               </dd>
+              </>)}
               {(() => {
                 const cats: string[] = Array.isArray(selected?.properties?.categories)
                   ? selected!.properties!.categories
@@ -2099,6 +2369,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
                   </>
                 );
               })()}
+              {!selPlace && (<>
               <dt className="text-muted-foreground">{T.missing}</dt>
               <dd className="tabular-nums text-xs">
                 {sel.missingRaw[lang] || sel.missingRaw.en
@@ -2107,7 +2378,51 @@ export function MapView({ lang, onLangChange, embed }: Props) {
                     ? T.noGaps
                     : "—"}
               </dd>
+              </>)}
             </dl>
+
+            {selPlace && selArchive && (() => {
+              const link = verifiedLinks.find((l) => l.place_key === selPlace.id);
+              const other = link ? archiveData.archives.find((a) => a.id === link.other_archive_id) : undefined;
+              const otherF = link ? (nagData?.features.find((f) => f.id === link.other_feature_id) as Feature | undefined) : undefined;
+              return (
+                <div className="mt-3">
+                  <ArchiveCardSection
+                    place={selPlace}
+                    archive={selArchive}
+                    lang={lang}
+                    otherArchive={other}
+                    otherYears={otherF?.properties?.yearsRaw?.ru ?? link?.other_snapshot?.years}
+                  />
+                </div>
+              );
+            })()}
+
+            {coLocated.length > 0 && (
+              <section className="mt-3 rounded-md border border-border bg-muted/30 px-2.5 py-2" aria-label={A.alsoHere}>
+                <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{A.alsoHere}</div>
+                <ul className="space-y-1">
+                  {coLocated.map(({ f, linked }) => {
+                    const fp: any = f.properties;
+                    const arch = archiveData.archives.find((a) => a.id === (fp.archive ?? HOME_ARCHIVE));
+                    return (
+                      <li key={String(f.id)}>
+                        <button
+                          type="button"
+                          onClick={() => selectFeature(f)}
+                          className="flex w-full items-center gap-1.5 rounded px-1 py-0.5 text-left text-xs hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">{arch ? archiveShort(arch, lang) : ""}</span>
+                          <span className="min-w-0 flex-1 truncate">{fp.settlement?.[lang] || fp.settlement?.en}</span>
+                          <span className="shrink-0 tabular-nums text-muted-foreground">{fp.yearsRaw?.ru ? String(fp.yearsRaw.ru).slice(0, 24) : ""}</span>
+                          {linked && <span title={A.matchVerified} className="shrink-0 text-emerald-600">✓</span>}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
 
             {hasAliasBlock && (
               <section className="mt-3 rounded-md border border-amber-500/30 bg-amber-500/5 px-2.5 py-2" aria-label={lang === "ka" ? "ყოფილი სახელები" : lang === "en" ? "Former names" : "Бывшие названия"}>
@@ -2342,7 +2657,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
               </details>
             )}
 
-            <div className="mt-3">
+            <div className={cn("mt-3", selPlace && "hidden")}>
               <Button
                 size="sm"
                 variant="outline"
@@ -2354,7 +2669,7 @@ export function MapView({ lang, onLangChange, embed }: Props) {
               </Button>
             </div>
 
-            <ExternalSourcesList
+            {!selPlace && <ExternalSourcesList
               lang={lang}
               featureId={
                 typeof (sel as any).baseFeatureId === "number"
@@ -2372,9 +2687,9 @@ export function MapView({ lang, onLangChange, embed }: Props) {
               }
               uezdRu={(sel.uezd as { ru?: string; en?: string; ka?: string })?.ru ?? null}
               uezdEn={(sel.uezd as { ru?: string; en?: string; ka?: string })?.en ?? null}
-            />
+            />}
 
-            {baseData?.features && (
+            {baseData?.features && !selPlace && (
               <SimilarParishes
                 lang={lang}
                 selected={selected}

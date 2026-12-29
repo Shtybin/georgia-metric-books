@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "Sign in — Georgia Metric Books Atlas" },
-      { name: "description", content: "Administrator sign-in for the Georgia Metric Books Atlas. Restricted area for project moderators and editors." },
-      { property: "og:title", content: "Sign in — Georgia Metric Books Atlas" },
-      { property: "og:description", content: "Administrator sign-in for the Georgia Metric Books Atlas." },
+      { title: "Sign in — Caucasus Parish Registers Atlas" },
+      { name: "description", content: "Administrator sign-in for the Caucasus Parish Registers Atlas. Restricted area for project moderators and editors." },
+      { property: "og:title", content: "Sign in — Caucasus Parish Registers Atlas" },
+      { property: "og:description", content: "Administrator sign-in for the Caucasus Parish Registers Atlas." },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

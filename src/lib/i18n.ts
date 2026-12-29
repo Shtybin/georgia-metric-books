@@ -2,8 +2,8 @@ export type Lang = "ru" | "en" | "ka";
 
 export const STRINGS = {
   ru: {
-    title: "Метрические книги Грузии",
-    subtitle: "Архивный атлас 1819–1930",
+    title: "Метрические книги Кавказа",
+    subtitle: "Интерактивный атлас сохранности метрических книг в архивах Кавказа",
     search: "Поиск селения, церкви, уезда…",
     searchShort: "Поиск",
     legend: "С какого года ведутся книги",
@@ -21,7 +21,7 @@ export const STRINGS = {
     howToButton: "Как пользоваться",
     howToTitle: "Как пользоваться картой и проектом",
     howToBodyHtml:
-      '<p class="mb-2"><b>Что это.</b> Интерактивный атлас метрических книг Грузии 1819–1930. Каждая точка — один приход с информацией о начале и пропусках ведения книг.</p>' +
+      '<p class="mb-2"><b>Что это.</b> Интерактивный атлас сохранности метрических книг в архивах Кавказа. Каждая точка — один приход с информацией о начале и пропусках ведения книг.</p>' +
       '<p class="mb-2"><b>1. Поиск.</b> Введите название селения, церкви, уезда или региона (русский / English / ქართული, понимает часть слова). Под полем поиска — выпадающие фильтры по региону и уезду.</p>' +
       '<p class="mb-2"><b>2. Цветовая легенда (справа).</b> Цвет точки = год начала ведения книги. Кликните по периоду, чтобы оставить только его. <b>Shift+клик</b> — мульти-выбор (несколько периодов). Кнопка «Показать все / Сбросить выбор» сверху. Легенду можно свернуть стрелкой.</p>' +
       '<p class="mb-2"><b>3. Фильтр по конфессии (слева, над шкалой размеров).</b> Те же правила: клик — изолировать категорию (грузины, армяне, русские, военные, синагоги, католики, лютеране, другое); Shift+клик — мульти-выбор; кнопка очистки сверху; стрелка сворачивает.</p>' +
@@ -114,9 +114,9 @@ export const STRINGS = {
     floodError: "Достигнут лимит сообщений. Попробуйте позже.",
     landing: {
       eyebrow: "Архивный атлас · Archival Atlas · არქივის ატლასი",
-      h1: "Метрические книги Грузии",
-      years: "1819–1930",
-      lead: "Интерактивная карта приходских регистров: тысячи селений и церквей, цветовая категоризация по периоду начала книги, анализ соседних приходов в радиусе 10 км, мультиязычный поиск.",
+      h1: "Метрические книги Кавказа",
+      years: "",
+      lead: "Интерактивный атлас сохранности метрических книг в архивах Кавказа — Национальный архив Грузии и Национальный архив Армении. Карта приходских регистров: тысячи селений и церквей, цветовая категоризация по периоду начала книги, анализ соседних приходов в радиусе 10 км, мультиязычный поиск.",
       ctaRu: "Открыть карту",
       ctaEn: "Open in English",
       ctaKa: "რუკის გახსნა",
@@ -147,8 +147,8 @@ export const STRINGS = {
         { title: "Сброс вида и статистика", desc: "Кнопка возврата к исходному масштабу. Под полем поиска — счётчик найденных точек и общая статистика покрытия данными." },
         { title: "Встраивание на свой сайт", desc: "Карту можно встроить как iframe (адрес «…/embed») — со скрытыми вспомогательными кнопками, но полным поиском, легендой и карточками точек." },
       ],
-      metaTitle: "Метрические книги Грузии 1819–1930 · Архивный атлас",
-      metaDesc: "Интерактивная карта приходских метрических книг Грузии 1819–1930 года: поиск, периоды, анализ в радиусе 10 км.",
+      metaTitle: "Метрические книги Кавказа · Интерактивный атлас",
+      metaDesc: "Интерактивный атлас сохранности метрических книг в архивах Кавказа: Национальные архивы Грузии и Армении, поиск по селениям, годам и шифрам.",
     },
     historyTitle: "Историческое название и расхождения",
     historyFormer: "Бывш.",
@@ -170,8 +170,8 @@ export const STRINGS = {
     suggestMissingEmpty: "Заполните список пропущенных лет",
   },
   en: {
-    title: "Georgian Parish Registers",
-    subtitle: "Archival atlas 1819–1930",
+    title: "Caucasus Parish Registers",
+    subtitle: "An interactive atlas of surviving parish registers in the archives of the Caucasus",
     search: "Search settlement, church, district…",
     searchShort: "Search",
     legend: "Records start year",
@@ -282,9 +282,9 @@ export const STRINGS = {
     floodError: "Message limit reached. Please try again later.",
     landing: {
       eyebrow: "Архивный атлас · Archival Atlas · არქივის ატლასი",
-      h1: "Georgian Parish Registers",
-      years: "1819–1930",
-      lead: "An interactive map of parish registers: thousands of settlements and churches, colour categorisation by the book's start period, 10 km neighbourhood analysis, multilingual search.",
+      h1: "Caucasus Parish Registers",
+      years: "",
+      lead: "An interactive atlas of surviving parish registers in the archives of the Caucasus — the National Archives of Georgia and of Armenia. A map of parish registers: thousands of settlements and churches, colour categorisation by the book's start period, 10 km neighbourhood analysis, multilingual search.",
       ctaRu: "Открыть карту",
       ctaEn: "Open in English",
       ctaKa: "რუკის გახსნა",
@@ -315,8 +315,8 @@ export const STRINGS = {
         { title: "Reset view and statistics", desc: "A button restoring the initial zoom and centre. Under the search bar — a counter of matches and overall data-coverage stats." },
         { title: "Embed on your site", desc: "The map can be embedded as an iframe (the '…/embed' URL) — auxiliary buttons hidden, but search, legend and point cards stay fully working." },
       ],
-      metaTitle: "Georgian Parish Registers 1819–1930 · Archival Atlas",
-      metaDesc: "An interactive map of Georgian parish metric books, 1819–1930: search, periods, 10 km neighbourhood analysis.",
+      metaTitle: "Caucasus Parish Registers · Interactive Atlas",
+      metaDesc: "An interactive atlas of surviving parish registers in the archives of the Caucasus: National Archives of Georgia and Armenia, search by settlement, year and archival reference.",
     },
     historyTitle: "Historical name and discrepancies",
     historyFormer: "Formerly",
@@ -338,8 +338,8 @@ export const STRINGS = {
     suggestMissingEmpty: "Fill in the missing-years list",
   },
   ka: {
-    title: "საქართველოს მეტრიკული წიგნები",
-    subtitle: "არქივის ატლასი 1819–1930",
+    title: "კავკასიის მეტრიკული წიგნები",
+    subtitle: "კავკასიის არქივებში დაცული მეტრიკული წიგნების ინტერაქტიული ატლასი",
     search: "სოფლის, ეკლესიის, მაზრის ძიება…",
     searchShort: "ძიება",
     legend: "რომელი წლიდან იწარმოება წიგნები",
@@ -450,9 +450,9 @@ export const STRINGS = {
     floodError: "შეტყობინებების ლიმიტი ამოწურულია. სცადეთ მოგვიანებით.",
     landing: {
       eyebrow: "Архивный атлас · Archival Atlas · არქივის ატლასი",
-      h1: "საქართველოს მეტრიკული წიგნები",
-      years: "1819–1930",
-      lead: "სამრევლო რეგისტრების ინტერაქტიული რუკა: ათასობით სოფელი და ეკლესია, ფერებით კატეგორიზაცია წიგნის დაწყების პერიოდის მიხედვით, 10 კმ რადიუსში მეზობელი სამრევლოების ანალიზი, მრავალენოვანი ძიება.",
+      h1: "კავკასიის მეტრიკული წიგნები",
+      years: "",
+      lead: "კავკასიის არქივებში დაცული მეტრიკული წიგნების ინტერაქტიული ატლასი — საქართველოსა და სომხეთის ეროვნული არქივები. სამრევლო რეგისტრების რუკა: ათასობით სოფელი და ეკლესია, ფერებით კატეგორიზაცია წიგნის დაწყების პერიოდის მიხედვით, 10 კმ რადიუსში მეზობელი სამრევლოების ანალიზი, მრავალენოვანი ძიება.",
       ctaRu: "Открыть карту",
       ctaEn: "Open in English",
       ctaKa: "რუკის გახსნა",
@@ -483,8 +483,8 @@ export const STRINGS = {
         { title: "ხედის გადატვირთვა და სტატისტიკა", desc: "ღილაკი საწყის მასშტაბთან დაბრუნებისთვის. ძიების ველის ქვემოთ — ნაპოვნი წერტილების მთვლელი და მონაცემთა გაშუქების სტატისტიკა." },
         { title: "ჩაშენება საკუთარ საიტზე", desc: "რუკის ჩაშენება შესაძლებელია iframe-ით (მისამართი „…/embed“) — დამხმარე ღილაკები დამალულია, მაგრამ ძიება, ლეგენდა და ბარათები სრულად მუშაობს." },
       ],
-      metaTitle: "საქართველოს მეტრიკული წიგნები 1819–1930 · არქივის ატლასი",
-      metaDesc: "საქართველოს სამრევლო მეტრიკული წიგნების ინტერაქტიული რუკა, 1819–1930: ძიება, პერიოდები, 10 კმ რადიუსში ანალიზი.",
+      metaTitle: "კავკასიის მეტრიკული წიგნები · ინტერაქტიული ატლასი",
+      metaDesc: "კავკასიის არქივებში დაცული მეტრიკული წიგნების ინტერაქტიული ატლასი: საქართველოსა და სომხეთის ეროვნული არქივები, ძიება სოფლის, წლისა და შიფრის მიხედვით.",
     },
     historyTitle: "ისტორიული სახელი და შეუსაბამობები",
     historyFormer: "ყოფ.",

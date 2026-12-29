@@ -6,6 +6,7 @@ import { STRINGS, type Lang } from "@/lib/i18n";
 
 const searchSchema = z.object({
   lang: fallback(z.enum(["ru", "en", "ka"]), "ru").default("ru"),
+  archives: fallback(z.string(), "").optional(),
 });
 
 export const Route = createFileRoute("/map")({
@@ -44,13 +45,15 @@ export const Route = createFileRoute("/map")({
 });
 
 function MapPage() {
-  const { lang } = Route.useSearch();
+  const { lang, archives } = Route.useSearch();
   const navigate = useNavigate({ from: "/map" });
 
   return (
     <main className="h-dvh w-screen overflow-hidden bg-background">
       <MapView
         lang={lang as Lang}
+        archivesParam={archives || undefined}
+        onArchivesChange={(v) => navigate({ search: (p: any) => { const { archives: _a, ...rest } = p; return v ? { ...rest, archives: v } : rest; }, replace: true })}
         onLangChange={(l) => navigate({ search: (p: any) => ({ ...p, lang: l }) })}
       />
     </main>

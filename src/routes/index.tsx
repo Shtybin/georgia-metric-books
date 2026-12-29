@@ -6,6 +6,7 @@ import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { t, type Lang, STRINGS } from "@/lib/i18n";
 import { AuthorHero, CopyrightFooter, authorName } from "@/components/AuthorCredit";
 import { DonateButton } from "@/components/DonateButton";
+import { NAA_SOURCES, NAA_SOURCE_LINKS } from "@/lib/i18n-archives";
 
 const searchSchema = z.object({
   lang: fallback(z.enum(["ru", "en", "ka"]), "ru").default("ru"),
@@ -102,7 +103,7 @@ function Index() {
         </p>
         <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight sm:text-6xl">
           {L.h1}
-          <span className="block text-muted-foreground">{L.years}</span>
+          {L.years && <span className="block text-muted-foreground">{L.years}</span>}
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{L.lead}</p>
 
@@ -261,6 +262,18 @@ function Index() {
           </div>
         </section>
 
+        <section className="mt-12 rounded-2xl border border-border bg-card p-6">
+          <h2 className="font-serif text-lg font-semibold">{NAA_SOURCES[lang as Lang].title}</h2>
+          <p className="mt-1 text-xs text-muted-foreground">{NAA_SOURCES[lang as Lang].names}</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{NAA_SOURCES[lang as Lang].body}</p>
+          <ul className="mt-3 space-y-1 text-sm">
+            {NAA_SOURCE_LINKS.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noreferrer" className="text-primary underline-offset-2 hover:underline">{s.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <CopyrightFooter lang={lang as Lang} />
       </div>

@@ -18,9 +18,9 @@ export const Route = createFileRoute("/guide")({
   head: ({ match }) => {
     const lang = ((match.search as any)?.lang ?? "ru") as "ru" | "en" | "ka";
     const titles = {
-      ru: "Инструкция к карте — Метрические книги Грузии",
-      en: "Map guide — Metric Books of Georgia",
-      ka: "რუკის ინსტრუქცია — საქართველოს სამრევლო წიგნები",
+      ru: "Инструкция к карте — Метрические книги Кавказа",
+      en: "Map guide — Caucasus Parish Registers",
+      ka: "რუკის ინსტრუქცია — კავკასიის მეტრიკული წიგნები",
     } as const;
     const descs = {
       ru: "Путеводитель по интерактивной карте метрических книг Грузии 1819–1930: фильтры, поиск, работа с приходами.",

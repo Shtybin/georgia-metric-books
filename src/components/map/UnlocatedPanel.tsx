@@ -20,6 +20,12 @@ export type UnlocatedItem = {
   startYear: number | null;
   endYear: number | null;
   count: number;
+  /** Set for places from other archives (e.g. "НАА"). */
+  archiveBadge?: string;
+  /** Archival reference shown instead of a link. */
+  refs?: string;
+  /** Extra names the item can be found by. */
+  searchBlob?: string;
 };
 
 interface Props {
@@ -37,6 +43,8 @@ interface Props {
   totalCount?: number;
   /** User submits new coordinates for an item. */
   onAddCoords: (item: UnlocatedItem, lat: number, lon: number) => void;
+  /** Unlocated places of other archives, listed before the base list. */
+  extraItems?: UnlocatedItem[];
 }
 
 const MAX_VISIBLE = 250;
@@ -60,6 +68,7 @@ export function UnlocatedPanel({
   excludeKeys,
   totalCount,
   onAddCoords,
+  extraItems,
 }: Props) {
   const T = t(lang);
   const [items, setItems] = useState<UnlocatedItem[] | null>(null);
@@ -81,12 +90,12 @@ export function UnlocatedPanel({
 
   const visibleItems = useMemo(() => {
     if (!items) return [];
-    return items.filter(
+    return [...(extraItems ?? []), ...items].filter(
       (it) =>
         (it.settlement.ru || it.settlement.en).trim().length > 0 &&
         !excludeKeys.has(itemKey(it)),
     );
-  }, [items, excludeKeys]);
+  }, [items, excludeKeys, extraItems]);
 
   const uezds = useMemo(() => {
     const set = new Map<string, string>();
@@ -116,7 +125,9 @@ export function UnlocatedPanel({
           " " +
           pick(it.uezd, lang) +
           " " +
-          pick(it.region, lang);
+          pick(it.region, lang) +
+          " " +
+          (it.searchBlob || "");
         return blob.toLocaleLowerCase().includes(normalizedQuery);
       });
     }
@@ -240,6 +251,9 @@ export function UnlocatedPanel({
                           <div className="min-w-0 flex-1">
                             <div className="text-sm font-medium leading-snug">
                               {settlement || "—"}
+                              {it.archiveBadge && (
+                                <span className="ml-1.5 rounded bg-primary/10 px-1.5 py-0.5 align-middle text-[10px] font-semibold text-primary">{it.archiveBadge}</span>
+                              )}
                             </div>
                             {church && (
                               <div className="mt-0.5 text-xs italic text-muted-foreground">
@@ -250,6 +264,9 @@ export function UnlocatedPanel({
                               {region && <span>{region}</span>}
                               {it.years && <span>{it.years}</span>}
                             </div>
+                            {it.refs && (
+                              <div className="mt-0.5 break-words text-[11px] text-muted-foreground">{it.refs}</div>
+                            )}
                           </div>
                           <div className="flex shrink-0 items-center gap-1">
                             {featureId !== undefined && (

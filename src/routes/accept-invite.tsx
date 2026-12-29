@@ -7,7 +7,7 @@ import { acceptInvitationFn } from "@/lib/invitations.functions";
 export const Route = createFileRoute("/accept-invite")({
   head: () => ({
     meta: [
-      { title: "Принять приглашение — Georgia Metric Books Atlas" },
+      { title: "Принять приглашение — Caucasus Parish Registers Atlas" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

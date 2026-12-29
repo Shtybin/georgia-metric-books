@@ -93,7 +93,7 @@ export const Route = createFileRoute("/region/$slug")({
     if (!loaderData) {
       return {
         meta: [
-          { title: "Region not found — Georgia Metric Books" },
+          { title: "Region not found — Caucasus Parish Registers" },
           { name: "robots", content: "noindex" },
         ],
       };

@@ -187,6 +187,640 @@ export type Database = {
         }
         Relationships: []
       }
+      archive_aliases: {
+        Row: {
+          alias: string
+          alias_latin: string
+          archive_id: string
+          candidates: string
+          id: number
+          place_key: string | null
+          source_url: string
+          target_ru: string
+          uezd_ru: string
+        }
+        ComputedFields: never
+        Insert: {
+          alias: string
+          alias_latin?: string
+          archive_id: string
+          candidates?: string
+          id?: never
+          place_key?: string | null
+          source_url?: string
+          target_ru?: string
+          uezd_ru?: string
+        }
+        Update: {
+          alias?: string
+          alias_latin?: string
+          archive_id?: string
+          candidates?: string
+          id?: never
+          place_key?: string | null
+          source_url?: string
+          target_ru?: string
+          uezd_ru?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archive_aliases_archive_id_fkey"
+            columns: ["archive_id"]
+            isOneToOne: false
+            referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "archive_aliases_place_key_fkey"
+            columns: ["place_key"]
+            isOneToOne: false
+            referencedRelation: "archive_places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archive_candidates: {
+        Row: {
+          admin1: string
+          archive_id: string
+          class_code: string
+          geoname_id: string
+          id: number
+          lat: number | null
+          lon: number | null
+          name: string
+          place_key: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          selected: boolean
+          source_url: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin1?: string
+          archive_id: string
+          class_code?: string
+          geoname_id?: string
+          id?: never
+          lat?: number | null
+          lon?: number | null
+          name?: string
+          place_key: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          selected?: boolean
+          source_url?: string
+          status?: string
+        }
+        Update: {
+          admin1?: string
+          archive_id?: string
+          class_code?: string
+          geoname_id?: string
+          id?: never
+          lat?: number | null
+          lon?: number | null
+          name?: string
+          place_key?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          selected?: boolean
+          source_url?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archive_candidates_archive_id_fkey"
+            columns: ["archive_id"]
+            isOneToOne: false
+            referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "archive_candidates_place_key_fkey"
+            columns: ["place_key"]
+            isOneToOne: false
+            referencedRelation: "archive_places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archive_cases: {
+        Row: {
+          archive_id: string
+          case_id: string
+          case_no: string
+          film_candidates: string
+          fond: string
+          id: number
+          opis: string
+          place_key: string
+          record_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          archive_id: string
+          case_id?: string
+          case_no?: string
+          film_candidates?: string
+          fond?: string
+          id?: never
+          opis?: string
+          place_key: string
+          record_key: string
+        }
+        Update: {
+          archive_id?: string
+          case_id?: string
+          case_no?: string
+          film_candidates?: string
+          fond?: string
+          id?: never
+          opis?: string
+          place_key?: string
+          record_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archive_cases_archive_id_fkey"
+            columns: ["archive_id"]
+            isOneToOne: false
+            referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "archive_cases_place_key_fkey"
+            columns: ["place_key"]
+            isOneToOne: false
+            referencedRelation: "archive_places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archive_import_runs: {
+        Row: {
+          archive_id: string
+          created_at: string
+          created_by: string | null
+          file_name: string
+          id: string
+          summary: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          archive_id: string
+          created_at?: string
+          created_by?: string | null
+          file_name?: string
+          id?: string
+          summary?: NonNullable<Json>
+        }
+        Update: {
+          archive_id?: string
+          created_at?: string
+          created_by?: string | null
+          file_name?: string
+          id?: string
+          summary?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archive_import_runs_archive_id_fkey"
+            columns: ["archive_id"]
+            isOneToOne: false
+            referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archive_inventories: {
+        Row: {
+          archive_id: string
+          contents: string
+          fond: string
+          holding: string
+          id: number
+          inventory_dates: string
+          inventory_size: number | null
+          opis: string
+          rows_found: number | null
+          source_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          archive_id: string
+          contents?: string
+          fond?: string
+          holding?: string
+          id?: never
+          inventory_dates?: string
+          inventory_size?: number | null
+          opis?: string
+          rows_found?: number | null
+          source_url?: string
+        }
+        Update: {
+          archive_id?: string
+          contents?: string
+          fond?: string
+          holding?: string
+          id?: never
+          inventory_dates?: string
+          inventory_size?: number | null
+          opis?: string
+          rows_found?: number | null
+          source_url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archive_inventories_archive_id_fkey"
+            columns: ["archive_id"]
+            isOneToOne: false
+            referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archive_issues: {
+        Row: {
+          archive_id: string
+          comment: string
+          field: string
+          id: number
+          place_key: string | null
+          record_key: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          source_url: string
+          status: string
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          archive_id: string
+          comment?: string
+          field?: string
+          id?: never
+          place_key?: string | null
+          record_key?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source_url?: string
+          status?: string
+          value?: string
+        }
+        Update: {
+          archive_id?: string
+          comment?: string
+          field?: string
+          id?: never
+          place_key?: string | null
+          record_key?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source_url?: string
+          status?: string
+          value?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archive_issues_archive_id_fkey"
+            columns: ["archive_id"]
+            isOneToOne: false
+            referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "archive_issues_place_key_fkey"
+            columns: ["place_key"]
+            isOneToOne: false
+            referencedRelation: "archive_places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archive_place_links: {
+        Row: {
+          created_at: string
+          distance_km: number | null
+          id: string
+          note: string | null
+          other_archive_id: string
+          other_feature_id: number
+          other_snapshot: NonNullable<Json>
+          place_key: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          score: number | null
+          status: Database["public"]["Enums"]["archive_link_status"]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          distance_km?: number | null
+          id?: string
+          note?: string | null
+          other_archive_id: string
+          other_feature_id: number
+          other_snapshot?: NonNullable<Json>
+          place_key: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          score?: number | null
+          status?: Database["public"]["Enums"]["archive_link_status"]
+        }
+        Update: {
+          created_at?: string
+          distance_km?: number | null
+          id?: string
+          note?: string | null
+          other_archive_id?: string
+          other_feature_id?: number
+          other_snapshot?: NonNullable<Json>
+          place_key?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          score?: number | null
+          status?: Database["public"]["Enums"]["archive_link_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archive_place_links_other_archive_id_fkey"
+            columns: ["other_archive_id"]
+            isOneToOne: false
+            referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "archive_place_links_place_key_fkey"
+            columns: ["place_key"]
+            isOneToOne: false
+            referencedRelation: "archive_places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archive_places: {
+        Row: {
+          admin_note: string | null
+          aliases: string
+          archive_id: string
+          archive_refs: string
+          church_ru: string
+          coord_reviewed_at: string | null
+          coord_reviewed_by: string | null
+          coord_verified: boolean
+          country_code: string
+          coverage: number | null
+          created_at: string
+          end_year: number | null
+          geo_name: string
+          geo_name_hy: string
+          geo_name_ka: string
+          geo_status: string
+          geo_url: string
+          geoname_id: string
+          id: string
+          lat: number | null
+          lon: number | null
+          manual_fields: string[]
+          missing_years: string
+          modern_hint: string
+          place_id: string
+          record_ids: string
+          region_ru: string
+          review_ids: string
+          settlement_en: string
+          settlement_ru: string
+          source: NonNullable<Json>
+          source_urls: string
+          start_year: number | null
+          uezd_ru: string
+          undated_rows: number | null
+          updated_at: string
+          verified_lat: number | null
+          verified_lon: number | null
+          year_status: string
+          years: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          aliases?: string
+          archive_id: string
+          archive_refs?: string
+          church_ru?: string
+          coord_reviewed_at?: string | null
+          coord_reviewed_by?: string | null
+          coord_verified?: boolean
+          country_code?: string
+          coverage?: number | null
+          created_at?: string
+          end_year?: number | null
+          geo_name?: string
+          geo_name_hy?: string
+          geo_name_ka?: string
+          geo_status?: string
+          geo_url?: string
+          geoname_id?: string
+          id: string
+          lat?: number | null
+          lon?: number | null
+          manual_fields?: string[]
+          missing_years?: string
+          modern_hint?: string
+          place_id: string
+          record_ids?: string
+          region_ru?: string
+          review_ids?: string
+          settlement_en?: string
+          settlement_ru?: string
+          source?: NonNullable<Json>
+          source_urls?: string
+          start_year?: number | null
+          uezd_ru?: string
+          undated_rows?: number | null
+          updated_at?: string
+          verified_lat?: number | null
+          verified_lon?: number | null
+          year_status?: string
+          years?: string
+        }
+        Update: {
+          admin_note?: string | null
+          aliases?: string
+          archive_id?: string
+          archive_refs?: string
+          church_ru?: string
+          coord_reviewed_at?: string | null
+          coord_reviewed_by?: string | null
+          coord_verified?: boolean
+          country_code?: string
+          coverage?: number | null
+          created_at?: string
+          end_year?: number | null
+          geo_name?: string
+          geo_name_hy?: string
+          geo_name_ka?: string
+          geo_status?: string
+          geo_url?: string
+          geoname_id?: string
+          id?: string
+          lat?: number | null
+          lon?: number | null
+          manual_fields?: string[]
+          missing_years?: string
+          modern_hint?: string
+          place_id?: string
+          record_ids?: string
+          region_ru?: string
+          review_ids?: string
+          settlement_en?: string
+          settlement_ru?: string
+          source?: NonNullable<Json>
+          source_urls?: string
+          start_year?: number | null
+          uezd_ru?: string
+          undated_rows?: number | null
+          updated_at?: string
+          verified_lat?: number | null
+          verified_lon?: number | null
+          year_status?: string
+          years?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archive_places_archive_id_fkey"
+            columns: ["archive_id"]
+            isOneToOne: false
+            referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archive_registers: {
+        Row: {
+          archive_id: string
+          archive_ref: string
+          cases_raw: string
+          end_year: number | null
+          film_candidates: string
+          fond: string
+          id: string
+          notes: string
+          opis: string
+          place_key: string
+          record_id: string
+          source_row: number | null
+          source_url: string
+          start_year: number | null
+          year_status: string
+          years: string
+          years_raw: string
+        }
+        ComputedFields: never
+        Insert: {
+          archive_id: string
+          archive_ref?: string
+          cases_raw?: string
+          end_year?: number | null
+          film_candidates?: string
+          fond?: string
+          id: string
+          notes?: string
+          opis?: string
+          place_key: string
+          record_id: string
+          source_row?: number | null
+          source_url?: string
+          start_year?: number | null
+          year_status?: string
+          years?: string
+          years_raw?: string
+        }
+        Update: {
+          archive_id?: string
+          archive_ref?: string
+          cases_raw?: string
+          end_year?: number | null
+          film_candidates?: string
+          fond?: string
+          id?: string
+          notes?: string
+          opis?: string
+          place_key?: string
+          record_id?: string
+          source_row?: number | null
+          source_url?: string
+          start_year?: number | null
+          year_status?: string
+          years?: string
+          years_raw?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archive_registers_archive_id_fkey"
+            columns: ["archive_id"]
+            isOneToOne: false
+            referencedRelation: "archives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "archive_registers_place_key_fkey"
+            columns: ["place_key"]
+            isOneToOne: false
+            referencedRelation: "archive_places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archives: {
+        Row: {
+          created_at: string
+          id: string
+          name_en: string
+          name_hy: string | null
+          name_ka: string
+          name_ru: string
+          publication_status: Database["public"]["Enums"]["archive_publication_status"]
+          short_en: string
+          short_ru: string
+          sort_order: number
+          source_info: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          name_en: string
+          name_hy?: string | null
+          name_ka: string
+          name_ru: string
+          publication_status?: Database["public"]["Enums"]["archive_publication_status"]
+          short_en: string
+          short_ru: string
+          sort_order?: number
+          source_info?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name_en?: string
+          name_hy?: string | null
+          name_ka?: string
+          name_ru?: string
+          publication_status?: Database["public"]["Enums"]["archive_publication_status"]
+          short_en?: string
+          short_ru?: string
+          sort_order?: number
+          source_info?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
       coord_suggestions: {
         Row: {
           church_en: string
@@ -879,6 +1513,12 @@ export type Database = {
         | "cancelled"
       ai_audit_severity: "info" | "warn" | "error"
       app_role: "admin" | "user" | "editor" | "contributor"
+      archive_link_status: "unmatched" | "suggested" | "verified" | "rejected"
+      archive_publication_status:
+        | "draft"
+        | "under_review"
+        | "published"
+        | "archived"
       missing_years_suggestion_status: "pending" | "approved" | "rejected"
       report_status: "new" | "in_progress" | "resolved"
       suggestion_status: "pending" | "approved" | "rejected"
@@ -1032,6 +1672,13 @@ export const Constants = {
       ],
       ai_audit_severity: ["info", "warn", "error"],
       app_role: ["admin", "user", "editor", "contributor"],
+      archive_link_status: ["unmatched", "suggested", "verified", "rejected"],
+      archive_publication_status: [
+        "draft",
+        "under_review",
+        "published",
+        "archived",
+      ],
       missing_years_suggestion_status: ["pending", "approved", "rejected"],
       report_status: ["new", "in_progress", "resolved"],
       suggestion_status: ["pending", "approved", "rejected"],
