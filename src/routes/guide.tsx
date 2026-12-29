@@ -86,6 +86,7 @@ function GuidePage() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      const { data: { user } } = await supabase.auth.getUser();
       if (!user) { if (!cancelled) setIsAdmin(false); return; }
       const { data } = await supabase
         .from("user_roles")
