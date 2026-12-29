@@ -26,10 +26,11 @@
 - [ ] Later: region SEO pages and Tbilisi map still cover Georgia only; error messages coming from the server stay Russian.
 
 # North Caucasus package (Caucasus-map-kit-v2)
-- [ ] Load 4,855 register descriptions + 9 St Petersburg rows, 329 places, leads and geocoding candidates; publish for all visitors (owner's choice).
-- [ ] Map: new archives as markers with a register card (community, archive, reference, years, events, notes, source).
-- [ ] Catalogue page with search by name, alias, reference, archive, event, year, description level.
-- [ ] Admin: package switch, repeatable import with preview, leads and rows for manual check.
-- [ ] Names of new places in EN/KA/HY.
-- [ ] Desktop: period legend must not cover the zoom buttons.
-- [ ] Remember: owner chose to show the North Caucasus archives to everyone at once.
+- [x] Loaded 4,855 register descriptions + 9 St Petersburg rows, 329 places (188 with provisional points), 280 geocoding candidates, 50 leads; published for all visitors (owner's choice).
+- [x] Map: 11 new archives as markers with a register card; catalogue page (/catalog) with search and filters; jump from catalogue to the map.
+- [x] Admin → Архивы → «Кавказ: записи»: package switch, repeatable import with preview, leads, rows for manual check.
+- [x] Names of new places in EN/KA/HY (machine-made).
+- [x] Desktop: period legend stays below the zoom buttons.
+- [ ] Owner: check the 2,393 rows marked for manual checking and confirm provisional coordinates (Admin → Архивы → Координаты и названия).
+- [ ] Later: re-import of Places.csv through the admin panel (new places currently need a load by the agent); church names and notes of the new records stay in Russian.
+- [ ] Not checked: saving the guide as an editor after the server-side "last edited by" change.

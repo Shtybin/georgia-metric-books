@@ -72,11 +72,15 @@ function CatalogPage() {
   const [total, setTotal] = useState(0);
   const [failed, setFailed] = useState(false);
   const [text, setText] = useState(s.q ?? "");
+  // Places that have a marker: only their rows offer the jump to the map.
+  const [mapped, setMapped] = useState<Set<string>>(new Set());
 
   useEffect(() => { setText(s.q ?? ""); }, [s.q]);
   useEffect(() => {
     void supabase.from("archives").select("*").order("sort_order").then(({ data }) => setArchives((data ?? []) as ArchiveInfo[]));
     void loadRecordStats().then(setStats).catch(() => setStats([]));
+    void supabase.from("archive_places").select("id").like("place_id", "CP-%").not("lat", "is", null).not("lon", "is", null).limit(1000)
+      .then(({ data }) => setMapped(new Set((data ?? []).map((r) => r.id))));
     // Collections are a short fixed list; one row per value is enough to name them.
     void supabase.from("archive_records").select("collection").neq("collection", "").order("collection").limit(1000)
       .then(async ({ data }) => {
@@ -233,7 +237,7 @@ function CatalogPage() {
         {rows && rows.length === 0 && !failed && <p className="mt-6 text-sm text-muted-foreground">{R.noResults}</p>}
         <div className="mt-3 grid gap-2 md:grid-cols-2">
           {(rows ?? []).map((r) => (
-            <RecordItemWithMap key={r.id} r={r} lang={lang} archive={archiveById.get(r.archive_id)} label={R.showOnMap} />
+            <RecordItemWithMap key={r.id} r={r} lang={lang} archive={archiveById.get(r.archive_id)} label={R.showOnMap} onMap={!!r.place_key && mapped.has(r.place_key)} />
           ))}
         </div>
 
@@ -250,11 +254,11 @@ function CatalogPage() {
   );
 }
 
-function RecordItemWithMap({ r, lang, archive, label }: { r: ArchiveRecord; lang: Lang; archive: ArchiveInfo | undefined; label: string }) {
+function RecordItemWithMap({ r, lang, archive, label, onMap }: { r: ArchiveRecord; lang: Lang; archive: ArchiveInfo | undefined; label: string; onMap: boolean }) {
   return (
     <div className="relative">
       <ul><RecordItem r={r} lang={lang} archive={archive} showPlace /></ul>
-      {r.place_key && (
+      {onMap && r.place_key && (
         <Link to="/map" search={{ lang, place: r.place_key }} title={label} aria-label={label}
           className="absolute right-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground">
           <MapPin className="h-3.5 w-3.5" />
